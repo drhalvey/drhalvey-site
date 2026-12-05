@@ -201,13 +201,16 @@
   var RX_AFTER=/\b(after|since|following|post)\s+(my |the |your |a |her |his )?(surgery|operation|op|procedure|anaesthetic|anesthetic|general|spinal|epidural|block|knee|hip|caesarean|c-?section|section|replacement|scope|colonoscopy|discharge|going home|i go home|i get home)\b|\b(post[- ]?op|recovery|recovering|recover|when i get home|after i go home|going home)\b/;
   var RX_CHILD=/\b(my |our |a |the )?(child|children|kid|kids|son|daughter|toddler|infant|newborn|teenager|teen|boy|girl)\b|\bbaby'?s\b|\b(give|feed|breastfeed|bottle|my) (my |the )?baby\b.*\b(eat|drink|have|milk|formula|feed|operation|surgery|anaesthetic|fast)/;
   var RX_NOTFOOD=/\b(water ?birth|waters? (broke|broken|breaking|break|went)|water (tablets?|pills?|retention)|fluid (tablets?|pills?|retention))\b/;
-  function ctx(q){ var s=q.toLowerCase(); return {after:RX_AFTER.test(s), child:RX_CHILD.test(s)&&!/\b(my|our)?\s*(caesarean|c-?section|labour|pregnan\w*|epidural)\b/.test(s), notfood:RX_NOTFOOD.test(s)}; }
+  /* camera tests: the specialist's bowel preparation and fasting instructions apply, never the standard 6 and 2 hour rules (05/12/2026) */
+  var RX_SCOPE=/\b(colonoscop\w*|colonscop\w*|gastroscop\w*|endoscop\w*|bowel prep\w*|camera test|picoprep|moviprep|glycoprep|prepkit|plenvu)\b/;
+  function ctx(q){ var s=q.toLowerCase(); return {scope:RX_SCOPE.test(s), after:RX_AFTER.test(s), child:RX_CHILD.test(s)&&!/\b(my|our)?\s*(caesarean|c-?section|labour|pregnan\w*|epidural)\b/.test(s), notfood:RX_NOTFOOD.test(s)}; }
   function intents(q){
     var s=q.toLowerCase(), out={}, c=ctx(q);
     if(RX_GLP.test(s)) out.glp1=1;
     var mw=findMedWord(q); if(mw&&!out.glp1) out.meds=mw; else if(!out.glp1&&/\b(water|fluid) (tablets?|pills?)\b/.test(s)) out.meds=''; else if(!out.glp1&&RX_MEDS.test(s)&&!RX_FAST.test(s)) out.meds='';
-    if((RX_FAST.test(s)||itemWords(q).length)&&!out.glp1&&!c.after&&!c.child&&!c.notfood) out.fasting=1;
+    if((RX_FAST.test(s)||itemWords(q).length)&&!out.glp1&&!c.after&&!c.child&&!c.notfood&&!c.scope) out.fasting=1;
     if(c.child) out.child=1;
+    if(c.scope) out.scope=1;
     return out;
   }
 
@@ -263,7 +266,7 @@
       cands.forEach(function(i){
         var d=dm[IDX[i].p]; if(!d) return;
         if(!glp&&/glp1/.test(IDX[i].p)) return;   /* GLP-1 fasting rules differ: never quote them to someone not on one */
-        if((glp||cx.after)&&/^(fasting|arrival-time)\.html$/.test(IDX[i].p)) return;   /* nor the standard rules to someone who is, or to an after-surgery question */
+        if((glp||cx.after||cx.scope)&&/^(fasting|arrival-time)\.html$/.test(IDX[i].p)) return;   /* nor the standard rules to someone who is, or to an after-surgery question */
         var ss=sectionSentences(d,IDX[i]);
         ss.forEach(function(t,k){ if(seen[t]||len>9000) return; seen[t]=1;
           /* a sentence that leans on the one before it ("They can usually be treated.") carries that one with it */
@@ -445,7 +448,7 @@
     var it=intents(q), w=parseWhen(q), key=JSON.stringify([it,w.date,w.time,w.arrival]);
     var tools=[];
     if(it.glp1) tools.push('glp1'); if(it.meds!==undefined) tools.push('meds'); if(it.fasting) tools.push('fasting');
-    var wantQuotes=(isQuestion(q)&&base.length>0)||(!!it.fasting&&itemWords(q).length>0)||!!it.child;
+    var wantQuotes=(isQuestion(q)&&base.length>0)||(!!it.fasting&&itemWords(q).length>0)||!!it.child||(!!it.scope&&RX_FAST.test(q.toLowerCase()));
     if(!tools.length&&!wantQuotes){ clearAnswer(); return null; }
     var qsHtml='<div class="sr-qs" aria-live="polite">'+(wantQuotes?'<p class="sr-wait"><span class="sr-busy"></span>Finding the answer in the guides&hellip;</p>':'')+'</div>';
     /* the patient's own date or time makes the tool the answer: show it first and open.
@@ -472,7 +475,7 @@
     var T=window.DRH_TOOLS;
     if(T){
       var f=elAns.querySelector('[data-sr-tool="fasting"]'); if(f) T.fasting(f,{date:w.date, time:(w.time&&w.arrival)?roundTime(w.time):null});
-      var m=elAns.querySelector('[data-sr-tool="meds"]'); if(m) T.meds(m,{q:it.meds||'',date:w.date});
+      var m=elAns.querySelector('[data-sr-tool="meds"]'); if(m&&it.scope) m.setAttribute('data-scope',''); if(m) T.meds(m,{q:it.meds||'',date:w.date});
       var g=elAns.querySelector('[data-sr-tool="glp1"]'); if(g) T.glp1(g);
     } else {
       Array.prototype.forEach.call(elAns.querySelectorAll('[data-sr-tool]'),function(x){ x.innerHTML='<p><a href="fasting.html">Open the fasting guide</a></p>'; });

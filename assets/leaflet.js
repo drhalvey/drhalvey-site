@@ -187,6 +187,11 @@
       '<div style="margin-top:14px" aria-live="polite" data-m="out"><p class="lf-small">Start typing a medicine name or brand.</p></div>' +
       '<p class="lf-small" style="margin:10px 0 0">A general guide. Always follow the times your hospital gives you. <a href="medicine-timing.html">Full medicine planner and printable list</a></p>';
   }
+  /* camera tests (data-scope on the page block): specialist-led advice replaces the surgery stop dates */
+  var SCOPE_BLEED = 'Before a camera test, your gastroenterologist or surgeon decides whether to stop this, because polyp removal can bleed. Do not stop it without being told to.';
+  var SCOPE_DIAB = 'Doses usually need to change while you are on a clear-fluid diet and bowel preparation. Ask your GP, diabetes team or specialist for a plan, and check your sugar levels more often.';
+  var SCOPE_RULES = { WARFARIN: SCOPE_BLEED, DOAC: SCOPE_BLEED, CLOPIDOGREL: SCOPE_BLEED, TICAGRELOR: SCOPE_BLEED, PRASUGREL: SCOPE_BLEED, DIPYRIDAMOLE: SCOPE_BLEED, LMWH: SCOPE_BLEED, ASPIRIN: SCOPE_BLEED, INSULIN: SCOPE_DIAB, DIAB_TABLET: SCOPE_DIAB };
+  var SCOPE_IRON = 'Your specialist may ask you to stop this before a colonoscopy, as iron makes the bowel harder to see. Follow their instructions.';
   function wireMeds(root, pre) {
     var qi = $('[data-m="q"]', root), di = $('[data-m="date"]', root), out = $('[data-m="out"]', root);
     di.value = (pre && parseIso(pre.date)) ? pre.date : opDate; if (pre && pre.q) qi.value = pre.q; opListeners.push(function (v) { if (di.value !== v) di.value = v; draw(); });
@@ -195,10 +200,12 @@
       if (ql.length < 2) { out.innerHTML = '<p class="lf-small">Start typing a medicine name or brand.</p>'; return; }
       loadMeds(function (md) {
         if (md.failed) { out.innerHTML = '<p class="lf-small">The medicine list could not load. Use the <a href="medicine-timing.html">full medicine planner</a>.</p>'; return; }
-        var op = parseIso(di.value) || today, hits = [];
+        var op = parseIso(di.value) || today, hits = [], scope = !!root.closest('[data-scope]');
         for (var i = 0; i < md.meds.length && hits.length < 6; i++) {
           var x = md.meds[i]; if ((x[0] + ' ' + x[1].join(' ')).toLowerCase().indexOf(ql) < 0) continue;
           var r = md.rules[x[2]] || { i: 'Please check with the rooms before surgery.', d: null };
+          if (scope && SCOPE_RULES[x[2]]) r = { i: SCOPE_RULES[x[2]], d: null, full: 1 };
+          if (scope && x[0] === 'iron supplement') r = { i: SCOPE_IRON, d: null, full: 1 };
           var ld = r.d ? new Date(op.getTime() - r.d * DAY) : null;
           hits.push('<div class="lf-hit ' + (ld ? 'stop' : (r.full ? 'ask' : '')) + '"><div class="n">' + esc(x[0].charAt(0).toUpperCase() + x[0].slice(1)) + '</div>' +
             '<div class="br">' + esc(x[1].length ? x[1].join(', ') : 'Generic name') + '</div><p>' + esc(r.i) + '</p>' + (ld ? '<p class="ld">Last dose: ' + dayName(ld) + '</p>' : '') + '</div>');
@@ -219,10 +226,12 @@
   /* before-surgery prep block: three tools that open in place */
   $$('.lf-prep').forEach(function (el) {
     var parts = (el.getAttribute('data-parts') || 'fasting meds glp1').split(/\s+/);
+    var opn = (el.getAttribute('data-open') || '').split(/\s+/);
     var html = '';
     if (parts.indexOf('fasting') > -1) html += acc('Your fasting times', 'When to stop eating and drinking, worked out from your arrival time', '<div data-tool="fasting">' + fastingHTML(LINK && LINK.time ? { time: LINK.time } : undefined) + '</div>', true);
-    if (parts.indexOf('meds') > -1) html += acc('Your medicines', 'What to do with each medicine, and the date of your last dose', '<div data-tool="meds">' + medsHTML() + '</div>', false);
+    if (parts.indexOf('meds') > -1) html += acc('Your medicines', 'What to do with each medicine, and the date of your last dose', '<div data-tool="meds">' + medsHTML() + '</div>', opn.indexOf('meds') > -1);
     if (parts.indexOf('glp1') > -1) html += acc('GLP-1 medicines', 'Ozempic, Wegovy, Mounjaro and similar', GLP1, false);
+    if (el.hasAttribute('data-scope')) html = html.replace('Date of your operation', 'Date of your procedure');
     el.innerHTML = html; wireAcc(el);
   });
   $$('.lf-fasting').forEach(function (el) { el.innerHTML = '<div data-tool="fasting">' + fastingHTML(LINK && LINK.time ? { time: LINK.time } : undefined) + '</div>'; });
