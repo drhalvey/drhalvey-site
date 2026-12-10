@@ -332,3 +332,20 @@ body.lf .lf-main .btn.primary,body.lf .lf-main .btn{border-radius:3px}
 .sr-panel .sr-fold[open] > summary{margin-bottom:12px}
 .sr-panel .sr-fold > summary:focus-visible{outline:3px solid var(--lf-sand);outline-offset:3px}
 .sr-panel .sr-qs:not(:empty) + .sr-fold{margin-top:20px;padding-top:16px;border-top:1px solid #eee3d6}
+
+/* Phones: a short banner so the page content starts on the first screen (10/12/2026). */
+.lf-sopen{display:none}
+@media (max-width:820px){
+  .lf-hero:not(.lf-home) .lf-wrap{min-height:0;padding-top:26px;padding-bottom:26px}
+  .lf-hero:not(.lf-home) h1{font-size:32px}
+  .lf-hero:not(.lf-home) .lf-lead{font-size:16.5px;line-height:1.45;margin-top:12px}
+  .lf-hero:not(.lf-home) .lf-crumb{margin-bottom:10px}
+  .lf-hero.lf-sfold .lf-search{display:none}
+  .lf-sopen{display:inline-flex;align-items:center;align-self:flex-start;margin-top:18px;min-height:44px;padding:0 18px;border:1.5px solid rgba(255,255,255,.75);border-radius:3px;background:rgba(24,14,12,.35);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  .lf-hero:not(.lf-home) .lf-search{margin-top:18px}
+  .lf-hero.lf-home .lf-wrap{min-height:0;padding-top:44px;padding-bottom:34px}
+  .lf-hero.lf-home .lf-starts{order:1;margin-top:16px}
+  .lf-hero.lf-home .lf-search{order:2;margin-top:22px}
+  .lf-ic{font-size:13px}
+  .lf-ic .b{font-size:12px}
+}

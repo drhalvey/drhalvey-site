@@ -61,13 +61,53 @@
   });
   $$('.lf-print').forEach(function (b) { b.addEventListener('click', function () { window.print(); }); });
 
-  /* journey video: starts by itself, muted, unless the reader prefers less motion */
+  /* journey video: starts by itself on wide screens only. On phones, with data saver on, or when the
+     reader prefers less motion, nothing is downloaded until they press play. */
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phone = window.matchMedia && window.matchMedia('(max-width: 820px)').matches;
+  var saver = navigator.connection && navigator.connection.saveData;
   $$('.lf-video video').forEach(function (v) {
     v.muted = true;
-    if (still) { v.removeAttribute('autoplay'); v.pause(); return; }
+    if (still || phone || saver) return;
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   });
+
+  /* site search: the index and search scripts are large, so they load the first time the reader goes to
+     the search box, not on every page view. */
+  (function () {
+    var input = document.getElementById('siteq'); if (!input) return;
+    var hero = input.closest ? input.closest('.lf-hero') : null;
+    var wrap = input.closest ? input.closest('.lf-search') : null;
+    var btn = wrap ? wrap.querySelector('button') : null;
+    var base = (function () { var t = document.querySelector('script[src*="assets/leaflet.js"]'); return t ? t.getAttribute('src').replace(/leaflet\.js.*$/, '') : 'assets/'; })();
+    var state = 0, pressed = false;
+    function load() {
+      if (state) return; state = 1;
+      var files = ['search-index.js', 'answers.js', 'search.js'], i = 0;
+      (function next() {
+        if (i >= files.length) {
+          state = 2;
+          if (document.activeElement === input) input.dispatchEvent(new Event('focus'));
+          if (pressed && btn) btn.click(); else if (input.value.trim().length >= 2) input.dispatchEvent(new Event('input'));
+          return;
+        }
+        var el = document.createElement('script'); el.src = base + files[i++]; el.onload = next; el.onerror = next; document.body.appendChild(el);
+      })();
+    }
+    if (window.SEARCH_INDEX) { state = 2; } else {
+      if (btn) { btn.removeAttribute('onclick'); btn.addEventListener('click', function () { if (state < 2) { pressed = true; input.focus(); load(); } }); }
+      input.addEventListener('focus', load); input.addEventListener('input', load); input.addEventListener('pointerdown', load);
+    }
+    if (phone) {
+      input.setAttribute('placeholder', 'e.g. fasting times');
+      if (hero && wrap && !hero.classList.contains('lf-home')) {
+        hero.classList.add('lf-sfold');
+        var open = document.createElement('button'); open.type = 'button'; open.className = 'lf-sopen noprint'; open.textContent = 'Search the guides';
+        wrap.parentNode.insertBefore(open, wrap);
+        open.addEventListener('click', function () { hero.classList.remove('lf-sfold'); open.parentNode.removeChild(open); input.focus(); load(); });
+      }
+    }
+  })();
 
   /* accordions */
   function wireAcc(root) {
