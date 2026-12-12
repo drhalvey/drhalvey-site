@@ -164,7 +164,7 @@
       '<div class="lf-field"><label for="' + t + '">Time you arrive</label><select id="' + t + '" data-f="time">' + opts + '</select></div></div>' +
       '<p class="lf-small" style="margin:8px 0 0">Use the arrival time on your hospital letter, not the time of the operation.</p>' +
       '<div class="lf-bands" aria-live="polite" data-f="out"></div>' +
-      '<p class="lf-small" style="margin:14px 0 0">A clear fluid is one you can see through. This is a general guide using the standard 6-hour and 2-hour rules; your hospital\'s times come first.</p>';
+      '<p class="lf-small" style="margin:14px 0 0">A clear fluid is one you can see through. This is a general guide: food stops 6 hours before you arrive, and clear fluids are fine until you arrive. Your hospital\'s times come first.</p>';
   }
   function wireFasting(root, pre) {
     var di = $('[data-f="date"]', root), ti = $('[data-f="time"]', root), out = $('[data-f="out"]', root);
@@ -172,15 +172,15 @@
     function draw() {
       var d = parseIso(di.value); if (!d || !ti.value) { out.innerHTML = ''; return; }
       var tp = ti.value.split(':'); var arrive = new Date(d.getFullYear(), d.getMonth(), d.getDate(), +tp[0], +tp[1]);
-      var food = new Date(arrive.getTime() - 6 * 3600000), fluid = new Date(arrive.getTime() - 2 * 3600000);
+      var food = new Date(arrive.getTime() - 6 * 3600000), fluid = arrive;
       function band(cls, when, day, head, sub, ok) {
         return '<div class="lf-band ' + cls + '"><div><div class="when">' + when + '</div><div class="day">' + day + '</div></div>' +
           '<div><div class="head">' + head + '</div><div class="sub">' + sub + '</div>' + icons(ok) + '</div></div>';
       }
       out.innerHTML =
         band('', 'Until ' + clock(food), dayName(food), 'Eat and drink as normal', 'A light meal is fine up to this time.', ORDER) +
-        band('amber', clock(food) + ' to ' + clock(fluid), dayName(food), 'Clear fluids only', 'Stop all food and anything with milk. Small amounts of clear fluids are fine.', ['water', 'black', 'apple', 'cordial']) +
-        band('red', 'From ' + clock(fluid), dayName(fluid), 'Nothing to eat or drink', 'Unless your hospital allows a few sips of water to take your medicines.', []);
+        band('amber', clock(food) + ' to ' + clock(fluid), dayName(food), 'Clear fluids only', 'Stop all food and anything with milk. Clear fluids are fine right up until you arrive.', ['water', 'black', 'apple', 'cordial']) +
+        band('red', 'From ' + clock(fluid), dayName(fluid), 'Small sips of water only', 'From when you arrive at hospital until you are called to theatre. Nothing to eat.', ['water']);
     }
     di.addEventListener('change', draw); di.addEventListener('input', draw); ti.addEventListener('change', draw); draw();
   }
