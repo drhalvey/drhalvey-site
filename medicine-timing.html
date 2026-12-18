@@ -217,8 +217,10 @@ var RULES={
 
 /* DOAC stop days from SCGH CrCl table (conservative simplification) */
 function doacDays(sub,kidney){
-  if(sub==='DAB') return kidney==='yes'?5:3;   /* dabigatran */
-  return kidney==='yes'?4:3;                    /* apixaban / rivaroxaban / edoxaban */
+  /* Dr Halvey 18/12/2026: counted as CLEAR days without the medicine - 3 clear days (4 or 5 with kidney problems),
+     so the last dose is one day earlier than the number of clear days. Returns days before surgery of the LAST DOSE. */
+  if(sub==='DAB') return kidney==='yes'?6:4;   /* dabigatran: 3 clear days, 5 with kidney problems */
+  return kidney==='yes'?5:4;                    /* apixaban / rivaroxaban / edoxaban: 3 clear days, 4 with kidney problems */
 }
 
 /* insulin instructions per SCGH guideline (by insulin type). Type 1 adds a safety note.
@@ -496,7 +498,7 @@ function rowContent(it,i){
       extra='<div class="askq">Do you have kidney problems (reduced kidney function)?<br>'+
         '<button onclick="setKidney('+i+',\'no\')">No</button><button onclick="setKidney('+i+',\'yes\')">Yes</button></div>';}
     else{var dys=doacDays(m.sub,it.kidney);
-      instr="Take your last dose "+dys+" days before surgery."+(it.kidney==='yes'?" If your kidney function is very reduced, your anaesthetist may ask for a little longer.":"");
+      instr="Take your last dose "+dys+" days before surgery, so that you have "+(dys-1)+" clear days without it before your operation."+(it.kidney==='yes'?" If your kidney function is very reduced, your anaesthetist may ask for a little longer.":"");
       cls='stop'; extra='<span class="chip" onclick="setKidney('+i+',null)">Kidney problems: '+it.kidney+' · change</span>';}
   }
   return {cls:cls,instr:instr,extra:extra};
