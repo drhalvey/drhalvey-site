@@ -30,6 +30,8 @@
   .medrow.insulin{border-left-color:#7a4fc0;background:#f7f4fc}
   .medrow.ask{border-left-color:#6b7a78;background:#f7f9f9}
   .medrow .mname{font-weight:680;font-size:15px}
+  .medrow .mine{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--teal);color:#fff;font-size:11.5px;font-weight:650;vertical-align:1px}
+  #personalnote{display:none}
   .medrow .minstr{font-size:14px;color:#2f3f3e;margin-top:2px}
   .medrow .mdate{font-weight:700;color:var(--teal-d);margin-top:4px;font-size:14.5px}
   .medrow.stop .mdate{color:#9a5a12}
@@ -115,6 +117,12 @@
       Always follow any different instructions you are given by Dr Halvey, your surgeon or the
       pre-admission clinic - if they differ from this page, follow them. A few medicines ask you one
       extra question so the advice fits you.
+    </div>
+
+    <div class="callout info" id="personalnote" style="margin-top:16px">
+      <b>Your personal medicine plan.</b> Dr Halvey has set the instructions marked "From Dr Halvey" for you and your operation.
+      Follow them even where they differ from the general guide. If a medicine is missing or you are unsure,
+      <a href="contact.html">contact the rooms</a>.
     </div>
 
     <div class="printhead"><strong>My medicine plan before surgery</strong> &nbsp;·&nbsp; prepared from Dr Halvey's general guide</div>
@@ -434,6 +442,7 @@ function fmt(d){
   return dy[d.getDay()]+' '+d.getDate()+' '+mo[d.getMonth()]+' '+d.getFullYear();
 }
 function itemDays(it){
+  if(it.plan){return it.plan.k==='s'?it.plan.days:(it.plan.k==='m'?1:null);}
   var r=RULES[it.m.r];
   if(it.m.r==='DOAC') return it.kidney?doacDays(it.m.sub,it.kidney):null;
   return r.dateDays||null;
@@ -456,7 +465,14 @@ function setKidney(i,k){added[i].kidney=k;render();}
 window.removeMed=removeMed; window.clearAll=clearAll; window.setType=setType; window.setBtime=setBtime; window.setKidney=setKidney;
 
 /* ============ per-row content ============ */
+var PLAN_TEXT={
+  c:"Continue as normal, including on the morning of surgery (with a small sip of water).",
+  m:"Take as usual until the day before surgery. Do not take it on the morning of surgery.",
+  s:"Stop this medicine before your operation. Do not take it after the last-dose date below, until you are told to restart.",
+  x:"Do not take any more of this medicine from now until after your operation. You will be told when to restart."
+};
 function rowContent(it,i){
+  if(it.plan){return {cls:(it.plan.k==='c'?'':'stop'),instr:PLAN_TEXT[it.plan.k],extra:''};}
   var m=it.m,r=RULES[m.r],cls=r.cls,instr=r.instr,extra='';
   if(m.r==='INSULIN'){
     if(m.sub==='pump'){instr=INS.pump;cls='stop';}
@@ -489,6 +505,7 @@ function rowContent(it,i){
 /* ============ render ============ */
 function render(){
   var box=document.getElementById('added'), empty=document.getElementById('emptymsg');
+  document.getElementById('personalnote').style.display=added.some(function(a){return a.plan;})?'block':'none';
   if(!added.length){box.innerHTML='';empty.style.display='block';
     document.getElementById('actionsrow').style.display='none';
     document.getElementById('calwrap').style.display='none';return;}
@@ -498,13 +515,16 @@ function render(){
   for(var i=0;i<added.length;i++){
     var it=added[i],m=it.m,rc=rowContent(it,i),dd=doseDate(it),need=itemDays(it);
     var dateLine='';
-    if(m.r==='DOAC'||RULES[m.r].dateDays){
+    if(it.plan){
+      if(dd) dateLine='Last dose: '+fmt(dd)+(it.plan.k==='m'?' (the day before). None on the day of surgery.':'.');
+      else if(need!==null) dateLine='Enter your surgery date above to see your last-dose date.';
+    } else if(m.r==='DOAC'||RULES[m.r].dateDays){
       if(dd) dateLine=(RULES[m.r].dateLabel||'Last dose')+': '+fmt(dd)+((m.r==='SKIP_DAY'||m.r==='DIAB_TABLET')?' (the day before). None on the day of surgery.':'.');
       else if(need!==null||m.r!=='DOAC') if(need===null && m.r!=='DOAC'){} else if(!surgeryDate()) dateLine='Enter your surgery date above to see your last-dose date.';
     }
     var brands=m.b.length?' <span style="color:var(--muted);font-weight:400">('+m.b.join(', ')+')</span>':'';
     html+='<div class="medrow '+rc.cls+'"><div style="flex:1">'+
-      '<div class="mname">'+m.g+brands+'</div>'+
+      '<div class="mname">'+m.g+brands+(it.plan?'<span class="mine">From Dr Halvey</span>':'')+'</div>'+
       '<div class="minstr">'+rc.instr+'</div>'+
       (dateLine?'<div class="mdate">'+dateLine+'</div>':'')+rc.extra+'</div>'+
       '<button class="rm noprint" title="Remove" onclick="removeMed('+i+')">&times;</button></div>';
@@ -563,7 +583,27 @@ window.downloadICS=downloadICS;
 
 surgEl.addEventListener('change',render);
 /* personal link from a text message: #d=YYYY-MM-DD fills in the operation date (leaflet.js then clears the address bar) */
-(function(){var m=/(?:^#|&)d=(\d{4}-\d{2}-\d{2})(?:&|$)/.exec(location.hash);if(m){surgEl.value=m[1];render();}})();
+/* personal plan: &m=name~code,name~code (medicine names and Dr Halvey's decision only, never who the patient is).
+   code: c continue, m skip the morning of surgery, sN last dose N days before, x none from now. */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function readPlan(h){
+  var mm=/(?:^#|&)m=([^&]*)/.exec(h); if(!mm) return;
+  mm[1].split(',').slice(0,30).forEach(function(part){
+    var kv=part.split('~'), name='', code=(kv[1]||'').toLowerCase(), plan=null;
+    try{name=decodeURIComponent(kv[0]||'');}catch(e){return;}
+    name=name.replace(/[^A-Za-z0-9 +\/().,-]/g,'').replace(/\s+/g,' ').trim().slice(0,60); if(!name) return;
+    var sm=/^s(\d{1,2})$/.exec(code);
+    if(code==='c'||code==='m'||code==='x') plan={k:code};
+    else if(sm&&+sm[1]>=1&&+sm[1]<=30) plan={k:'s',days:+sm[1]};
+    else return;
+    var low=name.toLowerCase(), found=null;
+    for(var i=0;i<MEDS.length&&!found;i++){var M0=MEDS[i]; if(M0.g.toLowerCase()===low) found=M0; else for(var j=0;j<M0.b.length;j++) if(M0.b[j].toLowerCase()===low){found=M0;break;}}
+    var med=found||{g:esc(name),b:[],r:'CONTINUE'};
+    for(var k=0;k<added.length;k++) if(added[k].m.g===med.g) return;
+    added.push({m:med,dtype:null,kidney:null,plan:plan});
+  });
+}
+(function(){var h=location.hash,m=/(?:^#|&)d=(\d{4}-\d{2}-\d{2})(?:&|$)/.exec(h);if(m){surgEl.value=m[1];readPlan(h);render();}})();
 </script>
 <script src="assets/leaflet.js"></script>
 </body>
