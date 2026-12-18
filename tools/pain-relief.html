@@ -144,9 +144,9 @@
     <div class="panel">
       <h3>Important safety information</h3>
       <div class="safety-grid">
-        <div class="alert warn"><h4><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg> Dehydrated? Stop the anti-inflammatory</h4>If you are vomiting, have diarrhoea or are not drinking enough, <b>stop the anti-inflammatory</b> until you are well again.</div>
+        <div class="alert warn" id="dehydbox"><h4><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg> Dehydrated? Stop the anti-inflammatory</h4>If you are vomiting, have diarrhoea or are not drinking enough, <b>stop the anti-inflammatory</b> until you are well again.</div>
         <div class="alert info"><h4><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> This is your personal plan</h4>It was prescribed for you and your operation. <b>Do not share your medicines or this plan with anyone else.</b></div>
-        <div class="alert info"><h4><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg> Don't double up</h4>Take only what is listed, at the times listed. Never exceed the maximum on your prescription label. Do not take with other anti-inflammatory medicines. <span id="dblparac">Panadol Osteo is paracetamol - do not take any other medicine containing paracetamol on top of your plan.</span></div>
+        <div class="alert info"><h4><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg> Don't double up</h4>Take only what is listed, at the times listed. Never exceed the maximum on your prescription label. <span id="dblnsaid">Do not take with other anti-inflammatory medicines.</span> <span id="dblparac">Panadol Osteo is paracetamol - do not take any other medicine containing paracetamol on top of your plan.</span></div>
         <div class="alert warn"><h4><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg> Strong medicines and driving</h4><b>Do not drive</b> or operate machinery while taking a strong (opioid) top-up medicine.</div>
       </div>
     </div>
@@ -173,6 +173,7 @@ var TOPUP_ROW='<tr class="topup-row"><td class="timecol">As needed</td><td class
   '<td class="note"><b>Top-up only if you need it</b> - if your pain is 7/10 or higher, or is stopping you moving or sleeping. Wait at least 4 hours between doses, no more than 6 doses in 24 hours, use it for the shortest time, and do not drive while taking it.</td></tr>';
 var LAX_ROW='<tr><td class="timecol">As needed</td><td class="med">Laxative<span class="dose">Coloxyl with Senna, or Movicol</span></td><td class="note">Helps prevent constipation from the stronger medicines. Drink plenty of fluids.</td></tr>';
 
+var NO_NSAID='<div class="alert warn" style="margin-top:14px"><h4>No anti-inflammatory in your plan</h4>Your plan does not include an anti-inflammatory medicine. Do not take ibuprofen (Nurofen), diclofenac (Voltaren), celecoxib or similar medicines unless Dr Halvey or your own doctor has told you it is safe for you.</div>';
 /* ===== plan data ===== */
 var PLANS={
   etoricoxib:{label:'General post-operative pain relief (etoricoxib)',tag:'General plan',kind:'simple',nsaid:{name:'Etoricoxib',dose:'120 mg',times:['8 am']}},
@@ -181,6 +182,8 @@ var PLANS={
   tap_ibu:{label:'General pain relief with tapentadol SR (ibuprofen)',tag:'Tapentadol SR plan',kind:'tapsr',ppi:true,nsaid:{name:'Ibuprofen lysine',dose:'400 mg (fast-acting, e.g. Nurofen Zavance)',times:['8 am','2 pm','8 pm'],note:'Anti-inflammatory. The fast-acting (lysine) form costs a little more but works noticeably better - worth it. Take with a glass of water. Do not take with other anti-inflammatory medicines. Stop if you become dehydrated.'}},
   tap_cel:{label:'General pain relief with tapentadol SR (celecoxib)',tag:'Tapentadol SR plan',kind:'tapsr',nsaid:{name:'Celecoxib',dose:'200 mg',times:['8 am','8 pm']}},
   tap_eto:{label:'General pain relief with tapentadol SR (etoricoxib)',tag:'Tapentadol SR plan',kind:'tapsr',nsaid:{name:'Etoricoxib',dose:'120 mg',times:['8 am']}},
+  gen_none:{label:'General post-operative pain relief (no anti-inflammatory)',tag:'General plan',kind:'simple',nsaid:null},
+  tap_none:{label:'General pain relief with tapentadol SR (no anti-inflammatory)',tag:'Tapentadol SR plan',kind:'tapsr',nsaid:null},
   caesarean:{label:'Caesarean section',tag:'Caesarean plan',kind:'caesarean'},
   acl_cel:{label:'ACL reconstruction (celecoxib)',tag:'Slow-release plan',kind:'full',variant:'acl',nsaid:{name:'Celecoxib',dose:'200 mg',times:['8 am','8 pm']}},
   acl_eto:{label:'ACL reconstruction (etoricoxib)',tag:'Slow-release plan',kind:'full',variant:'acl',nsaid:{name:'Etoricoxib',dose:'120 mg once daily',times:['8 am']}},
@@ -209,15 +212,15 @@ function tapsrBody(p){
   var n=p.nsaid, rows='', first=true;
   ['8 am','2 pm','8 pm'].forEach(function(t){
     rows+=row(t,'Panadol Osteo','two 665 mg tablets', first?'Good background pain reliever. Take regularly at 8 am, 2 pm and 8 pm while you have pain.':'Take regularly while you have pain.');
-    if(n.times.indexOf(t)>-1) rows+=row(t,n.name,n.dose,n.note||nsaidNote(n.name));
-    if(p.ppi&&t==='8 am') rows+=row(t,'Pantoprazole','20 mg','Reduces any stomach upset from the anti-inflammatory. Once a day, in the morning. Only while you are taking the anti-inflammatory - not for long-term use.');
+    if(n&&n.times.indexOf(t)>-1) rows+=row(t,n.name,n.dose,n.note||nsaidNote(n.name));
+    if(n&&p.ppi&&t==='8 am') rows+=row(t,'Pantoprazole','20 mg','Reduces any stomach upset from the anti-inflammatory. Once a day, in the morning. Only while you are taking the anti-inflammatory - not for long-term use.');
     if(t!=='2 pm') rows+=row(t,'<span class="pill">S8</span> Tapentadol SR','50 mg or 100 mg, as prescribed for you','<b>Take twice a day (8 am and 8 pm) for 1 week only, then stop.</b> Strong slow-release baseline pain relief. Do not drive while taking it.');
     first=false;
   });
   rows+=TOPUP_ROW;
   rows+='<tr><td class="timecol">As needed</td><td class="med">Laxative - a suggestion<span class="dose">Coloxyl with Senna, or Movicol</span></td><td class="note">Worth having at home: tapentadol commonly causes constipation. Drink plenty of fluids.</td></tr>';
   return '<div class="panel">'+ONLY_IF_PAIN+'<table class="sched"><thead><tr><th>Time</th><th>Medicine</th><th>What it is / when to take it</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-    '<div class="alert warn" style="margin-top:14px"><h4>Stop the tapentadol SR after 1 week</h4>The slow-release strong medicine is a short course: <b>1 week from discharge, then stop.</b> Keep going with the paracetamol and anti-inflammatory while you have pain. You can also take a little tapentadol immediate release as a top-up if you really need it - see the as-needed row above.</div></div>';
+    '<div class="alert warn" style="margin-top:14px"><h4>Stop the tapentadol SR after 1 week</h4>The slow-release strong medicine is a short course: <b>1 week from discharge, then stop.</b> Keep going with the paracetamol'+(n?' and anti-inflammatory':'')+' while you have pain. You can also take a little tapentadol immediate release as a top-up if you really need it - see the as-needed row above.</div>'+(n?'':NO_NSAID)+'</div>';
 }
 
 /* ----- general (simple) plan: a grid, in time order ----- */
@@ -225,12 +228,12 @@ function simpleBody(p){
   var n=p.nsaid, rows='', first=true;
   ['8 am','2 pm','8 pm'].forEach(function(t){
     rows+=row(t,'Panadol Osteo','two 665 mg tablets', first?'Good background pain reliever. Take regularly at 8 am, 2 pm and 8 pm while you have pain.':'Take regularly while you have pain.');
-    if(n.times.indexOf(t)>-1) rows+=row(t,n.name,n.dose,n.note||nsaidNote(n.name));
+    if(n&&n.times.indexOf(t)>-1) rows+=row(t,n.name,n.dose,n.note||nsaidNote(n.name));
     first=false;
   });
   rows+=TOPUP_ROW;
   rows+=LAX_ROW;
-  return '<div class="panel">'+ONLY_IF_PAIN+'<table class="sched"><thead><tr><th>Time</th><th>Medicine</th><th>What it is / when to take it</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  return '<div class="panel">'+ONLY_IF_PAIN+'<table class="sched"><thead><tr><th>Time</th><th>Medicine</th><th>What it is / when to take it</th></tr></thead><tbody>'+rows+'</tbody></table>'+(n?'':NO_NSAID)+'</div>';
 }
 
 /* ----- caesarean plan ----- */
@@ -255,7 +258,7 @@ function srMed(p){
   return{tgn:false,full:'Tapentadol SR',dose:p.sr?p.sr.dose+' mg':'',topup:'Tapentadol immediate release'};
 }
 function fullBody(p){
-  var dn=(p.variant==='joint'), n=p.nsaid, s=srMed(p), isEto=(n.name==='Etoricoxib');
+  var dn=(p.variant==='joint'), hasN=!!p.nsaid, n=p.nsaid||{name:'',dose:'',times:[]}, s=srMed(p), isEto=(n.name==='Etoricoxib');
   var longWean=p.sr?(p.sr.dose==='100'||p.sr.dose==='200'||p.sr.dose==='10/5'):false;
   var at8am=n.times.indexOf('8 am')>-1, at8pm=n.times.indexOf('8 pm')>-1, nT=n.times.join(' &amp; ');
   var t1='';
@@ -279,16 +282,16 @@ function fullBody(p){
     ? row('8 am &amp; 8 pm','<span class="pill">S8</span> '+s.full,s.dose,'<b>Begin to wean</b> - follow the week-by-week wean plan below.')
     : row('-','<span class="pill">S8</span> '+s.full,'','The 1-week course is complete - you should now have stopped this medicine. Return any unused tablets to a pharmacy.');
   var t2=row('8 am, 2 pm, 8 pm','Panadol Osteo','two 665 mg','Continue regularly while you have pain.')
-    +(dn?row(nT,n.name,'100 mg','A 3 to 5 day course has finished by now. If you were prescribed the 6-week course, continue - 100 mg once or twice a day, as on your script.'):(isEto?row('-',n.name,'','The 8-day etoricoxib course is complete - you should now have stopped it.'):row(nT,n.name,n.dose,'Continue the anti-inflammatory. Stop if dehydrated.')))
+    +(!hasN?'':dn?row(nT,n.name,'100 mg','A 3 to 5 day course has finished by now. If you were prescribed the 6-week course, continue - 100 mg once or twice a day, as on your script.'):(isEto?row('-',n.name,'','The 8-day etoricoxib course is complete - you should now have stopped it.'):row(nT,n.name,n.dose,'Continue the anti-inflammatory. Stop if dehydrated.')))
     +row('8 am','Vitamin C','1 g','Continue - part of the 6-week course.')
     +srT2
     +(dn?row('8 pm','Pregabalin 50 mg + Melatonin','','Can usually stop around now.'):'')+topupRow;
   var t3=row('8 am, 2 pm, 8 pm','Panadol Osteo','two 665 mg','Continue while you have pain.')
-    +(dn?row(nT,n.name,'100 mg','Only if you are on the 6-week course: continue to the end of week 6. Stop if you become dehydrated.'):(isEto?'':row(nT,n.name,n.dose,'Continue while you need it. Stop if dehydrated.')))
+    +(!hasN?'':dn?row(nT,n.name,'100 mg','Only if you are on the 6-week course: continue to the end of week 6. Stop if you become dehydrated.'):(isEto?'':row(nT,n.name,n.dose,'Continue while you need it. Stop if dehydrated.')))
     +row('8 am','Vitamin C','1 g','Continue - part of the 6-week course.')
     +(longWean?row('8 am &amp; 8 pm','<span class="pill">S8</span> '+s.full,'','<b>Keep weaning</b> - follow the wean plan below. Aim to be off it by around week 5 to 6.'):'')+topupRow;
   var t4=row('8 am, 2 pm, 8 pm','Panadol Osteo','two 665 mg','Stop if able - use only on days you need it.')
-    +(dn?row(nT,n.name,'','If you were on the 6-week course, it is now complete - stop.'):(isEto?'':row(nT,n.name,n.dose,'6-week course complete - stop.')))
+    +(!hasN?'':dn?row(nT,n.name,'','If you were on the 6-week course, it is now complete - stop.'):(isEto?'':row(nT,n.name,n.dose,'6-week course complete - stop.')))
     +row('8 am','Vitamin C','1 g','6-week course complete - stop.')
     +(longWean?row('8 am &amp; 8 pm','<span class="pill">S8</span> '+s.full,'','Aim to finish the wean. If you feel you still need it, talk to your GP or your surgeon at your follow-up.'):'')+topupLate;
   function pane(id,rows){return '<div class="tabpane" id="'+id+'"><table class="sched"><thead><tr><th>Time</th><th>Medicine</th><th>Notes</th></tr></thead><tbody>'+rows+'</tbody></table></div>';}
@@ -307,7 +310,7 @@ function fullBody(p){
       '<p class="hint">After an ACL reconstruction the slow-release course is 1 week. If you feel you still need it beyond that, talk to your GP or your surgeon.</p></div>';
   }
   return '<div class="panel">'+ONLY_IF_PAIN+
-    '<p class="note">This plan uses a slow-release strong medicine ('+(s.tgn?'Targin':'tapentadol SR')+') as a background, plus regular paracetamol and an anti-inflammatory, and an immediate-release top-up. As you recover you reduce and stop the slow-release medicine using the wean plan. Add your discharge date to see the actual dates.</p>'+
+    '<p class="note">This plan uses a slow-release strong medicine ('+(s.tgn?'Targin':'tapentadol SR')+') as a background, plus regular paracetamol'+(hasN?' and an anti-inflammatory':'')+', and an immediate-release top-up. As you recover you reduce and stop the slow-release medicine using the wean plan. Add your discharge date to see the actual dates.</p>'+
     '<label class="field" for="dischdate">When were you discharged from hospital? (optional)</label>'+
     '<input type="date" id="dischdate" style="max-width:240px">'+
     '<div class="tabs" id="tabs">'+
@@ -320,7 +323,7 @@ function fullBody(p){
       topupRow+
     '</tbody></table></div>'+
     pane('t2',t2)+pane('t3',t3)+pane('t4',t4)+
-    '</div>'+weanPanel;
+    (hasN?'':NO_NSAID)+'</div>'+weanPanel;
 }
 
 /* ----- legacy JOINT code: chooser for the new knee / hip plans ----- */
@@ -386,6 +389,8 @@ function renderPlan(){
   var p=PLANS[op.value]; if(!p) return;
   var dp=document.getElementById('dblparac');
   if(dp)dp.textContent=(p.kind==='paeds')?'Do not take any other medicine containing paracetamol on top of your plan - many cold and flu products contain it.':'Panadol Osteo is paracetamol - do not take any other medicine containing paracetamol on top of your plan.';
+  var noN=(p.kind==='simple'||p.kind==='tapsr'||p.kind==='full')&&!p.nsaid, db=document.getElementById('dehydbox'), dn2=document.getElementById('dblnsaid');
+  if(db)db.style.display=noN?'none':''; if(dn2)dn2.style.display=noN?'none':'';
   document.getElementById('planTitle').textContent='Your pain relief plan - '+p.label;
   document.getElementById('planTag').textContent=p.tag;
   var body=document.getElementById('planBody');
@@ -452,8 +457,11 @@ function renderWean(){
   box.classList.remove('hidden');}
 
 /* ===== direct access by code in the URL (?c=CODE) - the link Dr Halvey gives the patient ===== */
-var CODES={'GEN-ETO':'etoricoxib','GEN-CEL':'celecoxib','GEN-IBU':'ibuprofen','GEN-TAP-ETO':'tap_eto','GEN-TAP-CEL':'tap_cel','GEN-TAP-IBU':'tap_ibu','CAES':'caesarean','ACL-CEL':'acl_cel','ACL-ETO':'acl_eto','KNEE-100':'knee100','KNEE-50':'knee50','KNEE-TGN-10':'knee_tgn10','KNEE-TGN-5':'knee_tgn5','HIP-50':'hip50','HIP-TGN-10':'hip_tgn10','HIP-TGN-5':'hip_tgn5','JOINT':'joint','ACL-PAEDS-TRAM':'paeds_tram','ACL-PAEDS-OXY':'paeds_oxy'};
-(function(){var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase();if(c&&CODES[c]){op.value=CODES[c];renderPlan();}})();
+var CODES={'GEN-ETO':'etoricoxib','GEN-CEL':'celecoxib','GEN-IBU':'ibuprofen','GEN-TAP-ETO':'tap_eto','GEN-TAP-CEL':'tap_cel','GEN-TAP-IBU':'tap_ibu','GEN-NONE':'gen_none','GEN-TAP-NONE':'tap_none','CAES':'caesarean','ACL-CEL':'acl_cel','ACL-ETO':'acl_eto','KNEE-100':'knee100','KNEE-50':'knee50','KNEE-TGN-10':'knee_tgn10','KNEE-TGN-5':'knee_tgn5','HIP-50':'hip50','HIP-TGN-10':'hip_tgn10','HIP-TGN-5':'hip_tgn5','JOINT':'joint','ACL-PAEDS-TRAM':'paeds_tram','ACL-PAEDS-OXY':'paeds_oxy'};
+/* &n=none: the same plan with the anti-inflammatory left out (for patients who must not take one). Not for the caesarean or teen plans. */
+function withoutNsaid(key){var p=PLANS[key];if(!p||!p.nsaid||!(p.kind==='simple'||p.kind==='tapsr'||p.kind==='full'))return key;
+  var k=key+'_nn';if(!PLANS[k]){var q={};for(var a in p)q[a]=p[a];q.nsaid=null;q.ppi=false;q.label=p.label.replace(/ \((etoricoxib|celecoxib|ibuprofen)\)/,'')+' (no anti-inflammatory)';PLANS[k]=q;}return k;}
+(function(){var q=new URLSearchParams(location.search),c=(q.get('c')||'').toUpperCase();if(c&&CODES[c]){var k=CODES[c];if((q.get('n')||'').toLowerCase()==='none')k=withoutNsaid(k);op.value=k;renderPlan();}})();
 </script>
 <nav class="noprint" aria-label="Your journey" style="display:flex;justify-content:flex-start;max-width:1040px;margin:0 auto;padding:0 20px 40px"><a href="../day-of-surgery.html" style="display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 20px;max-width:340px"><small style="display:block;text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;font-weight:600;color:var(--muted)">&larr; Previous step</small><b style="font-size:16px;color:var(--teal)">Day of surgery</b></a></nav>
 
