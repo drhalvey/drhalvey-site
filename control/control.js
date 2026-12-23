@@ -267,7 +267,9 @@
     var medToday = (s.medid.days || []).filter(function (d) { return d.day === today; }).reduce(function (n, d) { return n + d.looked; }, 0);
     PACE.medid = medMonth / dayNo * dim;
     var medJob = s.jobs.filter(function (j) { return j.key === "lookup.medid"; })[0];
-    var medUsd = medJob ? perQ(medJob, modelOf(medJob)) * medMonth : 0;
+    var medUsd = !medJob ? 0 : (s.medid.days || []).filter(function (d) { return d.day.slice(0, 7) === month; }).reduce(function (n, d) { // each look-up at the price of the AI that did it
+      return n + (d.models ? d.models.reduce(function (x, v) { return x + perQ(medJob, S.prices[v] ? v : modelOf(medJob)); }, 0) : d.looked * perQ(medJob, modelOf(medJob)));
+    }, 0);
     var spent = m.usd + medUsd, likely = spent / dayNo * dim;
 
     // alerts: only things that need Ed
