@@ -42,7 +42,7 @@ button:disabled{opacity:.5;cursor:default}
 .head-row h2{margin:0}
 .setall{margin:0;font-weight:400}
 .group{margin-top:14px;font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.job{display:grid;grid-template-columns:1fr 250px 190px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.job{display:grid;grid-template-columns:1fr 290px 170px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .job .t{font-weight:600}.job .d{color:var(--muted);font-size:.9rem}
 .job select{width:100%}
 .job .sug{color:var(--muted);font-size:.88rem}
@@ -65,8 +65,25 @@ button:disabled{opacity:.5;cursor:default}
 .chart rect{fill:var(--bar)}
 details summary{cursor:pointer;font-weight:600;font-size:1.05rem}
 .stack button{display:block}
+.site{border:2px solid var(--brand)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 6px}
+.stat{background:var(--tint);border-radius:8px;padding:10px 12px}
+.stat .k{font-size:.82rem;color:var(--muted)}.stat .v{font-size:1.2rem;font-weight:600}.stat .s{font-size:.8rem;color:var(--muted)}
+.job .cost{font-size:.86rem;color:var(--ink);margin-top:3px}
+.job.haspic{grid-template-columns:1fr 290px 170px}
+.pic img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.confirm:empty{display:none}
+.confirm{background:var(--warn);border:1px solid #efd3a6;border-radius:8px;padding:10px 12px;margin:8px 0}
+.confirm p{margin:0 0 8px}.confirm .btns{display:flex;gap:8px}
+.mrow{display:grid;grid-template-columns:180px 110px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.mrow .usd{font-weight:600;text-align:right}.mrow .n{color:var(--muted);font-size:.9rem}
 @media (max-width:700px){
+  .stats{grid-template-columns:1fr 1fr}
+  .job.haspic{grid-template-columns:1fr}
+  .pic{max-width:320px}
+  .mrow{grid-template-columns:1fr auto}.mrow .n{grid-column:1/-1;margin-top:-4px}
   .tiles{grid-template-columns:1fr 1fr}
+  .tile .v{font-size:1.3rem}
   .barrow{grid-template-columns:84px 1fr auto;gap:8px}
   .barrow .n{display:none}
   .job{grid-template-columns:1fr}

@@ -36,6 +36,7 @@
   }
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
   function usd(x) { return x >= 10 ? "US$" + x.toFixed(0) : x >= 0.995 ? "US$" + x.toFixed(2) : x >= 0.005 ? (Math.round(x * 100) === 1 ? "1 US cent" : Math.round(x * 100) + " US cents") : x > 0 ? "under 1 US cent" : "US$0"; }
+  function usdQ(x) { if (x <= 0) return "nothing"; if (x >= 0.01) return usd(x); var c = x * 100; return (c < 1 ? String(Number(c.toPrecision(1))) : c.toFixed(1).replace(/\.0$/, "")) + " US cents"; }
   function int(x) { return Number(x || 0).toLocaleString("en-AU"); }
   function perthDay(offset) { return new Date(Date.now() + 8 * 3600e3 - (offset || 0) * 864e5).toISOString().slice(0, 10); }
   function appName(a) { return APP_NAMES[a] || a; }
@@ -68,15 +69,23 @@
   });
   $("setAll").addEventListener("change", function () {
     var v = this.value; this.value = "";
+    var conf = clear($("setAllConfirm"));
     if (!v || !S) return;
-    var jobs = [];
-    S.jobs.forEach(function (j) {
-      var want = v === "suggested" ? "" : v;
-      if (want && !j.options.some(function (o) { return o.v === want; })) return; // not allowed for this job
+    var jobs = [], skipped = 0, now = 0, then = 0;
+    S.jobs.filter(function (j) { return j.app !== "Website"; }).forEach(function (j) {
+      var want = v === "suggested" ? "" : v, o = j.options.filter(function (x) { return x.v === want; })[0];
+      if (want && (!o || o.no)) { skipped++; return; }
+      now += perQ(j, modelOf(j)) * perMonth(j); then += perQ(j, want || j.dflt) * perMonth(j);
       if ((j.chosen || "") !== want) jobs.push({ what: "model", target: j.key, value: want });
     });
     if (!jobs.length) return banner("Nothing to change.");
-    runChanges(jobs, "Updated " + jobs.length + " job" + (jobs.length > 1 ? "s" : "") + ".");
+    var done = "Updated " + jobs.length + " job" + (jobs.length > 1 ? "s" : "") + "." + (skipped ? " " + skipped + " job can't use that AI and was left as it was." : "");
+    if (then - now < 0.5) return runChanges(jobs, done);
+    var yes = el("button", { type: "button", cls: "small", text: "Yes, change them" }), no = el("button", { type: "button", cls: "small ghost", text: "Cancel" });
+    yes.addEventListener("click", function () { clear(conf); runChanges(jobs, done); });
+    no.addEventListener("click", function () { clear(conf); });
+    conf.appendChild(el("div", { cls: "confirm" }, [el("p", { text: "This would cost about " + usd(then) + " a month at your current use (now about " + usd(now) + ")." +
+" Change " + jobs.length + " jobs?" }), el("div", { cls: "btns" }, [yes, no])]));
   });
 
   // ---------- load and draw ----------
@@ -91,95 +100,179 @@
     }).catch(function (e) { if (token()) { $("updated").textContent = ""; banner(e.message, false); } });
   }
 
+  // ---------- cost maths (estimates from list prices) ----------
+  function daysIn(month) { var y = +month.slice(0, 4), m = +month.slice(5, 7); return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function jobApp(j) { return j.key.split(".").slice(1).join("."); }
+  function perQ(j, model) { // US$ for one question of job j on model
+    if (model === "off") return 0;
+    var p = S.prices[model] || [0.75, 3.75], t = j.per || TOK[jobApp(j)] || { tin: 3000, tout: 300 };
+    return (t.tin * p[0] + t.tout * p[1]) / 1e6 + (t.searches || 0) * 0.01;
+  }
+  function perMonth(j) { return j.key === "lookup.medid" ? PACE.medid : (PACE[jobApp(j)] || 0); }
+  function modelOf(j) { return j.chosen || j.dflt; }
+  function costText(j, model) {
+    var q = perQ(j, model), n = perMonth(j);
+    return model === "off" ? "Free" : "About " + usdQ(q) + " a question" + (n ? ", about " + usd(q * n) + " a month at your current use" : " (not used yet this month)");
+  }
+  var TOK = {}, PACE = {};
+
+  function jobRow(j, holder) {
+    var sel = el("select", { "aria-label": j.app + " " + j.title });
+    sel.appendChild(el("option", { value: "", text: "Suggested (" + j.suggested + ")" }));
+    j.options.forEach(function (o) {
+      var op = el("option", { value: o.v, text: o.no ? o.label.replace(/ \(.*\)$/, "") + " (not possible here: " + o.no + ")" : o.label });
+      if (o.no) op.disabled = true;
+      if (o.v === j.chosen) op.selected = true;
+      sel.appendChild(op);
+    });
+    var cost = el("div", { cls: "cost", text: "Now: " + costText(j, modelOf(j)) + "." });
+    var conf = el("div", { cls: "confirm" });
+    sel.addEventListener("change", function () {
+      var v = sel.value, nm = v || j.dflt, now = perQ(j, modelOf(j)) * perMonth(j), then = perQ(j, nm) * perMonth(j);
+      clear(conf);
+      var go = function () { runChanges([{ what: "model", target: j.key, value: v }], j.app + ", " + j.title + ": changed."); };
+      if (then - now < 0.5 && !(j.slow && /opus|fable/.test(nm))) return go();
+      var yes = el("button", { type: "button", cls: "small", text: "Yes, change it" }), no = el("button", { type: "button", cls: "small ghost", text: "Cancel" });
+      yes.addEventListener("click", go);
+      no.addEventListener("click", function () { sel.value = j.chosen || ""; clear(conf); });
+      conf.appendChild(el("p", { text: "This would cost about " + usd(then) + " a month at your current use (now about " + usd(now) + ")." +
+        (j.slow && /opus|fable/.test(nm) ? " Patients will also wait longer for answers." : "") + " Change it?" }));
+      conf.appendChild(el("div", { cls: "btns" }, [yes, no]));
+    });
+    var kids = [el("div", null, [el("div", { cls: "t", text: j.title }), el("div", { cls: "d", text: j.what }), cost]), sel];
+    var pic = PICS[j.key];
+    if (pic) { var a = el("a", { href: pic, target: "_blank", rel: "noopener", cls: "pic" }); a.appendChild(el("img", { src: pic, alt: "Where this shows: " + j.title, loading: "lazy" })); kids.push(a); }
+    else kids.push(el("div", { cls: "sug", text: "Suggested: " + j.suggested }));
+    holder.appendChild(el("div", { cls: "job" + (pic ? " haspic" : "") }, kids));
+    holder.appendChild(conf);
+  }
+  var PICS = { "fast.drhalvey-site": "img/website-search.jpg", "lookup.medid": "img/website-medicine.jpg" };
+
+  function appRow(a, todayBy, holder) {
+    var cap = el("input", { type: "number", min: "0", max: "100000", step: "1", value: String(a.daily_cap), "aria-label": appName(a.app) + " daily limit" });
+    var save = el("button", { type: "button", cls: "small", text: "Save" });
+    save.addEventListener("click", function () {
+      if (Number(cap.value) === a.daily_cap) return banner("Nothing changed.");
+      runChanges([{ what: "app_cap", target: a.app + ".daily_cap", value: Number(cap.value) }], appName(a.app) + " limit saved.");
+    });
+    var tog = el("button", { type: "button", cls: "small ghost", text: a.active ? "Turn off" : "Turn on" });
+    tog.addEventListener("click", function () {
+      if (a.active && !confirmInline(tog, "Turn off AI for " + appName(a.app) + "? It will get no AI answers until you turn it back on.")) return;
+      runChanges([{ what: "app_active", target: a.app + ".active", value: !a.active }], appName(a.app) + (a.active ? " turned off." : " turned on."));
+    });
+    holder.appendChild(el("div", { cls: "app" }, [
+      el("div", null, [el("div", { cls: "name" }, [appName(a.app) + " ", el("span", { cls: "pill " + (a.active ? "on" : "off"), text: a.active ? "On" : "Off" })]),
+        el("div", { cls: "sub", text: int(todayBy[a.app] || 0) + " used today" })]),
+      tog,
+      el("div", { cls: "cap" }, ["Up to", cap, "a day", save])
+    ]));
+  }
+
   function draw() {
-    var s = S, today = perthDay(0), month = today.slice(0, 7);
-    var m = { calls: 0, failed: 0, usd: 0 }, t = { calls: 0, failed: 0, usd: 0 }, byApp = {};
+    var s = S, today = perthDay(0), month = today.slice(0, 7), dayNo = +today.slice(8), dim = daysIn(month);
+    var m = { calls: 0, failed: 0, usd: 0 }, t = { calls: 0, failed: 0, usd: 0 }, byApp = {}, months = {}, tok = {};
     s.usage.forEach(function (u) {
-      if (u.day.slice(0, 7) === month) {
+      var mo = u.day.slice(0, 7), x = months[mo] = months[mo] || { calls: 0, usd: 0 }; x.calls += u.calls; x.usd += u.usd;
+      var k = tok[u.app] = tok[u.app] || { tin: 0, tout: 0, n: 0 }; k.tin += u.tin || 0; k.tout += u.tout || 0; k.n += u.calls;
+      if (mo === month) {
         m.calls += u.calls; m.failed += u.failed; m.usd += u.usd;
         var b = byApp[u.app] = byApp[u.app] || { calls: 0, usd: 0 }; b.calls += u.calls; b.usd += u.usd;
       }
       if (u.day === today) { t.calls += u.calls; t.failed += u.failed; t.usd += u.usd; }
     });
+    TOK = {}; Object.keys(tok).forEach(function (a) { if (tok[a].n) TOK[a] = { tin: tok[a].tin / tok[a].n, tout: tok[a].tout / tok[a].n }; });
+    PACE = {}; Object.keys(byApp).forEach(function (a) { PACE[a] = byApp[a].calls / dayNo * dim; });
+    var medMonth = (s.medid.days || []).filter(function (d) { return d.day.slice(0, 7) === month; }).reduce(function (n, d) { return n + d.looked; }, 0);
+    var medToday = (s.medid.days || []).filter(function (d) { return d.day === today; }).reduce(function (n, d) { return n + d.looked; }, 0);
+    PACE.medid = medMonth / dayNo * dim;
+    var medJob = s.jobs.filter(function (j) { return j.key === "lookup.medid"; })[0];
+    var medUsd = medJob ? perQ(medJob, modelOf(medJob)) * medMonth : 0;
+    var spent = m.usd + medUsd, likely = spent / dayNo * dim;
 
     // alerts: only things that need Ed
     var al = clear($("alerts"));
     var todayBy = {}; s.usage.forEach(function (u) { if (u.day === today) todayBy[u.app] = u.calls; });
     s.apps.forEach(function (a) {
       if (!a.active) al.appendChild(el("p", { cls: "alert", text: appName(a.app) + " is turned off, so it gets no AI answers." }));
-      else if ((todayBy[a.app] || 0) >= a.daily_cap) al.appendChild(el("p", { cls: "alert", text: appName(a.app) + " has used all " + int(a.daily_cap) + " of today's AI questions. It starts again at midnight, or you can raise its limit below." }));
+      else if ((todayBy[a.app] || 0) >= a.daily_cap) al.appendChild(el("p", { cls: "alert", text: appName(a.app) + " has used all " + int(a.daily_cap) + " of today's AI questions. It starts again at midnight, or you can raise its limit." }));
     });
     if (t.failed >= 3) al.appendChild(el("p", { cls: "alert", text: int(t.failed) + " AI questions got no answer today. If this keeps happening, ask Claude to check the relay." }));
     if (!s.keys["Claude (Anthropic)"]) al.appendChild(el("p", { cls: "alert", text: "The Claude key is missing, so every app is using Google's free AI." }));
+    var credit = (s.settings.claude_credit_usd || {}).value || 0;
+    if (credit && likely > credit) al.appendChild(el("p", { cls: "alert", text: "At this pace you'll spend about " + usd(likely) + " this month, more than the " + usd(credit) + " of credit you added." }));
     if (!al.firstChild) al.appendChild(el("p", { cls: "note", text: "All fine. Nothing needs you." }));
 
+    // tiles
     var tiles = clear($("tiles"));
-    [["Spent this month", usd(m.usd), "estimate"],
-     ["Spent today", usd(t.usd), "estimate"],
-     ["AI questions this month", int(m.calls), int(t.calls) + " today"],
-     ["Got no answer", int(m.failed), "this month"]
+    [["Spent this month", usd(spent), usd(t.usd) + " today, estimate"],
+     ["Likely by month end", usd(likely), "at this month's pace"],
+     credit ? ["Claude credit left", usd(Math.max(0, credit - spent)), "of " + usd(credit) + " you added, estimate"] : ["Claude credit left", "Not set", "type it in under Spending"],
+     ["AI questions this month", int(m.calls + medMonth), int(m.failed) + " got no answer"]
     ].forEach(function (x) {
       tiles.appendChild(el("div", { cls: "tile" }, [el("div", { cls: "k", text: x[0] }), el("div", { cls: "v", text: x[1] }), el("div", { cls: "s", text: x[2] })]));
     });
 
-    // cost by app
-    var ba = clear($("byApp")), apps = Object.keys(byApp).sort(function (a, b) { return byApp[b].usd - byApp[a].usd; });
-    var top = Math.max.apply(null, apps.map(function (a) { return byApp[a].usd; }).concat([0.000001]));
-    if (!apps.length) ba.appendChild(el("p", { cls: "muted", text: "No AI use yet this month." }));
-    apps.forEach(function (a) {
-      var fill = el("div", { cls: "fill" }); fill.style.width = Math.max(1, byApp[a].usd / top * 100) + "%";
-      ba.appendChild(el("div", { cls: "barrow" }, [el("div", { text: appName(a) }), el("div", { cls: "track" }, [fill]),
-        el("div", { cls: "usd", text: usd(byApp[a].usd) }), el("div", { cls: "n", text: int(byApp[a].calls) + " questions" })]));
-    });
-    var med = (s.medid.days || []).filter(function (d) { return d.day.slice(0, 7) === month; }).reduce(function (n, d) { return n + d.looked; }, 0);
-    if (med) ba.appendChild(el("p", { cls: "muted small", text: "Also " + int(med) + (med == 1 ? " website medicine look-up" : " website medicine look-ups") + " this month (each costs about 1 to 3 US cents)." }));
+    // website
+    var sw = byApp["drhalvey-site"] || { calls: 0, usd: 0 }, siteUsd = sw.usd + medUsd;
+    var st = clear($("siteStats"));
+    [["Search questions", int(todayBy["drhalvey-site"] || 0) + " today", int(sw.calls) + " this month"],
+     ["Medicine look-ups", int(medToday) + " today", int(medMonth) + " this month"],
+     ["Website cost this month", usd(siteUsd), "estimate"],
+     ["Likely by month end", usd(siteUsd / dayNo * dim), "at this month's pace"]
+    ].forEach(function (x) { st.appendChild(el("div", { cls: "stat" }, [el("div", { cls: "k", text: x[0] }), el("div", { cls: "v", text: x[1] }), el("div", { cls: "s", text: x[2] })])); });
+    var sj = clear($("siteJobs"));
+    s.jobs.filter(function (j) { return j.app === "Website"; }).forEach(function (j) { jobRow(j, sj); });
+    var sl = clear($("siteLimit"));
+    s.apps.filter(function (a) { return a.app === "drhalvey-site"; }).forEach(function (a) { appRow(a, todayBy, sl); });
+    sl.appendChild(el("p", { cls: "muted small", text: "Medicine look-ups have their own limit of " + int(s.models.medid.per_day) + " new names a day. A name is only looked up once." }));
 
-    // jobs
+    // spending: by app this month
+    var ba = clear($("byApp")), rows = Object.keys(byApp).map(function (a) { return { name: appName(a), calls: byApp[a].calls, usd: a === "drhalvey-site" ? siteUsd : byApp[a].usd }; });
+    rows.sort(function (a, b) { return b.usd - a.usd; });
+    var top = Math.max.apply(null, rows.map(function (r) { return r.usd; }).concat([0.000001]));
+    if (!rows.length) ba.appendChild(el("p", { cls: "muted", text: "No AI use yet this month." }));
+    rows.forEach(function (r) {
+      var fill = el("div", { cls: "fill" }); fill.style.width = Math.max(1, r.usd / top * 100) + "%";
+      ba.appendChild(el("div", { cls: "barrow" }, [el("div", { text: r.name }), el("div", { cls: "track" }, [fill]),
+        el("div", { cls: "usd", text: usd(r.usd) }), el("div", { cls: "n", text: int(r.calls) + " questions" })]));
+    });
+    var mo = clear($("months"));
+    Object.keys(months).sort().reverse().slice(0, 3).forEach(function (k) {
+      var x = months[k], cur = k === month, name = new Date(k + "-15T00:00:00Z").toLocaleDateString("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
+      mo.appendChild(el("div", { cls: "mrow" }, [el("div", { cls: "name", text: name + (cur ? " (so far)" : "") }),
+        el("div", { cls: "usd", text: usd(cur ? spent : x.usd) }), el("div", { cls: "n", text: int(x.calls) + " questions" + (cur ? ", likely " + usd(likely) + " by the end" : "") })]));
+    });
+    if (Object.keys(months).sort()[0] > "2026-10") mo.appendChild(el("p", { cls: "muted small", text: "Records start in " + new Date(Object.keys(months).sort()[0] + "-15T00:00:00Z").toLocaleDateString("en-AU", { month: "long", timeZone: "UTC" }) + "." }));
+    var cr = clear($("credit"));
+    var cin = el("input", { type: "number", min: "0", max: "100000", step: "1", value: String(credit || ""), id: "creditIn", placeholder: "0" });
+    var cb = el("button", { type: "button", cls: "small", text: "Save" });
+    cb.addEventListener("click", function () {
+      if (Number(cin.value || 0) === credit) return banner("Nothing changed.");
+      runChanges([{ what: "setting", target: "claude_credit_usd", value: Number(cin.value || 0) }], "Credit saved.");
+    });
+    cr.appendChild(el("div", { cls: "row" }, [el("label", { cls: "lab", "for": "creditIn", text: "Credit you added this month, in US$" }), cin, cb]));
+
+    // jobs (other apps)
     var note = $("modelsNote");
     note.hidden = s.models_live;
     note.textContent = "Your choices are saved, but they only start working once you approve the update I've asked you about in the chat. Until then every job uses its suggested AI.";
     var setAll = $("setAll");
     while (setAll.options.length > 1) setAll.remove(1);
     setAll.appendChild(el("option", { value: "suggested", text: "Suggested for each job" }));
-    (s.jobs[0] ? s.jobs[0].options : []).forEach(function (o) { setAll.appendChild(el("option", { value: o.v, text: o.label })); });
+    (s.model_opts || []).forEach(function (o) { setAll.appendChild(el("option", { value: o.v, text: o.label })); });
     var jb = clear($("jobs")), last = "";
-    s.jobs.forEach(function (j) {
+    s.jobs.filter(function (j) { return j.app !== "Website"; }).forEach(function (j) {
       if (j.app !== last) { jb.appendChild(el("div", { cls: "group", text: j.app })); last = j.app; }
-      var sel = el("select", { "aria-label": j.app + " " + j.title });
-      sel.appendChild(el("option", { value: "", text: "Suggested" }));
-      j.options.forEach(function (o) { var op = el("option", { value: o.v, text: o.label }); if (o.v === j.chosen) op.selected = true; sel.appendChild(op); });
-      sel.addEventListener("change", function () {
-        runChanges([{ what: "model", target: j.key, value: sel.value }], j.app + ", " + j.title + ": changed.");
-      });
-      jb.appendChild(el("div", { cls: "job" }, [el("div", null, [el("div", { cls: "t", text: j.title }), el("div", { cls: "d", text: j.what })]),
-        sel, el("div", { cls: "sug", text: "Suggested: " + j.suggested })]));
+      jobRow(j, jb);
     });
     jb.appendChild(el("div", { cls: "group", text: "Set somewhere else" }));
     [["Recipe Bank", "Recipes. Uses Claude Sonnet, set inside the Recipe Bank app."],
      ["SIOP", "Pre-op preps. Uses Claude Opus 5.6 on your Mac and your Claude subscription. Change it on SIOP's own Usage page."]]
       .forEach(function (x) { jb.appendChild(el("div", { cls: "job fixed" }, [el("div", null, [el("div", { cls: "t", text: x[0] }), el("div", { cls: "d", text: x[1] })])])); });
 
-    // apps: daily limit + on/off
+    // other apps: daily limit + on/off
     var ap = clear($("apps"));
-    s.apps.forEach(function (a) {
-      var cap = el("input", { type: "number", min: "0", max: "100000", step: "1", value: String(a.daily_cap), "aria-label": appName(a.app) + " daily limit" });
-      var save = el("button", { type: "button", cls: "small", text: "Save" });
-      save.addEventListener("click", function () {
-        if (Number(cap.value) === a.daily_cap) return banner("Nothing changed.");
-        runChanges([{ what: "app_cap", target: a.app + ".daily_cap", value: Number(cap.value) }], appName(a.app) + " limit saved.");
-      });
-      var tog = el("button", { type: "button", cls: "small ghost", text: a.active ? "Turn off" : "Turn on" });
-      tog.addEventListener("click", function () {
-        if (a.active && !confirmInline(tog, "Turn off AI for " + appName(a.app) + "? It will get no AI answers until you turn it back on.")) return;
-        runChanges([{ what: "app_active", target: a.app + ".active", value: !a.active }], appName(a.app) + (a.active ? " turned off." : " turned on."));
-      });
-      ap.appendChild(el("div", { cls: "app" }, [
-        el("div", null, [el("div", { cls: "name" }, [appName(a.app) + " ", el("span", { cls: "pill " + (a.active ? "on" : "off"), text: a.active ? "On" : "Off" })]),
-          el("div", { cls: "sub", text: int(todayBy[a.app] || 0) + " used today" })]),
-        tog,
-        el("div", { cls: "cap" }, ["Up to", cap, "a day", save])
-      ]));
-    });
+    s.apps.filter(function (a) { return a.app !== "drhalvey-site"; }).forEach(function (a) { appRow(a, todayBy, ap); });
 
     // log
     var lg = clear($("log"));
@@ -219,6 +312,7 @@
     var sb = clear($("settings"));
     var plain = { monthly_budget_usd: "Monthly budget for paid apps, in US$ (no app is paid at the moment)", web_daily_cap: "Google web searches a day, all apps together" };
     Object.keys(s.settings).forEach(function (name) {
+      if (name === "claude_credit_usd") return;
       var x = s.settings[name];
       var inp = el("input", { type: "number", min: String(x.min), max: String(x.max), step: "1", value: String(x.value), id: "set-" + name });
       var b = el("button", { type: "button", cls: "small", text: "Save" });
@@ -244,7 +338,7 @@
       var j = (S.jobs || []).filter(function (x) { return x.key === L.target; })[0];
       return (j ? j.app + ", " + j.title : L.target) + ": " + nice(L.old_value) + " to " + nice(L.new_value);
     }
-    if (L.what === "setting") return ((S.settings[L.target] || {}).label || L.target) + ": " + nice(L.old_value) + " to " + nice(L.new_value);
+    if (L.what === "setting") return ((S.settings[L.target] || {}).label || L.target) + ": " + (L.old_value == null ? "not set" : nice(L.old_value)) + " to " + nice(L.new_value);
     if (p[1] === "active") return appName(p[0]) + " turned " + (L.new_value ? "on" : "off");
     return appName(p[0]) + (p[1] === "daily_cap" ? " daily limit: " : " limit per device: ") + nice(L.old_value) + " to " + nice(L.new_value);
   }

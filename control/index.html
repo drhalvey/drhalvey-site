@@ -36,32 +36,56 @@
 
     <section class="tiles" id="tiles"></section>
 
-    <section class="card">
-      <h2>What each app cost this month</h2>
-      <div id="byApp"></div>
-      <p class="muted small">These are estimates worked out from list prices. Your real Claude bill is on the
-        <a href="https://console.anthropic.com/usage" target="_blank" rel="noopener noreferrer">Anthropic website</a>.</p>
-    </section>
-
-    <section class="card">
-      <div class="head-row">
-        <h2>Which AI does each job</h2>
-        <label class="setall"><span class="sr">Set every job to</span>
-          <select id="setAll"><option value="">Set everything to...</option></select></label>
-      </div>
+    <section class="card site">
+      <h2>Your website</h2>
+      <p class="muted small">The AI patients use on drhalvey.com.au. Tap a picture to see where it shows.</p>
+      <div class="stats" id="siteStats"></div>
       <p id="modelsNote" class="note" hidden></p>
-      <div id="jobs"></div>
+      <div id="siteJobs"></div>
+      <div id="siteLimit"></div>
     </section>
 
     <section class="card">
-      <h2>Daily limits</h2>
-      <p class="muted small">The most AI questions each app can ask in a day (midnight to midnight, Perth time). Turning an app off stops all its AI until you turn it back on.</p>
-      <div id="apps"></div>
+      <h2>Spending</h2>
+      <div id="byApp"></div>
+      <h3>Month by month</h3>
+      <div id="months"></div>
+      <h3>Your Claude credit</h3>
+      <p class="muted small">Anthropic doesn't let other programs read your balance, so type in what you added this month and the page works out roughly what's left. Your real balance and bill are on the
+        <a href="https://platform.claude.com/settings/billing" target="_blank" rel="noopener noreferrer">Anthropic billing page</a>.</p>
+      <div id="credit"></div>
+      <p class="muted small">All costs here are estimates worked out from list prices.</p>
+    </section>
+
+    <section class="card">
+      <details id="otherApps">
+        <summary>Your other apps: Diary, Place Bank, Memebank</summary>
+        <div class="head-row">
+          <h3>Which AI does each job</h3>
+          <label class="setall"><span class="sr">Set every job to</span>
+            <select id="setAll"><option value="">Set everything to...</option></select></label>
+        </div>
+        <div id="setAllConfirm"></div>
+        <div id="jobs"></div>
+        <h3>Daily limits</h3>
+        <p class="muted small">The most AI questions each app can ask in a day (midnight to midnight, Perth time). Turning an app off stops all its AI until you turn it back on.</p>
+        <div id="apps"></div>
+      </details>
     </section>
 
     <section class="card">
       <h2>Recent changes</h2>
       <div id="log"></div>
+    </section>
+
+    <section class="card explain">
+      <h2>How it all works, in plain words</h2>
+      <p>Think of the AI as a very clever helper who lives far away. Your apps can't talk to the helper directly, so they send their questions to a post office that belongs to you, called the <b>AI hub</b>.</p>
+      <p>The AI hub holds your secret key. The key is like a library card: it proves the questions come from you, and Anthropic sends the bill to you. The key never leaves the hub, so nobody visiting your website can see or copy it.</p>
+      <p>When a patient types a question on your website, it goes to the hub. The hub sends it to the helper you picked on this page, gets the answer back and shows it to the patient. If that helper is busy or broken, the hub asks Google's free helper instead, so patients still get an answer.</p>
+      <p>Every question costs a tiny bit of money. Bigger, cleverer helpers (Opus, Fable) cost more and take longer than small fast ones (Haiku). This page counts every question and works out roughly what it cost.</p>
+      <p>The daily limits are like a piggy bank rule: once an app has asked its number of questions for the day, the hub stops sending more until midnight. That way a busy day, or someone mucking about on your website, can never run up a big bill.</p>
+      <p>Only you can change anything here, because the page asks for your password first.</p>
     </section>
 
     <section class="card">
@@ -78,7 +102,7 @@
         <p class="muted small">The keys themselves are never shown here. This only tells you if each one is set up.</p>
         <ul id="keys" class="keys"></ul>
         <p class="small">Provider websites:
-          <a href="https://console.anthropic.com/usage" target="_blank" rel="noopener noreferrer">Anthropic</a> ·
+          <a href="https://platform.claude.com/spending/cost" target="_blank" rel="noopener noreferrer">Anthropic</a> ·
           <a href="https://aistudio.google.com/usage" target="_blank" rel="noopener noreferrer">Google AI Studio</a></p>
         <h3>Change password</h3>
         <form id="passForm" class="stack">
