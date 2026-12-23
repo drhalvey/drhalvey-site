@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://bbwjroytqxynborrqylr.supabase.co; base-uri 'none'; form-action 'none'">
+<title>AI control centre</title>
+<link rel="stylesheet" href="control.css">
+</head>
+<body>
+<header class="top">
+  <h1>AI control centre</h1>
+  <div class="top-actions" id="topActions" hidden>
+    <span id="updated" class="muted"></span>
+    <button type="button" id="refresh">Refresh</button>
+    <button type="button" id="logout" class="ghost">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <section id="login" class="card narrow" hidden>
+    <h2>Sign in</h2>
+    <form id="loginForm">
+      <label for="pass">Passphrase</label>
+      <input id="pass" type="password" autocomplete="current-password" required minlength="8">
+      <button type="submit">Sign in</button>
+      <p id="loginMsg" class="msg" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <p id="banner" class="msg" role="status"></p>
+
+    <section class="tiles" id="tiles"></section>
+
+    <section class="card">
+      <h2>Calls per day, last 30 days</h2>
+      <div id="chartCalls" class="chart"></div>
+      <h2>Estimated cost per day (US$), last 30 days</h2>
+      <div id="chartCost" class="chart"></div>
+      <p class="muted small">Costs are estimates from list prices and token counts. Your real Claude bill is on the
+        <a href="https://console.anthropic.com/usage" target="_blank" rel="noopener noreferrer">Anthropic Console</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Apps</h2>
+      <p class="muted small">A day runs midnight to midnight Perth time. Changes reach the relay within a minute.</p>
+      <div class="scroll"><table id="apps"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Which model answered, last 30 days</h2>
+      <div class="scroll"><table id="served"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Limits</h2>
+      <div id="settings"></div>
+    </section>
+
+    <section class="card">
+      <h2>Models in use</h2>
+      <p class="muted small">Each app tries Claude first on your own Anthropic key, then falls back to the free models in order.</p>
+      <div class="scroll"><table id="models"></table></div>
+      <div id="medid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Keys</h2>
+      <p class="muted small">Keys are never shown here; this only says whether each is set.</p>
+      <ul id="keys" class="keys"></ul>
+      <p class="small">Provider dashboards:
+        <a href="https://console.anthropic.com/usage" target="_blank" rel="noopener noreferrer">Anthropic</a> ·
+        <a href="https://aistudio.google.com/usage" target="_blank" rel="noopener noreferrer">Google AI Studio</a> ·
+        <a href="https://console.groq.com/dashboard/usage" target="_blank" rel="noopener noreferrer">Groq</a></p>
+    </section>
+
+    <section class="card">
+      <h2>Recent changes</h2>
+      <div class="scroll"><table id="log"></table></div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Change passphrase</summary>
+        <form id="passForm" class="stack">
+          <label for="oldPass">Current passphrase</label>
+          <input id="oldPass" type="password" autocomplete="current-password" required>
+          <label for="newPass">New passphrase (at least 12 characters)</label>
+          <input id="newPass" type="password" autocomplete="new-password" required minlength="12">
+          <button type="submit">Change passphrase</button>
+          <p id="passMsg" class="msg" role="alert"></p>
+        </form>
+      </details>
+    </section>
+  </div>
+</main>
+<script src="control.js"></script>
+</body>
+</html>
