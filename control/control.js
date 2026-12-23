@@ -44,8 +44,8 @@
   function niceModel(k) {
     if (k === "none") return "No model answered (failed)";
     return k.replace(/^anthropic\//, "Claude: ").replace(/^claude-web\//, "Claude + web: ").replace(/^claude-plan\//, "Claude plan: ")
-      .replace(/^claude:/, "Claude: ").replace(/^gemini\//, "Gemini: ").replace(/^groq\//, "Groq: ").replace(/^web\//, "Gemini + Google: ")
-      .replace(/claude-(haiku|sonnet|opus)-(\d+)-(\d+)/, function (_, n, a, b) { return n.charAt(0).toUpperCase() + n.slice(1) + " " + a + "." + b; });
+      .replace(/^claude:/, "Claude: ").replace(/^paid:/, "Gemini (paid): ").replace(/^gemini\//, "Gemini: ").replace(/^groq\//, "Groq: ").replace(/^web\//, "Gemini + Google: ")
+      .replace(/claude-(haiku|sonnet|opus)-(\d+)-(\d+)/g, function (_, n, a, b) { return n.charAt(0).toUpperCase() + n.slice(1) + " " + a + "." + b; });
   }
   function banner(text, ok) { var b = $("banner"); b.textContent = text || ""; b.className = "msg" + (ok === false ? " err" : ""); }
 
