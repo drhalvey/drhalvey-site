@@ -1,6 +1,6 @@
 {
  "about": "General peri-operative medicine and fasting rules from drhalvey.com.au/medicine-timing.html. A general guide; the hospital's times come first. Built by scripts/build-rules.js; do not edit by hand.",
- "version": "d87caac9cee6",
+ "version": "f6704447e413",
  "source": "medicine-timing.html",
  "rules": {
   "CONTINUE": {
@@ -656,28 +656,32 @@
   {
    "generic": "sitagliptin",
    "brands": [
-    "Januvia"
+    "Januvia",
+    "Janumet"
    ],
    "rule": "DIAB_TABLET"
   },
   {
    "generic": "linagliptin",
    "brands": [
-    "Trajenta"
+    "Trajenta",
+    "Jentadueto"
    ],
    "rule": "DIAB_TABLET"
   },
   {
    "generic": "vildagliptin",
    "brands": [
-    "Galvus"
+    "Galvus",
+    "Galvumet"
    ],
    "rule": "DIAB_TABLET"
   },
   {
    "generic": "saxagliptin",
    "brands": [
-    "Onglyza"
+    "Onglyza",
+    "Kombiglyze"
    ],
    "rule": "DIAB_TABLET"
   },
@@ -709,7 +713,9 @@
    "brands": [
     "Forxiga",
     "Xigduo",
-    "Qtern"
+    "Qtern",
+    "Qternmet",
+    "Sidapvia"
    ],
    "rule": "SGLT2"
   },
@@ -2242,12 +2248,12 @@
  "doac": {
   "lastDoseDaysBefore": {
    "dabigatran": {
-    "normalKidneys": 3,
-    "reducedKidneys": 5
+    "normalKidneys": 4,
+    "reducedKidneys": 6
    },
    "apixabanRivaroxabanEdoxaban": {
-    "normalKidneys": 3,
-    "reducedKidneys": 4
+    "normalKidneys": 4,
+    "reducedKidneys": 5
    }
   }
  },

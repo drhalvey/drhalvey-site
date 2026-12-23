@@ -63,6 +63,7 @@
     if(DF[tk]||SYN[tk]||tk.length<5) return tk;
     var best=null,bd=3;
     for(var i=0;i<VOCAB.length;i++){var w=VOCAB[i]; if(Math.abs(w.length-tk.length)>2||w[0]!==tk[0]) continue; var d=lev(tk,w); if(d<bd||(d===bd&&best&&DF[w]>DF[best])){bd=d;best=w;}}
+    if(!(best&&bd<=1)) for(var k=0;k<MEDKEYS.length;k++){ var m=MEDKEYS[k]; if(m[0]===tk[0]&&Math.abs(m.length-tk.length)<=1&&lev(tk,m)<=1) return m; }   /* a misspelt medicine brand */
     return (best&&bd<=(tk.length>=8?2:1))?best:tk;
   }
   function terms(q){
@@ -123,7 +124,7 @@
     "Patients type everyday questions, often misspelt, the night before surgery. Each catalogue line is: number | section title | page | the first words of that section. "+
     "Pick the entries whose text most directly answers what the patient is asking, best first, up to 6. "+
     "Work out what the patient means: Ozempic, Mounjaro, Wegovy and Trulicity are GLP-1 medicines; Xarelto, Eliquis, warfarin and Pradaxa are blood thinners; "+
-    "Jardiance and Forxiga are SGLT2 diabetes medicines; 'put to sleep' or 'going under' is a general anaesthetic; 'nil by mouth' or 'can I eat' is fasting; "+
+    "Jardiance, Forxiga, Xigduo, Qtern, Sidapvia, Steglatro, Glyxambi and any medicine ending in -gliflozin are SGLT2 medicines ('flozins'); 'put to sleep' or 'going under' is a general anaesthetic; 'nil by mouth' or 'can I eat' is fasting; "+
     "'c section' is caesarean; snoring is sleep apnoea; vaping is smoking. A specific section beats a whole page; a procedure page beats a general page only when the patient names the procedure. "+
     "Reply with ONLY a JSON array of entry numbers, for example [12,40,7]. Reply [] if nothing fits. Never answer the question.";
   var CAT=IDX.map(function(e,i){return i+'|'+e.t+'|'+(e.s||'page')+'|'+(e.d||'').slice(0,110);}).join('\n');
@@ -189,11 +190,26 @@
   var RX_GLP=/\b(ozempic|wegovy|mounjaro|trulicity|saxenda|rybelsus|semaglutide|tirzepatide|dulaglutide|liraglutide|glp ?-?1|weight loss injection)\b/;
   var RX_MEDS=/\b(tablets?|medicines?|medications?|pills?|meds|injections?|inhalers?|puffers?)\b/;
   var medWords=null;
-  function prepMeds(){ if(medWords||!window.DRH_TOOLS) return; medWords={}; window.DRH_TOOLS.findMeds(function(md){ (md.meds||[]).forEach(function(x){ [x[0]].concat(x[1]).forEach(function(n){ n=String(n).toLowerCase(); if(n.length>=4) medWords[n]=1; }); }); }); }
+  /* every medicine and brand in the planner list (assets/periop-rules.json) is a search word, so a brand the
+     search has never seen, such as Sidapvia, finds its medicine class and pages (23/12/2026) */
+  var CLASS_WORDS={SGLT2:'diabetes sglt2 flozins',DIAB_TABLET:'diabetes',GLP1:'glp-1 glp1',GLP1_ORAL:'glp-1 glp1',INSULIN:'diabetes insulin',
+    DOAC:'blood thinners',WARFARIN:'blood thinners warfarin',CLOPIDOGREL:'blood thinners',TICAGRELOR:'blood thinners',PRASUGREL:'blood thinners',
+    DIPYRIDAMOLE:'blood thinners',LMWH:'blood thinners',ASPIRIN:'aspirin blood thinners'};
+  function prepMeds(){ if(medWords||!window.DRH_TOOLS) return; medWords={}; window.DRH_TOOLS.findMeds(function(md){
+    (md.meds||[]).forEach(function(x){ [x[0]].concat(x[1]).forEach(function(n){ n=String(n).toLowerCase();
+      if(n.length>=4) medWords[n]=1;
+      var key=n.replace(/[^a-z0-9]/g,''); if(key.length>=4&&!SYN[key]&&!STOP[key]) SYN[key]=(x[0]+' '+(CLASS_WORDS[x[2]]||'medicines')).toLowerCase(); }); });
+    MEDKEYS=Object.keys(medWords).filter(function(k){return k.length>=6&&k.indexOf(' ')<0;});
+    var q=input.value.trim(); if(q.length>=2&&document.activeElement===input) update(false);   /* the list arrived after the patient typed */
+  }); }
+  var MEDKEYS=[];
   function findMedWord(q){
     if(!medWords) return null; var ws=q.toLowerCase().replace(/[^a-z0-9 -]/g,' ').split(/\s+/);
     for(var i=0;i<ws.length;i++){ if(ws[i].length>=4&&medWords[ws[i]]) return ws[i]; }
     for(i=0;i<ws.length-1;i++){ var two=ws[i]+' '+ws[i+1]; if(medWords[two]) return two; }
+    /* one slip of spelling in a longer name (Jardience, Sidapvea) still finds the medicine */
+    for(i=0;i<ws.length;i++){ var w=ws[i]; if(w.length<6||STOP[w]||DF[w]) continue;
+      for(var k=0;k<MEDKEYS.length;k++){ var m=MEDKEYS[k]; if(m[0]===w[0]&&Math.abs(m.length-w.length)<=1&&lev(w,m)<=1) return m; } }
     return null;
   }
   /* questions the adult before-surgery rules must not answer (07/10/2026 break tests):
