@@ -263,6 +263,10 @@
       sp.appendChild(el("div", null, [el("div", { cls: "t", text: j.title }), el("div", { cls: "d", text: j.what }), a]));
     });
     $("costLine").textContent = "Cost this month: " + usd(siteUsd) + " for the website, " + usd(spent) + " for all your apps.";
+    var cl = clear($("creditLine")); // estimate only: Anthropic's billing page is the one place that knows the real balance
+    cl.appendChild(document.createTextNode(credit ? "Monthly Claude credit: about " + usd(spent) + " of your " + usd(credit) + " used (estimate). "
+      : "Monthly Claude credit: not set yet. Add it under Costs and credit. "));
+    cl.appendChild(el("a", { href: "https://platform.claude.com/spending/billing", target: "_blank", rel: "noopener noreferrer", text: "See the real figure" }));
     var sl = clear($("siteLimit")), ss = clear($("siteSwitch"));
     s.apps.filter(function (a) { return a.app === "drhalvey-site"; }).forEach(function (a) { siteSwitch(a, ss); appRow(a, todayBy, sl, true); });
     sl.appendChild(el("p", { cls: "muted small", text: "Medicine look-ups have their own limit of " + int(s.models.medid.per_day) + " new names a day. A name is only looked up once." }));
