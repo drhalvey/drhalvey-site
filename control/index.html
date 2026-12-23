@@ -35,12 +35,23 @@
     <div id="alerts"></div>
 
     <section class="card site">
-      <h2>AI on your website</h2>
       <div id="siteSwitch"></div>
-      <p id="costLine" class="costline"></p>
-      <p id="creditLine" class="muted small"></p>
+      <div class="graphics">
+        <div class="panel">
+          <h3>Monthly credit</h3>
+          <div id="creditRing"></div>
+          <p id="costLine" class="costline"></p>
+          <p class="muted small">Estimate. <a href="https://platform.claude.com/spending/billing" target="_blank" rel="noopener noreferrer">Real figure</a></p>
+        </div>
+        <div class="panel">
+          <h3>Website questions a day</h3>
+          <div id="siteBars" class="chart"></div>
+          <p id="siteToday" class="costline"></p>
+          <p class="muted small">Last 14 days</p>
+        </div>
+      </div>
       <p id="modelsNote" class="note" hidden></p>
-      <h3>Which AI answers, and roughly what it costs</h3>
+      <h3>Pick the AI <span class="muted small">(US$ a month, roughly)</span></h3>
       <div id="siteJobs"></div>
     </section>
 

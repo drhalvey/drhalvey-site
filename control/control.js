@@ -116,16 +116,65 @@
   }
   var TOK = {}, PACE = {};
 
-  function jobRow(j, holder, simple) { // simple: one line, each AI with its monthly cost (the website jobs)
+  // ---------- pictures ----------
+  function svg(cls, box, parts, label) {
+    var NS = "http://www.w3.org/2000/svg", n = document.createElementNS(NS, "svg");
+    n.setAttribute("viewBox", box); n.setAttribute("class", cls);
+    if (label) { n.setAttribute("role", "img"); n.setAttribute("aria-label", label); } else n.setAttribute("aria-hidden", "true");
+    parts.forEach(function (p) { var e = document.createElementNS(NS, p[0]); for (var k in p[1]) e.setAttribute(k, p[1][k]); if (p[2] != null) e.textContent = p[2]; n.appendChild(e); });
+    return n;
+  }
+  var ICONS = {
+    "fast.drhalvey-site": [["circle", { cx: 10, cy: 10, r: 6.5 }], ["path", { d: "M15 15l6 6" }]],
+    "lookup.medid": [["rect", { x: 1.5, y: 7.5, width: 21, height: 9, rx: 4.5, transform: "rotate(-40 12 12)" }], ["path", { d: "M9.1 8.6l5.8 6.9" }]],
+    answers: [["path", { d: "M3 4h18v12H11l-5 5v-5H3z" }], ["path", { d: "M12 6.5l1.1 2.4 2.4 1.1-2.4 1.1L12 13.5l-1.1-2.4L8.5 10l2.4-1.1z" }]]
+  };
+  function shortUsd(n) { return n < 0.01 ? "under 1c" : n < 0.995 ? Math.round(n * 100) + "c" : "$" + n.toFixed(2); }
+  function shortName(o) { return o.v === "off" ? "Google" : o.label.replace(/ \(.*\)$/, "").replace(/^Claude /, "").replace(/ [\d.]+$/, ""); }
+
+  // Website jobs: a picture and a scale of AIs, small to large. Every pick asks first, so a stray tap changes nothing.
+  function jobCard(j, holder) {
+    var conf = el("div", { cls: "confirm" }), cur = modelOf(j), n = perMonth(j);
+    var opts = j.options.filter(function (o) { return !o.no; }).sort(function (a, b) { return perQ(j, a.v) - perQ(j, b.v); });
+    var scale = el("div", { cls: "scale", role: "group", "aria-label": "AI for " + j.title });
+    opts.forEach(function (o) {
+      var on = o.v === cur, size = { off: 0, "claude-haiku-5-5": 1, "claude-sonnet-5-6": 2, "claude-opus-5-6": 3, "claude-fable-5-2": 4 }[o.v];
+      var price = o.v === "off" ? "free" : n ? shortUsd(perQ(j, o.v) * n) : "";
+      var b = el("button", { type: "button", cls: "step" + (on ? " picked" : ""), "aria-pressed": String(on) }, [
+        el("span", { cls: "ballwrap" }, [el("span", { cls: "ball s" + (size == null ? 2 : size), text: on ? "\u2713" : "" })]),
+        el("span", { cls: "nm", text: shortName(o) }), el("span", { cls: "pr", text: price })]);
+      b.addEventListener("click", function () {
+        clear(conf);
+        if (on) return;
+        var yes = el("button", { type: "button", text: "Yes, use " + shortName(o) }), no = el("button", { type: "button", cls: "ghost", text: "Cancel" });
+        yes.addEventListener("click", function () { yes.disabled = true; runChanges([{ what: "model", target: j.key, value: o.v === j.dflt ? "" : o.v }], j.title + ": now " + shortName(o) + "."); });
+        no.addEventListener("click", function () { clear(conf); b.focus(); });
+        conf.appendChild(el("p", { text: "Use " + shortName(o) + " for this?" + (o.v === "off" ? " It's free." : n ? " About " + usd(perQ(j, o.v) * n) + " a month." : "") +
+          (j.slow && /opus|fable/.test(o.v) ? " Patients wait longer for answers." : "") }));
+        conf.appendChild(el("div", { cls: "btns" }, [yes, no]));
+      });
+      scale.appendChild(b);
+    });
+    holder.appendChild(el("div", { cls: "jobcard" }, [
+      el("a", { href: PICS[j.key], target: "_blank", rel: "noopener", cls: "shot" }, [el("img", { src: PICS[j.key], alt: "Where this shows on your website: " + j.title })]),
+      el("div", { cls: "jobbody" }, [
+        el("div", { cls: "jobhead" }, [svg("ico", "0 0 24 24", ICONS[j.key] || ICONS.answers), el("span", { text: j.title })]),
+        scale, el("div", { cls: "ends" }, [el("span", { text: "Cheap, quick" }), el("span", { cls: "wedge" }), el("span", { text: "Clever, dear" })]), conf])]));
+  }
+
+  function creditRing(holder, credit, spent) {
+    var r = 62, c = 2 * Math.PI * r, used = credit ? Math.min(1, spent / credit) : 0, left = Math.max(0, credit - spent);
+    var parts = [["circle", { cx: 80, cy: 80, r: r, "class": credit ? "track" : "track unset" }]];
+    if (credit && used < 1) parts.push(["circle", { cx: 80, cy: 80, r: r, "class": "left", "stroke-dasharray": (c * (1 - used)) + " " + c, transform: "rotate(-90 80 80)" }]);
+    parts.push(["text", { x: 80, y: 82, "class": "num" }, credit ? "$" + (left >= 100 ? Math.floor(left) : left.toFixed(2)) : "?"]);
+    parts.push(["text", { x: 80, y: 102, "class": "cap" }, credit ? "left of US$" + credit : "not set yet"]);
+    holder.appendChild(svg("ring", "0 0 160 160", parts, credit ? "Estimated credit left: " + usd(left) + " of " + usd(credit) : "Monthly credit not set yet"));
+  }
+
+  function jobRow(j, holder) {
     var sel = el("select", { "aria-label": j.app + " " + j.title });
-    if (!simple) sel.appendChild(el("option", { value: "", text: "Suggested (" + j.suggested + ")" }));
+    sel.appendChild(el("option", { value: "", text: "Suggested (" + j.suggested + ")" }));
     j.options.forEach(function (o) {
-      if (simple) {
-        if (o.no) return;
-        var so = el("option", { value: o.v === j.dflt ? "" : o.v, text: o.label.replace(/ \(.*\)$/, "").replace(/^Claude /, "") + (o.v === "off" ? "" : ", " + usd(perQ(j, o.v) * perMonth(j)) + " a month") });
-        if (o.v === modelOf(j)) so.selected = true;
-        return sel.appendChild(so);
-      }
       var op = el("option", { value: o.v, text: o.no ? o.label.replace(/ \(.*\)$/, "") + " (not possible here: " + o.no + ")" : o.label });
       if (o.no) op.disabled = true;
       if (o.v === j.chosen) op.selected = true;
@@ -140,14 +189,13 @@
       if (then - now < 0.5 && !(j.slow && /opus|fable/.test(nm))) return go();
       var yes = el("button", { type: "button", cls: "small", text: "Yes, change it" }), no = el("button", { type: "button", cls: "small ghost", text: "Cancel" });
       yes.addEventListener("click", go);
-      no.addEventListener("click", function () { sel.value = simple && j.chosen === j.dflt ? "" : j.chosen || ""; clear(conf); });
+      no.addEventListener("click", function () { sel.value = j.chosen || ""; clear(conf); });
       conf.appendChild(el("p", { text: "This would cost about " + usd(then) + " a month at your current use (now about " + usd(now) + ")." +
         (j.slow && /opus|fable/.test(nm) ? " Patients will also wait longer for answers." : "") + " Change it?" }));
       conf.appendChild(el("div", { cls: "btns" }, [yes, no]));
     });
     var kids = [el("div", null, [el("div", { cls: "t", text: j.title }), el("div", { cls: "d", text: j.what }), cost]), sel];
     var pic = PICS[j.key];
-    if (simple) { holder.appendChild(el("div", { cls: "job simple" }, [el("div", { cls: "t", text: j.title }), sel])); holder.appendChild(conf); return; }
     if (pic) { var a = el("a", { href: pic, target: "_blank", rel: "noopener", cls: "pic" }); a.appendChild(el("img", { src: pic, alt: "Where this shows: " + j.title, loading: "lazy" })); kids.push(a); }
     else kids.push(el("div", { cls: "sug", text: "Suggested: " + j.suggested }));
     holder.appendChild(el("div", { cls: "job" + (pic ? " haspic" : "") }, kids));
@@ -175,12 +223,12 @@
     ]));
   }
 
-  // Website: one big main switch for its AI answers, away from the daily limit (Ed 23/12/2026: a mis-tap on the small
+  // Website: one plain toggle in the card heading for its AI answers, away from the daily limit (Ed 23/12/2026: a mis-tap on the small
   // "Turn off" button beside Save left patients without AI answers for hours). On is one press; off asks first, right here.
   function siteSwitch(a, holder) {
     var on = a.active, conf = el("div", { cls: "confirm" });
-    var sw = el("button", { type: "button", cls: "bigswitch", role: "switch", "aria-checked": String(on), "aria-label": "AI answers on your website" },
-      [el("span", { cls: "word", text: on ? "ON" : "OFF" }), el("span", { cls: "knob" })]);
+    var sw = el("button", { type: "button", cls: "toggle", role: "switch", "aria-checked": String(on), "aria-label": "AI answers on your website" },
+      [el("span", { cls: "knob" })]);
     function set(value) {
       sw.disabled = true; clear(conf);
       runChanges([{ what: "app_active", target: a.app + ".active", value: value }], "AI answers on your website turned " + (value ? "on." : "off."));
@@ -195,11 +243,10 @@
       conf.appendChild(el("div", { cls: "btns" }, [keep, off]));
       keep.focus();
     });
-    holder.appendChild(el("div", { cls: "mainswitch " + (on ? "is-on" : "is-off") }, [
-      el("div", null, [el("div", { cls: "big", text: "AI answers are " + (on ? "ON" : "OFF") }),
-        el("div", { cls: "d", text: on ? "Patients who search your website get an AI answer."
-          : "Your website is still up, but patients who search it get no AI answer. Questions asked while it's off aren't counted. Press the switch to turn AI answers back on." })]),
-      sw, conf]));
+    holder.appendChild(el("div", { cls: "sitehead " + (on ? "is-on" : "is-off") }, [
+      el("h2", { text: "Your website" }),
+      el("div", { cls: "togwrap" }, [el("span", { cls: "toglabel", text: "AI answers " + (on ? "on" : "off") }), sw]),
+      on ? null : el("p", { cls: "offnote", text: "Your website is still up, but patients get no AI answers." }), conf]));
   }
 
   function draw() {
@@ -256,20 +303,23 @@
      ["Likely by month end", usd(siteUsd / dayNo * dim), "at this month's pace"]
     ].forEach(function (x) { st.appendChild(el("div", { cls: "stat" }, [el("div", { cls: "k", text: x[0] }), el("div", { cls: "v", text: x[1] }), el("div", { cls: "s", text: x[2] })])); });
     var sj = clear($("siteJobs"));
-    s.jobs.filter(function (j) { return j.app === "Website"; }).forEach(function (j) { jobRow(j, sj, true); });
+    s.jobs.filter(function (j) { return j.app === "Website"; }).forEach(function (j) { jobCard(j, sj); });
     var sp = clear($("sitePics"));
     s.jobs.filter(function (j) { return PICS[j.key]; }).forEach(function (j) {
       var a = el("a", { href: PICS[j.key], target: "_blank", rel: "noopener", cls: "pic" }, [el("img", { src: PICS[j.key], alt: "Where this shows: " + j.title, loading: "lazy" })]);
       sp.appendChild(el("div", null, [el("div", { cls: "t", text: j.title }), el("div", { cls: "d", text: j.what }), a]));
     });
-    $("costLine").textContent = "Cost this month: " + usd(siteUsd) + " for the website, " + usd(spent) + " for all your apps.";
-    var cl = clear($("creditLine")); // estimate only: Anthropic's billing page is the one place that knows the real balance
-    cl.appendChild(document.createTextNode(credit ? "Monthly Claude credit: about " + usd(spent) + " of your " + usd(credit) + " used (estimate). "
-      : "Monthly Claude credit: not set yet. Add it under Costs and credit. "));
-    cl.appendChild(el("a", { href: "https://platform.claude.com/spending/billing", target: "_blank", rel: "noopener noreferrer", text: "See the real figure" }));
+    var cr0 = clear($("creditRing")); creditRing(cr0, credit, spent); // estimate: only Anthropic's billing page knows the real balance
+    $("costLine").textContent = usd(spent) + " spent this month";
+    var wd = [], wv = [], perDay = {};
+    s.usage.forEach(function (u) { if (u.app === "drhalvey-site") perDay[u.day] = (perDay[u.day] || 0) + u.calls; });
+    (s.medid.days || []).forEach(function (d) { perDay[d.day] = (perDay[d.day] || 0) + d.looked; });
+    for (var k = 13; k >= 0; k--) { wd.push(perthDay(k)); wv.push(perDay[perthDay(k)] || 0); }
+    $("siteToday").textContent = int(wv[13]) + " today";
+    if (Math.max.apply(null, wv)) bars($("siteBars"), wd, wv, window.innerWidth > 700 ? 230 : 150); else clear($("siteBars")).appendChild(el("p", { cls: "muted", text: "No questions in the last 2 weeks." }));
     var sl = clear($("siteLimit")), ss = clear($("siteSwitch"));
     s.apps.filter(function (a) { return a.app === "drhalvey-site"; }).forEach(function (a) { siteSwitch(a, ss); appRow(a, todayBy, sl, true); });
-    sl.appendChild(el("p", { cls: "muted small", text: "Medicine look-ups have their own limit of " + int(s.models.medid.per_day) + " new names a day. A name is only looked up once." }));
+    sl.appendChild(el("p", { cls: "muted small", text: "Questions asked while AI answers are off aren't counted. Medicine look-ups have their own limit of " + int(s.models.medid.per_day) + " new names a day. A name is only looked up once." }));
 
     // spending: by app this month
     var ba = clear($("byApp")), rows = Object.keys(byApp).map(function (a) { return { name: appName(a), calls: byApp[a].calls, usd: a === "drhalvey-site" ? siteUsd : byApp[a].usd }; });
@@ -325,7 +375,7 @@
     s.log.forEach(function (L) {
       var when = new Date(L.at).toLocaleString("en-AU", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
       var right;
-      if (L.target === "drhalvey-site.active") right = el("span", { cls: "muted small", text: "use the big switch" }); // no one-tap way to turn it off
+      if (L.target === "drhalvey-site.active") right = el("span", { cls: "muted small", text: "use the switch" }); // no one-tap way to turn it off
       else if (L.undone_of) right = el("span", { cls: "muted small", text: "(an undo)" });
       else if (L.undone_at) right = el("span", { cls: "muted small", text: "undone" });
       else {
@@ -399,9 +449,9 @@
     p.then(function () { banner(done + (jobs[0].target === "drhalvey-site.active" ? "" : " You can undo it under Recent changes and undo."), true); return load(); })
      .catch(function (e) { banner(e.message, false); load(); });
   }
-  function bars(node, days, vals) {
+  function bars(node, days, vals, height) {
     clear(node);
-    var W = Math.max(300, Math.min(1000, node.clientWidth || 700)), H = 150, L = 40, B = 20, T = 8, max = Math.max.apply(null, vals.concat([0]));
+    var W = Math.max(240, Math.min(1000, node.clientWidth || 700)), H = height || 150, L = 40, B = 20, T = 8, max = Math.max.apply(null, vals.concat([0]));
     var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "AI questions per day; highest " + max);
     function add(tag, a, text) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; }
@@ -410,7 +460,7 @@
     days.forEach(function (d, i) {
       var x = L + i * bw + 2, w = Math.max(1, bw - 4), bh = vals[i] / top * h;
       if (vals[i] > 0) { var r = add("rect", { x: x, y: T + h - bh, width: w, height: Math.max(bh, 1) }); r.appendChild(document.createElementNS(NS, "title")).textContent = d + ": " + vals[i]; }
-      if (i % step === step - 1 || i === days.length - 1) add("text", { x: x + w / 2, y: H - 4, "text-anchor": "middle", "class": "axis" }, Number(d.slice(8)) + "/" + Number(d.slice(5, 7)));
+      if (i % step === step - 1 || i === days.length - 1) add("text", { x: i === days.length - 1 ? W : x + w / 2, y: H - 4, "text-anchor": i === days.length - 1 ? "end" : "middle", "class": "axis" }, Number(d.slice(8)) + "/" + Number(d.slice(5, 7)));
     });
     node.appendChild(svg);
   }
