@@ -66,6 +66,25 @@ button:disabled{opacity:.5;cursor:default}
 details summary{cursor:pointer;font-weight:600;font-size:1.05rem}
 .stack button{display:block}
 .site{border:2px solid var(--brand)}
+.mainswitch{display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center;border:2px solid;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.mainswitch.is-on{background:#e6f2e8;border-color:var(--good)}.mainswitch.is-off{background:#fbe6e4;border-color:var(--bad)}
+.mainswitch .big{font-size:1.5rem;font-weight:600;line-height:1.2}
+.is-on .big{color:var(--good)}.is-off .big{color:var(--bad)}
+.mainswitch .d{margin-top:4px}
+.mainswitch .confirm{grid-column:1/-1;margin:4px 0 0;background:#fff}
+.mainswitch .confirm .btns{flex-wrap:wrap;gap:12px}.mainswitch .confirm button{margin:0;min-height:44px}
+button.danger{color:var(--bad);border-color:var(--bad)}
+.bigswitch{position:relative;width:132px;height:60px;margin:0;padding:0;border:0;border-radius:30px;font-size:1.25rem}
+.is-on .bigswitch{background:var(--good)}.is-off .bigswitch{background:var(--bad)}
+.bigswitch .word{position:absolute;top:0;line-height:60px}
+.bigswitch .knob{position:absolute;top:6px;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.is-on .word{left:24px}.is-on .knob{right:6px}.is-off .word{right:20px}.is-off .knob{left:6px}
+.bigswitch:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.costline{margin:0 0 6px;font-weight:600}
+.job.simple{grid-template-columns:1fr 400px}.job.simple:last-of-type{border-bottom:0}
+.folds{padding:4px 18px}.folds details{border-bottom:1px solid var(--line)}.folds details:last-child{border-bottom:0}
+.folds summary{padding:14px 0}.folds .in{padding:0 0 14px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pics .t{font-weight:600}.pics .d{color:var(--muted);font-size:.9rem;margin-bottom:6px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 6px}
 .stat{background:var(--tint);border-radius:8px;padding:10px 12px}
 .stat .k{font-size:.82rem;color:var(--muted)}.stat .v{font-size:1.2rem;font-weight:600}.stat .s{font-size:.8rem;color:var(--muted)}
@@ -79,6 +98,9 @@ details summary{cursor:pointer;font-weight:600;font-size:1.05rem}
 .mrow .usd{font-weight:600;text-align:right}.mrow .n{color:var(--muted);font-size:.9rem}
 @media (max-width:700px){
   .stats{grid-template-columns:1fr 1fr}
+  .job.simple,.pics{grid-template-columns:1fr}
+  .mainswitch{grid-template-columns:1fr}
+  .bigswitch{justify-self:start}
   .job.haspic{grid-template-columns:1fr}
   .pic{max-width:320px}
   .mrow{grid-template-columns:1fr auto}.mrow .n{grid-column:1/-1;margin-top:-4px}
