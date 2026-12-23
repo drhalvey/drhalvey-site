@@ -187,37 +187,33 @@
 
   /* ---------- medicine names the list does not know (23/12/2026) ----------
      A brand or a new medicine that is not in the planner list (for example a new combination
-     brand) is sent to the site's AI relay, which only names its active ingredients. Those
+     brand) is looked up on the web by the medid edge function (Claude with web search, cached), which only names its active ingredients. Those
      ingredients are then matched to the planner list, so the advice shown is always the
      planner's own rule, never AI text. A combination follows its strictest ingredient
      (Sidapvia = dapagliflozin + sitagliptin follows the flozin rule). A new medicine of a known
      class is recognised by its ending (-gliflozin, -gliptin, -xaban). Anything else is "not found". */
-  var MEDID_RELAY = 'https://bbwjroytqxynborrqylr.supabase.co/functions/v1/ai-relay';
-  var MEDID_TOKEN = 'ai_89af858d725a4f6b86a4624f487eb26b6a90fe7a0d0e410e815f7f490872396e';
-  var MEDID_SYS = 'You name the active ingredients of medicines sold in Australia. The user text is what a patient typed: a brand name, a generic name or a misspelling of one. ' +
-    'Reply with ONLY JSON in this form: {"name":"the correctly spelt name","ingredients":["generic name","generic name"]}. Use lowercase international generic names without salt names, one per active ingredient, ' +
-    'for example {"name":"Sidapvia","ingredients":["dapagliflozin","sitagliptin"]}. If you are not certain which medicine it is, or it is not a medicine, reply {"ingredients":[]}. Never guess.';
+  var MEDID_URL = 'https://bbwjroytqxynborrqylr.supabase.co/functions/v1/medid';   /* web search on the server, answers cached there */
   var medidMem = {};
   function medidKey(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
   function identifyMed(name, cb) {
     var k = medidKey(name);
-    if (k.length < 4 || !window.fetch) return cb(null);
+    if (k.length < 4 || !window.fetch || !/^[a-z]/.test(k)) return cb(null);
     if (medidMem.hasOwnProperty(k)) return cb(medidMem[k]);
     try { var c = localStorage.getItem('medid.' + k); if (c) { medidMem[k] = JSON.parse(c); return cb(medidMem[k]); } } catch (e) {}
-    var iid; try { iid = localStorage.getItem('ai.iid'); } catch (e) {}
-    var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 15000);
-    fetch(MEDID_RELAY, { method: 'POST', signal: ctl ? ctl.signal : undefined,
-      headers: { 'content-type': 'application/json', 'x-app-token': MEDID_TOKEN, 'x-install-id': iid || 'medid' },
-      body: JSON.stringify({ max_tokens: 120, temperature: 0, messages: [{ role: 'system', content: MEDID_SYS }, { role: 'user', content: String(name).slice(0, 60) }] }) })
+    var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 35000);
+    fetch(MEDID_URL, { method: 'POST', signal: ctl ? ctl.signal : undefined, headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ name: String(name).trim().slice(0, 60) }) })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        var t = (d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || '', m = t.match(/\{[\s\S]*\}/), j = null;
-        if (m) { try { j = JSON.parse(m[0]); } catch (e) {} }
-        var ings = (j && j.ingredients || []).map(function (x) { return String(x).toLowerCase().trim(); }).filter(function (x) { return /^[a-z][a-z \-]{2,40}$/.test(x); }).slice(0, 4);
-        var res = ings.length ? { name: String(j.name || name).replace(/[^A-Za-z0-9 \-\/]/g, '').slice(0, 40), ingredients: ings } : { ingredients: [] };
-        medidMem[k] = res; try { localStorage.setItem('medid.' + k, JSON.stringify(res)); } catch (e) {}
+      .then(function (j) {
+        if (!j) return cb(null);
+        var ings = (j.ingredients || []).map(function (x) { return String(x).toLowerCase().trim(); }).filter(function (x) { return /^[a-z][a-z \-]{2,40}$/.test(x); }).slice(0, 4);
+        var src = (j.sources || []).map(function (x) { return hostOf(x.uri); }).filter(Boolean);
+        var gov = src.filter(function (h) { return /\.gov\.au$|nps\.org\.au$|mims\.com\.au$|medsinfo\.com\.au$/.test(h); });
+        var res = ings.length ? { name: String(j.name || name).replace(/[^A-Za-z0-9 \-\/]/g, '').slice(0, 40), ingredients: ings, source: gov[0] || src[0] || '' } : { ingredients: [] };
+        medidMem[k] = res; if (ings.length) { try { localStorage.setItem('medid.' + k, JSON.stringify(res)); } catch (e) {} }
         cb(res);
-      }).catch(function () { cb(null); });   /* offline or slow: not cached, so it is tried again next time */
+      }).catch(function () { cb(null); });   /* offline or slow: "not found", tried again next time */
   }
   var CLASS_END = [[/gliflozin$/, 'SGLT2'], [/gliptin$/, 'DIAB_TABLET'], [/xaban$/, 'DOAC']];
   /* list: [[generic, brands, rule, entry]]; days(rule) gives how many days before surgery it stops (99 for medicines that need the full planner) */
@@ -238,7 +234,7 @@
   /* one plain sentence that says what the typed name was matched to */
   function medidSay(typed, res, pk) {
     var nm = res.name || typed, ings = res.ingredients.join(' + ');
-    var s = cap(nm) + ' was recognised as ' + ings + '. The name was matched by computer, so check it against your medicine packet.';
+    var s = cap(nm) + ' was recognised as ' + ings + (res.source ? ' (found on ' + res.source + ')' : '') + '. This was looked up by computer, so check the ingredients against your medicine packet.';
     if (pk.best && res.ingredients.length > 1) s += ' Follow the ' + pk.best.ing + ' advice' + (pk.found.length > 1 ? ', which is the strictest.' : '.');
     if (pk.missing.length) s += ' ' + cap(pk.missing.join(' and ')) + (pk.missing.length > 1 ? ' are' : ' is') + ' not on this list: ask the rooms or your pharmacist about ' + (pk.missing.length > 1 ? 'them' : 'it') + '.';
     return s;
