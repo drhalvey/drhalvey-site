@@ -23,7 +23,7 @@
   <section id="login" class="card narrow" hidden>
     <h2>Sign in</h2>
     <form id="loginForm">
-      <label for="pass">Passphrase</label>
+      <label for="pass">Password</label>
       <input id="pass" type="password" autocomplete="current-password" required minlength="8">
       <button type="submit">Sign in</button>
       <p id="loginMsg" class="msg" role="alert"></p>
@@ -32,65 +32,61 @@
 
   <div id="app" hidden>
     <p id="banner" class="msg" role="status"></p>
+    <div id="alerts"></div>
 
     <section class="tiles" id="tiles"></section>
 
     <section class="card">
-      <h2>Calls per day, last 30 days</h2>
-      <div id="chartCalls" class="chart"></div>
-      <h2>Estimated cost per day (US$), last 30 days</h2>
-      <div id="chartCost" class="chart"></div>
-      <p class="muted small">Costs are estimates from list prices and token counts. Your real Claude bill is on the
-        <a href="https://console.anthropic.com/usage" target="_blank" rel="noopener noreferrer">Anthropic Console</a>.</p>
+      <h2>What each app cost this month</h2>
+      <div id="byApp"></div>
+      <p class="muted small">These are estimates worked out from list prices. Your real Claude bill is on the
+        <a href="https://console.anthropic.com/usage" target="_blank" rel="noopener noreferrer">Anthropic website</a>.</p>
     </section>
 
     <section class="card">
-      <h2>Apps</h2>
-      <p class="muted small">A day runs midnight to midnight Perth time. Changes reach the relay within a minute.</p>
-      <div class="scroll"><table id="apps"></table></div>
+      <div class="head-row">
+        <h2>Which AI does each job</h2>
+        <label class="setall"><span class="sr">Set every job to</span>
+          <select id="setAll"><option value="">Set everything to...</option></select></label>
+      </div>
+      <p id="modelsNote" class="note" hidden></p>
+      <div id="jobs"></div>
     </section>
 
     <section class="card">
-      <h2>Which model answered, last 30 days</h2>
-      <div class="scroll"><table id="served"></table></div>
-    </section>
-
-    <section class="card">
-      <h2>Limits</h2>
-      <div id="settings"></div>
-    </section>
-
-    <section class="card">
-      <h2>Models in use</h2>
-      <p class="muted small">Each app tries Claude first on your own Anthropic key, then falls back to the free models in order.</p>
-      <div class="scroll"><table id="models"></table></div>
-      <div id="medid"></div>
-    </section>
-
-    <section class="card">
-      <h2>Keys</h2>
-      <p class="muted small">Keys are never shown here; this only says whether each is set.</p>
-      <ul id="keys" class="keys"></ul>
-      <p class="small">Provider dashboards:
-        <a href="https://console.anthropic.com/usage" target="_blank" rel="noopener noreferrer">Anthropic</a> ·
-        <a href="https://aistudio.google.com/usage" target="_blank" rel="noopener noreferrer">Google AI Studio</a> ·
-        <a href="https://console.groq.com/dashboard/usage" target="_blank" rel="noopener noreferrer">Groq</a></p>
+      <h2>Daily limits</h2>
+      <p class="muted small">The most AI questions each app can ask in a day (midnight to midnight, Perth time). Turning an app off stops all its AI until you turn it back on.</p>
+      <div id="apps"></div>
     </section>
 
     <section class="card">
       <h2>Recent changes</h2>
-      <div class="scroll"><table id="log"></table></div>
+      <div id="log"></div>
     </section>
 
     <section class="card">
       <details>
-        <summary>Change passphrase</summary>
+        <summary>More (rarely needed)</summary>
+        <h3>AI questions per day, last 30 days</h3>
+        <div id="chartCalls" class="chart"></div>
+        <h3>Limit per phone or computer</h3>
+        <p class="muted small">Stops any one device using up an app's whole day.</p>
+        <div id="devices"></div>
+        <h3>Other limits</h3>
+        <div id="settings"></div>
+        <h3>Keys</h3>
+        <p class="muted small">The keys themselves are never shown here. This only tells you if each one is set up.</p>
+        <ul id="keys" class="keys"></ul>
+        <p class="small">Provider websites:
+          <a href="https://console.anthropic.com/usage" target="_blank" rel="noopener noreferrer">Anthropic</a> ·
+          <a href="https://aistudio.google.com/usage" target="_blank" rel="noopener noreferrer">Google AI Studio</a></p>
+        <h3>Change password</h3>
         <form id="passForm" class="stack">
-          <label for="oldPass">Current passphrase</label>
+          <label for="oldPass">Current password</label>
           <input id="oldPass" type="password" autocomplete="current-password" required>
-          <label for="newPass">New passphrase (at least 12 characters)</label>
+          <label for="newPass">New password (at least 12 characters)</label>
           <input id="newPass" type="password" autocomplete="new-password" required minlength="12">
-          <button type="submit">Change passphrase</button>
+          <button type="submit">Change password</button>
           <p id="passMsg" class="msg" role="alert"></p>
         </form>
       </details>
