@@ -22,7 +22,7 @@
   .suggest{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;max-height:300px;overflow:auto;z-index:30;box-shadow:var(--shadow)}
   .suggest div{padding:10px 13px;cursor:pointer;font-size:14.5px;border-bottom:1px solid var(--line)}
   .suggest div:hover,.suggest div.active{background:var(--teal-l)}
-  .suggest .gen{font-weight:600}.suggest .br{color:var(--muted);font-size:13px}
+  .suggest .medid-wait{cursor:default;color:var(--muted)}.suggest .medid-wait:hover{background:#fff}.suggest .gen{font-weight:600}.suggest .br{color:var(--muted);font-size:13px}
   .added{margin-top:10px}
   .medrow{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:13px 15px;margin:10px 0;background:#fff}
   .medrow.stop{border-left-color:#c98a2b;background:#fff9f0}
@@ -419,7 +419,30 @@ function renderSuggest(){
       (m.b.length?' <span class="br">('+m.b.join(', ')+')</span>':'')+'</div>';}
   suggEl.innerHTML=html; suggEl.style.display='block';
 }
-searchEl.addEventListener('input',function(){matches=findMatches(searchEl.value);activeIdx=-1;renderSuggest();});
+/* a name the list does not know: the AI relay names its ingredients and the list's own rule is used (leaflet.js, 23/12/2026) */
+var medidTimer=null;
+function escH(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function lookupUnknown(q){
+  var T=window.DRH_TOOLS; if(!T||!T.identifyMed||q.length<4) return;
+  suggEl.innerHTML='<div class="medid-wait">Looking up &ldquo;'+escH(q)+'&rdquo;&hellip;</div>'; suggEl.style.display='block';
+  T.identifyMed(q,function(res){
+    if(searchEl.value.trim().toLowerCase()!==q) return;
+    var list=MEDS.map(function(m){return [m.g,m.b,m.r,m];});
+    var pk=res&&res.ingredients.length?T.pickMeds(res.ingredients,list,function(r){return (r==='DOAC'||r==='INSULIN')?99:((RULES[r]&&RULES[r].dateDays)||0);}):null;
+    if(!pk||!pk.best){
+      suggEl.innerHTML='<div class="medid-wait">'+(res&&res.ingredients.length?escH(T.medidSay(q,res,{found:[],missing:res.ingredients})):'Not found in this list. Check the spelling on your packet, or ask the rooms or your pharmacist.')+'</div>';
+      return;
+    }
+    var b=pk.best.m[3], nm=res.name||q;
+    matches=[{g:escH(nm.charAt(0).toUpperCase()+nm.slice(1)),b:[escH(res.ingredients.join(' + '))],r:b.r,sub:b.sub,ai:T.medidSay(q,res,pk)}];
+    activeIdx=-1; renderSuggest();
+  });
+}
+searchEl.addEventListener('input',function(){
+  matches=findMatches(searchEl.value);activeIdx=-1;renderSuggest();
+  clearTimeout(medidTimer); var q=searchEl.value.trim().toLowerCase();
+  if(!matches.length&&q.length>=4) medidTimer=setTimeout(function(){ if(!findMatches(searchEl.value).length) lookupUnknown(q); },700);
+});
 searchEl.addEventListener('keydown',function(e){
   if(!matches.length) return;
   if(e.key==='ArrowDown'){activeIdx=Math.min(activeIdx+1,matches.length-1);renderSuggest();e.preventDefault();}
@@ -528,6 +551,7 @@ function render(){
     html+='<div class="medrow '+rc.cls+'"><div style="flex:1">'+
       '<div class="mname">'+m.g+brands+(it.plan?'<span class="mine">From Dr Halvey</span>':'')+'</div>'+
       '<div class="minstr">'+rc.instr+'</div>'+
+      (m.ai?'<div class="mdate medid">'+escH(m.ai)+'</div>':'')+
       (dateLine?'<div class="mdate">'+dateLine+'</div>':'')+rc.extra+'</div>'+
       '<button class="rm noprint" title="Remove" onclick="removeMed('+i+')">&times;</button></div>';
   }

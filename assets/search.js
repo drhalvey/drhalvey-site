@@ -203,6 +203,28 @@
     var q=input.value.trim(); if(q.length>=2&&document.activeElement===input) update(false);   /* the list arrived after the patient typed */
   }); }
   var MEDKEYS=[];
+  /* a word that is not a site word and not on the medicine list may be a brand the list does not have yet:
+     the AI relay names its ingredients (assets/leaflet.js identifyMed). If they match the list, the
+     medicine card opens with the list's own rule, and the word finds that medicine's pages (23/12/2026). */
+  var aiMeds={}, aiTried={};
+  function aiMedWord(q){ var ws=q.toLowerCase().replace(/[^a-z0-9 -]/g,' ').split(/\s+/); for(var i=0;i<ws.length;i++) if(aiMeds[ws[i]]) return ws[i]; return null; }
+  function unknownWord(q){
+    if(!medWords) return null; var ws=q.toLowerCase().replace(/[^a-z0-9 -]/g,' ').split(/\s+/);
+    for(var i=0;i<ws.length;i++){ var w=ws[i]; if(w.length>=5&&/^[a-z][a-z-]+$/.test(w)&&!STOP[w]&&!DF[w]&&!SYN[w]&&!medWords[w]&&!ITEM_SYN[w]&&!ITEM_WORDS[w]) return w; }
+    return null;
+  }
+  function tryAiMed(q,seq){
+    var T=window.DRH_TOOLS, w=unknownWord(q); if(!T||!T.identifyMed||!w||aiTried[w]) return;
+    aiTried[w]=1;
+    T.identifyMed(w,function(res){
+      if(!res||!res.ingredients.length) return;
+      T.findMeds(function(md){
+        var pk=T.pickMeds(res.ingredients,md.meds,function(){return 0;}); if(!pk.best) return;
+        aiMeds[w]=1; SYN[w]=(res.ingredients.join(' ')+' '+(CLASS_WORDS[pk.best.m[2]]||'medicines')).toLowerCase();
+        if(seq===aiSeq&&input.value.trim()===q) update(true);
+      });
+    });
+  }
   function findMedWord(q){
     if(!medWords) return null; var ws=q.toLowerCase().replace(/[^a-z0-9 -]/g,' ').split(/\s+/);
     for(var i=0;i<ws.length;i++){ if(ws[i].length>=4&&medWords[ws[i]]) return ws[i]; }
@@ -223,7 +245,7 @@
   function intents(q){
     var s=q.toLowerCase(), out={}, c=ctx(q);
     if(RX_GLP.test(s)) out.glp1=1;
-    var mw=findMedWord(q); if(mw&&!out.glp1) out.meds=mw; else if(!out.glp1&&/\b(water|fluid) (tablets?|pills?)\b/.test(s)) out.meds=''; else if(!out.glp1&&RX_MEDS.test(s)&&!RX_FAST.test(s)) out.meds='';
+    var mw=findMedWord(q)||aiMedWord(q); if(mw&&!out.glp1) out.meds=mw; else if(!out.glp1&&/\b(water|fluid) (tablets?|pills?)\b/.test(s)) out.meds=''; else if(!out.glp1&&RX_MEDS.test(s)&&!RX_FAST.test(s)) out.meds='';
     if((RX_FAST.test(s)||itemWords(q).length)&&!out.glp1&&!c.after&&!c.child&&!c.notfood&&!c.scope) out.fasting=1;
     if(c.child) out.child=1;
     if(c.scope) out.scope=1;
@@ -545,6 +567,7 @@
     });
   }
   function close(){ out.style.display='none'; input.setAttribute('aria-expanded','false'); cur=-1; }
+  var medTimer=null;
   function update(force){
     var q=input.value.trim();
     clearTimeout(aiTimer); aiSeq++;
@@ -552,6 +575,7 @@
     var base=search(q);
     if(!isQuestion(q)&&!force) clearAnswer();
     paintList(q,base,'');
+    clearTimeout(medTimer); if(!aiMedWord(q)) medTimer=setTimeout(function(){ if(input.value.trim()===q) tryAiMed(q,aiSeq); },force?0:700);
     if(force) runAnswer(q,base);
     else if(isQuestion(q)) aiTimer=setTimeout(function(){ if(input.value.trim()===q) runAnswer(q,base); },900);
   }
