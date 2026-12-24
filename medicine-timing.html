@@ -515,9 +515,9 @@ var RULES={
 
 /* DOAC stop days from SCGH CrCl table (conservative simplification) */
 function doacDays(sub,kidney){
-  /* Dr Halvey 18/12/2026: counted as CLEAR days without the medicine - 3 clear days (4 or 5 with kidney problems),
+  /* Dr Halvey 18/12/2026: counted as CLEAR days without the medicine - 3 clear days (4 with kidney problems; dabigatran 4, or 5 with kidney problems),
      so the last dose is one day earlier than the number of clear days. Returns days before surgery of the LAST DOSE. */
-  if(sub==='DAB') return kidney==='yes'?6:4;   /* dabigatran: 3 clear days, 5 with kidney problems */
+  if(sub==='DAB') return kidney==='yes'?6:5;   /* dabigatran: 4 clear days (Dr Halvey 24/12/2026), 5 with kidney problems */
   return kidney==='yes'?5:4;                    /* apixaban / rivaroxaban / edoxaban: 3 clear days, 4 with kidney problems */
 }
 

@@ -1,6 +1,6 @@
 {
  "about": "General peri-operative medicine and fasting rules from drhalvey.com.au/medicine-timing.html. A general guide; the hospital's times come first. Built by scripts/build-rules.js; do not edit by hand.",
- "version": "306e5105c902",
+ "version": "fea1f1d413ee",
  "source": "medicine-timing.html",
  "rules": {
   "ASKROOMS": {
@@ -2270,6 +2270,146 @@
    "html": "Keep using this as usual before surgery. On the day of surgery, do not put it on the skin near your operation. After surgery, keep it off your wound until it has healed.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
+  },
+  "ASPIRIN": {
+   "kind": "continue",
+   "text": "Keep taking this every day, including the morning of surgery if you take it in the morning, with a small sip of water. If you are pregnant, follow the stop date from your midwife or obstetrician instead. If you are not pregnant, only stop it if Dr Halvey or your surgeon has told you to. If you have a heart stent or have had a stroke, never stop it without checking with the rooms first. If your operation is on your brain, spine, prostate or eye, or you would not accept a blood transfusion, ring the rooms at least 2 weeks before surgery, or today if it is sooner.",
+   "html": "Keep taking this every day, including the morning of surgery if you take it in the morning, with a small sip of water. If you are pregnant, follow the stop date from your midwife or obstetrician instead. If you are not pregnant, only stop it if Dr Halvey or your surgeon has told you to. If you have a heart stent or have had a stroke, never stop it without checking with the rooms first. If your operation is on your brain, spine, prostate or eye, or you would not accept a blood transfusion, ring the rooms at least 2 weeks before surgery, or today if it is sooner.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "BRING": {
+   "kind": "continue",
+   "text": "Use this every day as prescribed, and do not stop it suddenly. If you normally use it in the morning, use it on the morning of surgery, even while you are fasting. Bring it to hospital, with your reliever and spacer if you have them. Ring the rooms before surgery if your breathing is worse than usual or you have a chest infection. If you are struggling to breathe and your reliever is not helping, call 000.",
+   "html": "Use this every day as prescribed, and do not stop it suddenly. If you normally use it in the morning, use it on the morning of surgery, even while you are fasting. Bring it to hospital, with your reliever and spacer if you have them. Ring the rooms before surgery if your breathing is worse than usual or you have a chest infection. If you are struggling to breathe and your reliever is not helping, call 000.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "COX2": {
+   "kind": "continue",
+   "text": "If your heart, kidneys and stomach are healthy, keep taking this as usual, including any usual dose on the morning of surgery with a small sip of water. Ring the rooms today, before your next dose, if you are pregnant, take a blood thinner such as Eliquis, Xarelto or warfarin, take lithium, or have kidney or heart disease, a stomach ulcer or a past stroke, or are having brain, spine, eye or heart surgery. Do not take it on bowel preparation days, or if you are vomiting, have diarrhoea or cannot drink normally. Tell your anaesthetist when you had your last dose.",
+   "html": "If your heart, kidneys and stomach are healthy, keep taking this as usual, including any usual dose on the morning of surgery with a small sip of water. Ring the rooms today, before your next dose, if you are pregnant, take a blood thinner such as Eliquis, Xarelto or warfarin, take lithium, or have kidney or heart disease, a stomach ulcer or a past stroke, or are having brain, spine, eye or heart surgery. Do not take it on bowel preparation days, or if you are vomiting, have diarrhoea or cannot drink normally. Tell your anaesthetist when you had your last dose.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "NSAID": {
+   "kind": "stop",
+   "text": "Have your last dose no later than 3 days before surgery, because this can increase bleeding. Do not have any on the 2 days before surgery or on the day. If you take a blood thinner, clopidogrel or low-dose aspirin, ask your GP or pharmacist before you have any more of this. If you forget and have some, or your pain is hard to manage without it, ring the rooms. For pain, paracetamol is usually a safe swap if you can normally take it, but never more than the packet says. If yours also contains paracetamol, such as Nuromol or Maxigesic, do not take other paracetamol with it. Start again after surgery only when your surgeon or anaesthetist says you can. If you are pregnant, ask your maternity team before you take any.",
+   "html": "Have your last dose no later than 3 days before surgery, because this can increase bleeding. Do not have any on the 2 days before surgery or on the day. If you take a blood thinner, clopidogrel or low-dose aspirin, ask your GP or pharmacist before you have any more of this. If you forget and have some, or your pain is hard to manage without it, ring the rooms. For pain, paracetamol is usually a safe swap if you can normally take it, but never more than the packet says. If yours also contains paracetamol, such as Nuromol or Maxigesic, do not take other paracetamol with it. Start again after surgery only when your surgeon or anaesthetist says you can. If you are pregnant, ask your maternity team before you take any.",
+   "lastDoseDaysBefore": 3,
+   "dateLabel": "Last dose before surgery"
+  },
+  "STEROID": {
+   "kind": "continue",
+   "text": "Keep taking this steroid as prescribed, and do not stop it suddenly. If you normally take a dose in the morning, take it on the morning of surgery with a small sip of water. Tell your anaesthetist if you take it now, or took it for weeks or longer in the past year, as you may need extra. If you take it every day, ring the rooms for a steroid plan before any bowel preparation. If you take it every day and cannot keep it down, go to an emergency department straight away.",
+   "html": "Keep taking this steroid as prescribed, and do not stop it suddenly. If you normally take a dose in the morning, take it on the morning of surgery with a small sip of water. Tell your anaesthetist if you take it now, or took it for weeks or longer in the past year, as you may need extra. If you take it every day, ring the rooms for a steroid plan before any bowel preparation. If you take it every day and cannot keep it down, go to an emergency department straight away.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "CLONIDINE": {
+   "kind": "continue",
+   "text": "Keep taking this at your usual times, and do not stop it suddenly. If you normally take a dose in the morning, take it on the morning of surgery with a small sip of water. If you cannot take it or keep it down, ring the rooms or tell the hospital staff straight away.",
+   "html": "Keep taking this at your usual times, and do not stop it suddenly. If you normally take a dose in the morning, take it on the morning of surgery with a small sip of water. If you cannot take it or keep it down, ring the rooms or tell the hospital staff straight away.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "WARFARIN": {
+   "kind": "ask",
+   "text": "Ring the rooms or your warfarin clinic at least 2 weeks before surgery for your own plan. If your surgery is sooner than that, ring today. Never stop it without checking first, above all if you have a metal heart valve, a stent, a past stroke or clot, or a camera test (scope) booked. If your plan is to stop, take your last dose 6 days before surgery, which gives 5 clear days. Ask your warfarin clinic before you start any new medicine, including antibiotics and thrush gel. You will usually need an INR blood test, and some people need injections. Before you go home, ask when to start again.",
+   "html": "Ring the rooms or your warfarin clinic at least 2 weeks before surgery for your own plan. If your surgery is sooner than that, ring today. Never stop it without checking first, above all if you have a metal heart valve, a stent, a past stroke or clot, or a camera test (scope) booked. If your plan is to stop, take your last dose 6 days before surgery, which gives 5 clear days. Ask your warfarin clinic before you start any new medicine, including antibiotics and thrush gel. You will usually need an INR blood test, and some people need injections. Before you go home, ask when to start again.",
+   "lastDoseDaysBefore": 6,
+   "dateLabel": "Last dose, if your plan is to stop"
+  },
+  "CLOPIDOGREL": {
+   "kind": "ask",
+   "text": "Ring the rooms at least 2 weeks before surgery to plan this, or today if surgery is sooner. Keep taking it until you have a plan, especially if you have a stent, or have had a stroke or heart attack. If your plan is to stop, take your last dose 7 days before surgery, which gives 6 clear days. For a camera test (scope), your specialist decides. If you also take low-dose aspirin, keep taking the aspirin unless told to stop. Before you go home, ask when to restart.",
+   "html": "Ring the rooms at least 2 weeks before surgery to plan this, or today if surgery is sooner. Keep taking it until you have a plan, especially if you have a stent, or have had a stroke or heart attack. If your plan is to stop, take your last dose 7 days before surgery, which gives 6 clear days. For a camera test (scope), your specialist decides. If you also take low-dose aspirin, keep taking the aspirin unless told to stop. Before you go home, ask when to restart.",
+   "lastDoseDaysBefore": 7,
+   "dateLabel": "Last dose, if your plan is to stop"
+  },
+  "TICAGRELOR": {
+   "kind": "ask",
+   "text": "Ring the rooms at least 2 weeks before surgery to plan this, or today if surgery is sooner. Keep taking it until you have a plan, especially if you have a stent, or have had a stroke or heart attack. If your plan is to stop, take your last dose 6 days before surgery, which gives 5 clear days. For a camera test (scope), your specialist decides. If you also take low-dose aspirin, keep taking the aspirin unless told to stop. Before you go home, ask when to restart.",
+   "html": "Ring the rooms at least 2 weeks before surgery to plan this, or today if surgery is sooner. Keep taking it until you have a plan, especially if you have a stent, or have had a stroke or heart attack. If your plan is to stop, take your last dose 6 days before surgery, which gives 5 clear days. For a camera test (scope), your specialist decides. If you also take low-dose aspirin, keep taking the aspirin unless told to stop. Before you go home, ask when to restart.",
+   "lastDoseDaysBefore": 6,
+   "dateLabel": "Last dose, if your plan is to stop"
+  },
+  "PRASUGREL": {
+   "kind": "ask",
+   "text": "Ring the rooms at least 2 weeks before surgery to plan this, or today if surgery is sooner. Keep taking it until you have a plan, especially if you have a stent, or have had a stroke or heart attack. If your plan is to stop, take your last dose 7 days before surgery, which gives 6 clear days. For a camera test (scope), your specialist decides. If you also take low-dose aspirin, keep taking the aspirin unless told to stop. Before you go home, ask when to restart.",
+   "html": "Ring the rooms at least 2 weeks before surgery to plan this, or today if surgery is sooner. Keep taking it until you have a plan, especially if you have a stent, or have had a stroke or heart attack. If your plan is to stop, take your last dose 7 days before surgery, which gives 6 clear days. For a camera test (scope), your specialist decides. If you also take low-dose aspirin, keep taking the aspirin unless told to stop. Before you go home, ask when to restart.",
+   "lastDoseDaysBefore": 7,
+   "dateLabel": "Last dose, if your plan is to stop"
+  },
+  "DIPYRIDAMOLE": {
+   "kind": "continue",
+   "text": "Keep taking this every day, including the morning of surgery if you take it in the morning, with a small sip of water. If you are pregnant, follow the stop date from your midwife or obstetrician instead. If you are not pregnant, only stop it if Dr Halvey or your surgeon has told you to. If you have a heart stent or have had a stroke, never stop it without checking with the rooms first. If your operation is on your brain, spine, prostate or eye, or you would not accept a blood transfusion, ring the rooms at least 2 weeks before surgery, or today if it is sooner.",
+   "html": "Keep taking this every day, including the morning of surgery if you take it in the morning, with a small sip of water. If you are pregnant, follow the stop date from your midwife or obstetrician instead. If you are not pregnant, only stop it if Dr Halvey or your surgeon has told you to. If you have a heart stent or have had a stroke, never stop it without checking with the rooms first. If your operation is on your brain, spine, prostate or eye, or you would not accept a blood transfusion, ring the rooms at least 2 weeks before surgery, or today if it is sooner.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "LMWH": {
+   "kind": "ask",
+   "text": "Ring the rooms at least 3 days before surgery, or today if it is sooner, to check the time of your last injection. It may need to be earlier if you have kidney problems. If you inject a low dose to prevent clots, do not inject after 8 pm the evening before surgery. If you inject a high (treatment) dose, do not inject after 8 am the day before surgery, or in the 24 hours before surgery. Do not inject any dose on the morning of surgery. If you are pregnant and think you are in labour, or you are bleeding, do not inject until you have rung your maternity unit. Do not stop earlier unless you have been told to, and ask when to start again before you go home.",
+   "html": "Ring the rooms at least 3 days before surgery, or today if it is sooner, to check the time of your last injection. It may need to be earlier if you have kidney problems. If you inject a low dose to prevent clots, do not inject after 8 pm the evening before surgery. If you inject a high (treatment) dose, do not inject after 8 am the day before surgery, or in the 24 hours before surgery. Do not inject any dose on the morning of surgery. If you are pregnant and think you are in labour, or you are bleeding, do not inject until you have rung your maternity unit. Do not stop earlier unless you have been told to, and ask when to start again before you go home.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "LITHIUM": {
+   "kind": "ask",
+   "text": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, take your last dose the day before and none on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
+   "html": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, take your last dose the day before and none on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "HRT": {
+   "kind": "continue",
+   "text": "Keep taking this at your usual time every day, including the day of surgery, with a small sip of water if you are fasting. If you have ever had a blood clot, or your operation will keep you off your feet, such as a hip or knee operation, ring the rooms today. Keep taking it until you are told to stop. Tell your anaesthetist you take it.",
+   "html": "Keep taking this at your usual time every day, including the day of surgery, with a small sip of water if you are fasting. If you have ever had a blood clot, or your operation will keep you off your feet, such as a hip or knee operation, ring the rooms today. Keep taking it until you are told to stop. Tell your anaesthetist you take it.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "BIOLOGIC": {
+   "kind": "ask",
+   "text": "Ring the specialist who prescribes this, and the rooms, as soon as you have a surgery date. If your surgery is less than 2 weeks away, ring them today. Do not stop it or skip a dose on your own. Ask which days to have your doses before and after surgery, including the day of surgery. If you have no clear plan 2 days before surgery, ring the rooms.",
+   "html": "Ring the specialist who prescribes this, and the rooms, as soon as you have a surgery date. If your surgery is less than 2 weeks away, ring them today. Do not stop it or skip a dose on your own. Ask which days to have your doses before and after surgery, including the day of surgery. If you have no clear plan 2 days before surgery, ring the rooms.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "MAOI": {
+   "kind": "ask",
+   "text": "Never stop this medicine or cut it down on your own. If surgery is less than 2 weeks away and you still take it, keep taking it and ring the rooms today. If surgery is further away, ring the rooms and your psychiatrist now, at least 4 weeks before if you can. This medicine is usually stopped 2 weeks before surgery, but only with a plan from your psychiatrist. Do not start tramadol, tapentadol, pethidine or cough and cold medicines while you take it, or for 2 weeks after your last dose.",
+   "html": "Never stop this medicine or cut it down on your own. If surgery is less than 2 weeks away and you still take it, keep taking it and ring the rooms today. If surgery is further away, ring the rooms and your psychiatrist now, at least 4 weeks before if you can. This medicine is usually stopped 2 weeks before surgery, but only with a plan from your psychiatrist. Do not start tramadol, tapentadol, pethidine or cough and cold medicines while you take it, or for 2 weeks after your last dose.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "PARKINSONS": {
+   "kind": "continue",
+   "text": "Take every dose at your usual times, and do not stop this suddenly. If a dose is due on the morning of surgery, take it with a small sip of water, even though you are fasting. If you cannot take it or keep it down, ring the rooms or tell the hospital staff straight away. Tell your anaesthetist you take it, because some anti-sickness medicines, such as metoclopramide (Maxolon), are not safe with it. Bring your own supply and your dose times to hospital.",
+   "html": "Take every dose at your usual times, and do not stop this suddenly. If a dose is due on the morning of surgery, take it with a small sip of water, even though you are fasting. If you cannot take it or keep it down, ring the rooms or tell the hospital staff straight away. Tell your anaesthetist you take it, because some anti-sickness medicines, such as metoclopramide (Maxolon), are not safe with it. Bring your own supply and your dose times to hospital.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "TRANSPLANT": {
+   "kind": "ask",
+   "text": "Keep taking this at your usual times, and do not stop it suddenly. If you normally take a morning dose, take it on the morning of surgery with a small sip of water. Ring the specialist who prescribes it, and the rooms, as soon as you have a surgery date. If you have a transplant, ring your team straight away if you miss a dose or cannot keep it down. If you take it for another illness, ask your specialist if you need a short break. Bring your own supply to hospital.",
+   "html": "Keep taking this at your usual times, and do not stop it suddenly. If you normally take a morning dose, take it on the morning of surgery with a small sip of water. Ring the specialist who prescribes it, and the rooms, as soon as you have a surgery date. If you have a transplant, ring your team straight away if you miss a dose or cannot keep it down. If you take it for another illness, ask your specialist if you need a short break. Bring your own supply to hospital.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "PDE5": {
+   "kind": "stop",
+   "text": "Do not take this on the day before surgery or on the day of surgery. Your last dose can be 2 days before surgery. If you do take it on either of those days, tell your anaesthetist before your operation. Never take this with a nitrate heart medicine, such as GTN spray, an angina patch, isosorbide or nicorandil. Do not take it again until you are home and feeling well.",
+   "html": "Do not take this on the day before surgery or on the day of surgery. Your last dose can be 2 days before surgery. If you do take it on either of those days, tell your anaesthetist before your operation. Never take this with a nitrate heart medicine, such as GTN spray, an angina patch, isosorbide or nicorandil. Do not take it again until you are home and feeling well.",
+   "lastDoseDaysBefore": 2,
+   "dateLabel": "Last dose before surgery"
+  },
+  "STIMULANT": {
+   "kind": "stop",
+   "text": "Take this as usual up to and including the day before surgery. Do not take it on the morning of surgery. If you take it for narcolepsy, do not drive yourself to hospital. Start again the day after surgery, unless you have been told something different. Tell your anaesthetist you take it, because it can affect the anaesthetic.",
+   "html": "Take this as usual up to and including the day before surgery. Do not take it on the morning of surgery. If you take it for narcolepsy, do not drive yourself to hospital. Start again the day after surgery, unless you have been told something different. Tell your anaesthetist you take it, because it can affect the anaesthetic.",
+   "lastDoseDaysBefore": 1,
+   "dateLabel": "Last dose before surgery"
   }
  },
  "medicines": [
@@ -17389,7 +17529,7 @@
  "doac": {
   "lastDoseDaysBefore": {
    "dabigatran": {
-    "normalKidneys": 4,
+    "normalKidneys": 5,
     "reducedKidneys": 6
    },
    "apixabanRivaroxabanEdoxaban": {

@@ -34,6 +34,16 @@ for (const [k, r] of Object.entries(RULES)) {
   rules[k] = { kind: r.cls || 'continue', text: plain(r.instr), html: r.instr || '',
                lastDoseDaysBefore: r.dateDays ?? null, dateLabel: r.dateLabel ?? null };
 }
+/* rule names used before 24/12/2026, kept with the new wording so an older reader (SIOP) still finds them */
+const OLD_NAMES = { ASPIRIN: 'G03_ASPIRIN', BRING: 'G16_INHALER_DAILY', COX2: 'G15_COX2', NSAID: 'G15_NSAID', STEROID: 'G07_STEROID',
+  CLONIDINE: 'NEVER_MISS', WARFARIN: 'G03_WARFARIN', CLOPIDOGREL: 'G03_ANTIPLATELET_7', TICAGRELOR: 'G03_ANTIPLATELET_6',
+  PRASUGREL: 'G03_ANTIPLATELET_7', DIPYRIDAMOLE: 'G03_ASPIRIN', LMWH: 'G03_LMWH', LITHIUM: 'G10_LITHIUM', HRT: 'G09_HRT_ORAL',
+  BIOLOGIC: 'ASK_SPECIALIST', MAOI: 'G10_MAOI', PARKINSONS: 'G12_PARKINSONS', TRANSPLANT: 'G19_DAILY', PDE5: 'G04_ED',
+  STIMULANT: 'C2_DEXAMFETAMINE' };
+for (const [old, now] of Object.entries(OLD_NAMES)) {
+  if (!rules[now]) throw new Error('old rule name points nowhere: ' + old + ' -> ' + now);
+  if (!rules[old]) rules[old] = rules[now];
+}
 const body = {
   rules,
   medicines: MEDS.map(x => ({ generic: x.g, brands: x.b, rule: x.r, ...(x.sub ? { sub: x.sub } : {}) })),
