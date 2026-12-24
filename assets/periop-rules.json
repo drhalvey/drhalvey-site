@@ -1,6 +1,6 @@
 {
  "about": "General peri-operative medicine and fasting rules from drhalvey.com.au/medicine-timing.html. A general guide; the hospital's times come first. Built by scripts/build-rules.js; do not edit by hand.",
- "version": "64dabc014199",
+ "version": "306e5105c902",
  "source": "medicine-timing.html",
  "rules": {
   "ASKROOMS": {
@@ -197,7 +197,7 @@
    "text": "Take this as usual up to the day before surgery, but not on the morning of surgery. If you are given a bowel preparation drink, stop your usual laxative when you start the drink, unless your specialist says to take both. Start again when you are eating and drinking normally. If you have had bowel surgery, ask your surgeon before you start again. Do not take it on a clear-fluid day, because it is an oil and not a clear fluid.",
    "html": "Take this as usual up to the day before surgery, but not on the morning of surgery. If you are given a bowel preparation drink, stop your usual laxative when you start the drink, unless your specialist says to take both. Start again when you are eating and drinking normally. If you have had bowel surgery, ask your surgeon before you start again. Do not take it on a clear-fluid day, because it is an oil and not a clear fluid.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose before surgery"
+   "dateLabel": "Last dose before surgery (but not on a clear-fluid day)"
   },
   "C2_LUMASIRAN": {
    "kind": "ask",
@@ -572,8 +572,8 @@
   },
   "G03_LMWH": {
    "kind": "ask",
-   "text": "Ring the rooms at least 3 days before surgery, or today if it is sooner, to check the time of your last injection. It may need to be earlier if you have kidney problems. If you inject a low dose to prevent clots, do not inject after 8 pm the evening before surgery. If you inject a high (treatment) dose, do not inject after 8 am the day before surgery. Do not inject any dose on the morning of surgery. If you are pregnant and think you are in labour, or you are bleeding, do not inject until you have rung your maternity unit. Do not stop earlier unless you have been told to, and ask when to start again before you go home.",
-   "html": "Ring the rooms at least 3 days before surgery, or today if it is sooner, to check the time of your last injection. It may need to be earlier if you have kidney problems. If you inject a low dose to prevent clots, do not inject after 8 pm the evening before surgery. If you inject a high (treatment) dose, do not inject after 8 am the day before surgery. Do not inject any dose on the morning of surgery. If you are pregnant and think you are in labour, or you are bleeding, do not inject until you have rung your maternity unit. Do not stop earlier unless you have been told to, and ask when to start again before you go home.",
+   "text": "Ring the rooms at least 3 days before surgery, or today if it is sooner, to check the time of your last injection. It may need to be earlier if you have kidney problems. If you inject a low dose to prevent clots, do not inject after 8 pm the evening before surgery. If you inject a high (treatment) dose, do not inject after 8 am the day before surgery, or in the 24 hours before surgery. Do not inject any dose on the morning of surgery. If you are pregnant and think you are in labour, or you are bleeding, do not inject until you have rung your maternity unit. Do not stop earlier unless you have been told to, and ask when to start again before you go home.",
+   "html": "Ring the rooms at least 3 days before surgery, or today if it is sooner, to check the time of your last injection. It may need to be earlier if you have kidney problems. If you inject a low dose to prevent clots, do not inject after 8 pm the evening before surgery. If you inject a high (treatment) dose, do not inject after 8 am the day before surgery, or in the 24 hours before surgery. Do not inject any dose on the morning of surgery. If you are pregnant and think you are in labour, or you are bleeding, do not inject until you have rung your maternity unit. Do not stop earlier unless you have been told to, and ask when to start again before you go home.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -1153,8 +1153,8 @@
   },
   "G12_PARKINSONS_PUMP": {
    "kind": "ask",
-   "text": "Ring the rooms and your Parkinson's team as soon as you have a surgery date. Keep your pump running at its usual settings and hours, including on the morning of surgery, unless they give you a different plan. Bring your spare pump supplies to hospital. Tell your anaesthetist which medicine is in it. Metoclopramide (Maxolon) is not safe with any Parkinson's pump, and ondansetron (Zofran) is not safe if your pump contains apomorphine. If it stops working, ring your Parkinson's team straight away, or call 000 if you become very stiff, hot or confused.",
-   "html": "Ring the rooms and your Parkinson's team as soon as you have a surgery date. Keep your pump running at its usual settings and hours, including on the morning of surgery, unless they give you a different plan. Bring your spare pump supplies to hospital. Tell your anaesthetist which medicine is in it. Metoclopramide (Maxolon) is not safe with any Parkinson's pump, and ondansetron (Zofran) is not safe if your pump contains apomorphine. If it stops working, ring your Parkinson's team straight away, or call 000 if you become very stiff, hot or confused.",
+   "text": "Ring the rooms and your Parkinson's team as soon as you have a surgery date. Keep your pump running at its usual settings and hours, including on the morning of surgery, unless they give you a different plan. Bring your spare pump supplies to hospital. Tell your anaesthetist which medicine is in it. Metoclopramide (Maxolon) is not safe with any Parkinson's pump, and ondansetron (Zofran) is not safe if your pump contains apomorphine. If your pump stops working, ring your Parkinson's team straight away, or call 000 if you become very stiff, hot or confused.",
+   "html": "Ring the rooms and your Parkinson's team as soon as you have a surgery date. Keep your pump running at its usual settings and hours, including on the morning of surgery, unless they give you a different plan. Bring your spare pump supplies to hospital. Tell your anaesthetist which medicine is in it. Metoclopramide (Maxolon) is not safe with any Parkinson's pump, and ondansetron (Zofran) is not safe if your pump contains apomorphine. If your pump stops working, ring your Parkinson's team straight away, or call 000 if you become very stiff, hot or confused.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -1478,7 +1478,7 @@
    "text": "Do not take this on the day of surgery, because your stomach needs to be empty. You can take it as usual up to the evening before surgery, but not on a clear-fluid day (such as before a colonoscopy or with a GLP-1 medicine), because it is not a clear fluid. If you need it most days, ring the rooms before surgery. If you have bad heartburn on the day of surgery, tell the nurse or anaesthetist as soon as you arrive. Start again when you are eating normally.",
    "html": "Do not take this on the day of surgery, because your stomach needs to be empty. You can take it as usual up to the evening before surgery, but not on a clear-fluid day (such as before a colonoscopy or with a GLP-1 medicine), because it is not a clear fluid. If you need it most days, ring the rooms before surgery. If you have bad heartburn on the day of surgery, tell the nurse or anaesthetist as soon as you arrive. Start again when you are eating normally.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose before surgery"
+   "dateLabel": "Last dose before surgery (but not on a clear-fluid day)"
   },
   "G17_BOWEL_DAILY": {
    "kind": "continue",
@@ -1709,7 +1709,7 @@
    "text": "Take this with your meals as usual up to the day before surgery. Do not take it on the morning of surgery, or on a day of clear fluids only, because it only works with food. Start again with your first proper meal after surgery. If your surgery is on your stomach or bowel, or you have trouble swallowing, ask the hospital team before you start again.",
    "html": "Take this with your meals as usual up to the day before surgery. Do not take it on the morning of surgery, or on a day of clear fluids only, because it only works with food. Start again with your first proper meal after surgery. If your surgery is on your stomach or bowel, or you have trouble swallowing, ask the hospital team before you start again.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose before surgery"
+   "dateLabel": "Last dose before surgery (but not on a clear-fluid day)"
   },
   "G21_BLOOD_MATCH": {
    "kind": "ask",
@@ -17409,9 +17409,9 @@
     "bd": "Take 80% of your usual evening long-acting insulin dose the evening before surgery, then 80% of your morning dose on the morning of surgery. With type 1 diabetes, never stop your long-acting insulin, even while fasting. Ring the rooms now to check your plan, and your dose for any clear-fluid day (like bowel preparation). On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital."
    },
    "intermediate": {
-    "am": "On the morning of surgery, take half your usual intermediate-acting insulin dose. With type 1 diabetes, never stop your intermediate-acting insulin, even while fasting. Ring the rooms now to check your plan, and your dose for any clear-fluid day (like bowel preparation). On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
-    "pm": "The evening before surgery, take half your usual intermediate-acting insulin dose. With type 1 diabetes, never stop your intermediate-acting insulin, even while fasting. Ring the rooms now to check your plan, and your dose for any clear-fluid day (like bowel preparation). On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
-    "bd": "Take half your usual evening intermediate-acting insulin dose the evening before surgery, then half your morning dose on the morning of surgery. With type 1 diabetes, never stop your intermediate-acting insulin, even while fasting. Ring the rooms now to check your plan, and your dose for any clear-fluid day (like bowel preparation). On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital."
+    "am": "On the morning of surgery, take 80% of your usual intermediate-acting insulin dose (for example, 16 units if you usually take 20). With type 1 diabetes, never stop your intermediate-acting insulin, even while fasting. Ring the rooms now to check your plan, and your dose for any clear-fluid day (like bowel preparation). On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
+    "pm": "The evening before surgery, take 80% of your usual intermediate-acting insulin dose (for example, 16 units if you usually take 20). With type 1 diabetes, never stop your intermediate-acting insulin, even while fasting. Ring the rooms now to check your plan, and your dose for any clear-fluid day (like bowel preparation). On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
+    "bd": "Take 80% of your usual evening intermediate-acting insulin dose the evening before surgery, then 80% of your morning dose on the morning of surgery. With type 1 diabetes, never stop your intermediate-acting insulin, even while fasting. Ring the rooms now to check your plan, and your dose for any clear-fluid day (like bowel preparation). On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital."
    }
   },
   "type2": {

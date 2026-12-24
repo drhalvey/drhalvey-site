@@ -320,7 +320,7 @@ function fullBody(p){
   var t4=row('8 am, 2 pm, 8 pm','Panadol Osteo','two 665 mg','Stop if able - use only on days you need it.')
     +(!hasN?'':dn?row(nT,n.name,'','If you were on the 6-week course, it is now complete - stop.'):(isEto?'':row(nT,n.name,n.dose,'6-week course complete - stop.')))
     +row('8 am','Vitamin C','1 g','6-week course complete - stop.')
-    +(longWean?row('8 am &amp; 8 pm','<span class="pill">S8</span> '+s.full,'','Aim to finish the wean. If you feel you still need it, talk to your GP or your surgeon at your follow-up.'):'')+topupLate;
+    +(longWean?row('Wean plan','<span class="pill">S8</span> '+s.full,'','Aim to finish the wean. If you have already stopped, do not start again. If you feel you still need it, talk to your GP or your surgeon at your follow-up.'):'')+topupLate;
   function pane(id,rows){return '<div class="tabpane" id="'+id+'"><table class="sched"><thead><tr><th>Time</th><th>Medicine</th><th>Notes</th></tr></thead><tbody>'+rows+'</tbody></table></div>';}
   var weanTitle=s.tgn?'Targin wean':'tapentadol / Palexia SR wean', weanPanel;
   if(p.sr){

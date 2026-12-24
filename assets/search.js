@@ -187,7 +187,7 @@
   }
   function roundTime(t){ var a=t.split(':'), mins=+a[0]*60+ +a[1]; mins=Math.round(mins/15)*15; if(mins<300||mins>20*60+45) return null; return p2(Math.floor(mins/60))+':'+p2(mins%60); }
   var RX_FAST=/\b(eat|eating|ate|food|fast|fasting|starv\w*|hungry|thirsty|drink|drinking|water|coffee|tea|milk|juice|breakfast|lunch|dinner|supper|meal|snack|nil by mouth|nbm|chew|gum|lolly|lollies|lollie)\b/;
-  var RX_GLP=/\b(ozempic|wegovy|mounjaro|trulicity|saxenda|victoza|rybelsus|bydureon|byetta|foundayo|soliqua|xultophy|zepbound|retatrutide|semaglutide|tirzepatide|dulaglutide|liraglutide|exenatide|orforglipron|glp ?-?1|weight loss (injections?|jabs?))\b/;
+  var RX_GLP=/\b(ozempic|wegovy|mounjaro|trulicity|saxenda|victoza|rybelsus|bydureon|byetta|foundayo|soliqua|xultophy|zepbound|retatrutide|semaglutide|tirzepatide|dulaglutide|liraglutide|exenatide|orforglipron|lixisenatide|benedo|s[ae]m[aei]glutide|m[aou]{1,2}n[jg]aro|w[ei]g[ao]v[iey]{1,2}|glp ?-?1|weight loss (injections?|jabs?|pens?|needles?|shots?))\b/;
   var RX_MEDS=/\b(tablets?|medicines?|medications?|pills?|meds|injections?|inhalers?|puffers?)\b/;
   var medWords=null;
   /* every medicine and brand in the planner list (assets/periop-rules.json) is a search word, so a brand the
@@ -205,7 +205,7 @@
     (md.meds||[]).forEach(function(x){ var g=x[0].toLowerCase(); [g,g.replace(/[ ,]*\(.*$/,'').replace(/, (also called|low dose).*$/,'')].concat(x[1]).forEach(function(n){ n=String(n).toLowerCase();
       var nk=medNorm(n); if(nk.length>=4&&nk!=='same'&&!medWords[nk]) medWords[nk]=n;   /* "aspirin (low dose, ...)" is found by "aspirin" */
       var key=n.replace(/[^a-z0-9]/g,''); if(key.length>=4&&!SYN[key]&&!STOP[key]) SYN[key]=(x[0]+' '+(CLASS_WORDS[x[2]]||'medicines')).toLowerCase(); }); });
-    medWords.insulin='insulin'; medWords.iron='iron'; medWords.hrt='hrt';   /* family names: the checker lists every match */
+    'insulin iron hrt thyroxine voltaren turmeric curcumin levodopa testosterone fentanyl denosumab humulin sudafed codral nicorette nicotinell nicabate'.split(' ').forEach(function(w){ medWords[w]=w; }); medWords['garlic tablets']=medWords['garlic capsules']='garlic';   /* family names: the checker lists every match */
     MEDKEYS=Object.keys(medWords).filter(function(k){return k.length>=6&&k.indexOf(' ')<0;});
     var q=input.value.trim(); if(q.length>=2&&document.activeElement===input) update(false);   /* the list arrived after the patient typed */
   }); }
@@ -243,11 +243,11 @@
       got.push({i:i,n:medWords[key]});
     }
     /* one slip of spelling in a longer name (Jardience, Sidapvea) still finds the medicine */
-    if(!got.length) for(i=0;i<ws.length;i++){ var m=medTypo(ws[i]); if(m){ got.push({i:i,n:medWords[m]}); break; } }
+    for(i=0;i<ws.length;i++) if(!used[i]){ var m=medTypo(ws[i]); if(m) got.push({i:i,n:medWords[m]}); }
     return got.sort(function(a,b){return a.i-b.i;}).map(function(x){return x.n;}).filter(function(x,k,a){return a.indexOf(x)===k;});
   }
   /* ordinary words one letter away from a brand ("routine" and Roxtine) are not spelling slips */
-  var NOT_TYPO={routine:1,percent:1,creator:1,creative:1,creating:1,resolved:1,resolves:1,retrieved:1,retrieves:1,inspired:1,enabled:1,enables:1,tolerate:1,ensures:1,ensured:1,besides:1,magical:1,singular:1,cortical:1,rotator:1,arginine:1,betadine:1,sorbitol:1};
+  var NOT_TYPO={routine:1,program:1,natalia:1,percent:1,creator:1,creative:1,creating:1,resolved:1,resolves:1,retrieved:1,retrieves:1,inspired:1,enabled:1,enables:1,tolerate:1,ensures:1,ensured:1,besides:1,magical:1,singular:1,cortical:1,rotator:1,arginine:1,betadine:1,sorbitol:1};
   function medTypo(w){
     if(w.length<7||STOP[w]||DF[w]||NOT_TYPO[w]) return null;
     for(var k=0;k<MEDKEYS.length;k++){ var m=MEDKEYS[k]; if(!PLAIN_WORDS[m]&&m[0]===w[0]&&Math.abs(m.length-w.length)<=1&&lev(w,m)<=1) return m; }
@@ -267,7 +267,7 @@
     var mws=findMedWords(q); if(!mws.length){ var aw=aiMedWord(q); if(aw) mws=[aw]; }
     if(out.glp1) mws=mws.filter(function(n){return !RX_GLP.test(n);});   /* "Ozempic and insulin": the second medicine still gets its card */
     if(mws.some(function(n){return RX_GLP.test(n);})){ out.glp1=1; mws=mws.filter(function(n){return !RX_GLP.test(n);}); }   /* a misspelt GLP-1 name */
-    if(mws.length){ out.meds=mws[0]; if(mws.length>1) out.more=mws.slice(1,4); } else if(!out.glp1&&/\b(water|fluid) (tablets?|pills?)\b/.test(s)) out.meds=''; else if(!out.glp1&&RX_MEDS.test(s)&&!RX_FAST.test(s)) out.meds='';
+    if(mws.length){ out.meds=mws[0]; if(mws.length>1) out.more=mws.slice(1); } else if(!out.glp1&&/\b(water|fluid) (tablets?|pills?)\b/.test(s)) out.meds=''; else if(!out.glp1&&RX_MEDS.test(s)&&!RX_FAST.test(s)) out.meds='';
     if((RX_FAST.test(s)||itemWords(q).length)&&!out.glp1&&!c.after&&!c.child&&!c.notfood&&!c.scope) out.fasting=1;
     if(c.child) out.child=1;
     if(c.scope) out.scope=1;
@@ -417,7 +417,7 @@
           else if(n.tagName==='P') parts=splitSent(n.textContent);
           else if(n.classList.contains('callout')) parts=[n.textContent.replace(/\s+/g,' ').trim()];
           else if(n.tagName==='UL'||n.tagName==='OL') parts=Array.prototype.map.call(n.querySelectorAll('li'),function(li){return li.textContent.replace(/\s+/g,' ').trim();});
-          parts.forEach(function(t){ pool.push({t:t,id:id}); });
+          parts.forEach(function(t){ if(!/epidyolex/i.test(t)||/epidyolex|cannabidiol|cbd/i.test(q)) pool.push({t:t,id:id}); });
         }
       });
       var scored=pool.map(function(x,k){
