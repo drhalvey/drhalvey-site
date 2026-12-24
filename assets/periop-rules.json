@@ -1,6 +1,6 @@
 {
  "about": "General peri-operative medicine and fasting rules from drhalvey.com.au/medicine-timing.html. A general guide; the hospital's times come first. Built by scripts/build-rules.js; do not edit by hand.",
- "version": "fea1f1d413ee",
+ "version": "673adef56d66",
  "source": "medicine-timing.html",
  "rules": {
   "ASKROOMS": {
@@ -436,6 +436,13 @@
    "html": "Take this as usual up to and including the day before surgery, but not on a day when you can have only clear fluids, such as for bowel preparation or the longer fast for a GLP-1 medicine (like Ozempic). If the day before surgery is a clear-fluid day, take your last dose the day before that. Do not take it on the day of surgery. Start again when you are eating and drinking normally, usually the next day. If your kidneys do not work well, ask your doctor before you restart it after a big operation or a scan with contrast dye.",
    "lastDoseDaysBefore": 1,
    "dateLabel": "Last dose before surgery (but not on a clear-fluid day)"
+  },
+  "DIURETIC": {
+   "kind": "stop",
+   "text": "Take this as usual up to and including the day before surgery. Do not take it on the day of surgery. If you have bowel preparation, do not take it on the preparation day either, because you can become dehydrated. If you take it for heart failure, do not skip it for bowel preparation until you have rung the rooms for a plan. If bowel preparation, vomiting or diarrhoea makes you dizzy or faint, or you cannot drink normally, ring the rooms before your next dose. Start again the day after surgery if you are drinking normally and do not feel faint. If you are not ready to start again that day, ring the rooms.",
+   "html": "Take this as usual up to and including the day before surgery. Do not take it on the day of surgery. If you have bowel preparation, do not take it on the preparation day either, because you can become dehydrated. If you take it for heart failure, do not skip it for bowel preparation until you have rung the rooms for a plan. If bowel preparation, vomiting or diarrhoea makes you dizzy or faint, or you cannot drink normally, ring the rooms before your next dose. Start again the day after surgery if you are drinking normally and do not feel faint. If you are not ready to start again that day, ring the rooms.",
+   "lastDoseDaysBefore": 1,
+   "dateLabel": "Last dose before surgery (earlier if you have bowel preparation)"
   },
   "DOAC": {
    "kind": "ask",
@@ -992,8 +999,8 @@
   },
   "G10_LITHIUM": {
    "kind": "ask",
-   "text": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, take your last dose the day before and none on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
-   "html": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, take your last dose the day before and none on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
+   "text": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, have no lithium in the 24 hours before surgery, so miss any dose due the evening before and on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
+   "html": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, have no lithium in the 24 hours before surgery, so miss any dose due the evening before and on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -2357,8 +2364,8 @@
   },
   "LITHIUM": {
    "kind": "ask",
-   "text": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, take your last dose the day before and none on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
-   "html": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, take your last dose the day before and none on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
+   "text": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, have no lithium in the 24 hours before surgery, so miss any dose due the evening before and on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
+   "html": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, have no lithium in the 24 hours before surgery, so miss any dose due the evening before and on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -3011,7 +3018,7 @@
    "brands": [
     "Kaluril"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "amiloride + hydrochlorothiazide (co-amilozide)",
@@ -3019,7 +3026,7 @@
     "Moduretic",
     "Amizide"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "amino acids and other gym supplements (not prescribed)",
@@ -4411,7 +4418,7 @@
    "brands": [
     "Burinex"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "buprenorphine (low dose under the tongue, for pain)",
@@ -5099,7 +5106,7 @@
    "brands": [
     "Hygroton"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "chondroitin",
@@ -7248,7 +7255,7 @@
     "Espler",
     "Plera"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "epoetin alfa (erythropoietin)",
@@ -7437,7 +7444,7 @@
    "brands": [
     "Edecrin"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "etanercept",
@@ -8395,14 +8402,14 @@
     "Furo",
     "Frusemix-M"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "frusemide (furosemide) + amiloride (co-amilofruse)",
    "brands": [
     "Frumil"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "fulvestrant",
@@ -9024,7 +9031,7 @@
    "brands": [
     "Dithiazide"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "hydrocortisone (eye ointment)",
@@ -9404,7 +9411,7 @@
     "Odaplix SR",
     "Indahexal"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "indometacin (indomethacin)",
@@ -11347,7 +11354,7 @@
    "brands": [
     "Zaroxolyn"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "metoprolol",
@@ -15580,7 +15587,7 @@
     "Aldactone",
     "Spiractin"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "St John's wort",
@@ -16623,7 +16630,7 @@
    "brands": [
     "Hydrene"
    ],
-   "rule": "SKIP_DAY_FLUID"
+   "rule": "DIURETIC"
   },
   {
    "generic": "triazolam",

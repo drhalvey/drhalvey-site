@@ -249,6 +249,7 @@ var RULES={
   CANCER_TEAM:{cls:"ask",instr:"Ring your cancer team and the rooms as soon as you have a surgery date, or today if surgery is soon. Ask if you need a break before surgery, the date of your last dose, and when to start again. Do not stop this treatment or move a dose on your own. If you have no clear plan 2 days before surgery, ring the rooms again."},
   CONTINUE:{cls:"",instr:"Keep taking this as usual. If you normally take it in the morning, take it on the morning of surgery with a small sip of water."},
   DIAB_TABLET:{cls:"stop",instr:"Take this as usual up to and including the day before surgery, but not on a day when you can have only clear fluids, such as for bowel preparation or the longer fast for a GLP-1 medicine (like Ozempic). If the day before surgery is a clear-fluid day, take your last dose the day before that. Do not take it on the day of surgery. Start again when you are eating and drinking normally, usually the next day. If your kidneys do not work well, ask your doctor before you restart it after a big operation or a scan with contrast dye.",dateDays:1,dateLabel:"Last dose before surgery (but not on a clear-fluid day)"},
+  DIURETIC:{cls:"stop",instr:"Take this as usual up to and including the day before surgery. Do not take it on the day of surgery. If you have bowel preparation, do not take it on the preparation day either, because you can become dehydrated. If you take it for heart failure, do not skip it for bowel preparation until you have rung the rooms for a plan. If bowel preparation, vomiting or diarrhoea makes you dizzy or faint, or you cannot drink normally, ring the rooms before your next dose. Start again the day after surgery if you are drinking normally and do not feel faint. If you are not ready to start again that day, ring the rooms.",dateDays:1,dateLabel:"Last dose before surgery (earlier if you have bowel preparation)"},
   DOAC:{cls:"ask",instr:"When to stop this blood thinner depends on your kidneys and on the operation. Keep taking it until you have your date. Use the full medicine planner, which asks one question and then gives you the date, or ring the rooms."},
   EYEDROP:{cls:"",instr:"Keep using your eye drops, gel or ointment at your usual times. If you normally use them in the morning, use them on the morning of surgery too. If you only use them at night, do not add a morning dose. Bring them to hospital. If your operation is on your eye, follow your eye surgeon's instructions."},
   G01_BETA_AS_NEEDED:{cls:"",instr:"If you take this only now and then, you can use it as usual up to the day before surgery. If you want an occasional dose on the day of surgery, ring the rooms or ask your anaesthetist first. If you take it every day, do not stop it, and take any usual morning dose on the morning of surgery with a small sip of water."},
@@ -328,7 +329,7 @@ var RULES={
   G10_CLINIC_SESSION:{cls:"ask",instr:"Ring the rooms and your treatment clinic as soon as you have a surgery date, so your sessions can be planned around it. Do not have a session on the day of surgery or the day before. If one is booked then, ask your clinic to move it, not just cancel it. Do not stop, start or change an antidepressant on your own. Tell your anaesthetist the date of your last session."},
   G10_CLOZAPINE:{cls:"ask",instr:"Ring the rooms and your clozapine clinic as soon as you have a surgery date. If you normally take an evening dose, still take it the day before surgery, ideally at least 12 hours before your operation. Keep taking clozapine as usual up to the day before surgery, and do not stop it any earlier. Do not take clozapine on the morning of surgery. Before you go home, ask when to take your next dose. If your last dose was more than 48 hours ago, do not take your usual dose, and ring your clinic straight away. Ring your clinic before you stop smoking, because your dose may need to change.",dateDays:1,dateLabel:"Last dose before surgery"},
   G10_LINEZOLID:{cls:"ask",instr:"Ring the rooms today to say you take this antibiotic, because your surgery may need to wait. Keep taking it as prescribed, and do not stop it early. If you normally take a dose in the morning, take it on the morning of surgery with a small sip of water. Do not start tramadol, tapentadol, pethidine or cough and cold medicines with it unless your anaesthetist or pharmacist says it is safe."},
-  G10_LITHIUM:{cls:"ask",instr:"Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, take your last dose the day before and none on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away."},
+  G10_LITHIUM:{cls:"ask",instr:"Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, have no lithium in the 24 hours before surgery, so miss any dose due the evening before and on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away."},
   G10_MAOI:{cls:"ask",instr:"Never stop this medicine or cut it down on your own. If surgery is less than 2 weeks away and you still take it, keep taking it and ring the rooms today. If surgery is further away, ring the rooms and your psychiatrist now, at least 4 weeks before if you can. This medicine is usually stopped 2 weeks before surgery, but only with a plan from your psychiatrist. Do not start tramadol, tapentadol, pethidine or cough and cold medicines while you take it, or for 2 weeks after your last dose."},
   G10_MOCLOBEMIDE:{cls:"stop",instr:"Take your last dose at least 24 hours before surgery, which for most people is the morning dose the day before. Do not take an evening dose the night before surgery, or any dose on the day of surgery. Ring the rooms as soon as you have a surgery date to say you take this. Do not start tramadol, tapentadol, pethidine or cough and cold medicines with it unless your anaesthetist or pharmacist says it is safe. Do not stop it any earlier than the day before surgery, because your mood could dip. Before you go home, ask when to start it again."},
   G10_OLANZAPINE_DEPOT:{cls:"ask",instr:"Ring your mental health team as soon as you have a surgery date to check when your next injection is due. Do not have this injection on the day of surgery or the day before, because it can make you very sleepy. Do not skip this injection altogether. If the dates clash, ask your mental health team for a new date. Tell your anaesthetist the date of your last injection."},
@@ -635,8 +636,8 @@ var MEDS=[
   M("amfetamine mixed salts (amphetamine)",["Adderall","Adderall XR"],"C2_DEXAMFETAMINE"),
   M("amifampridine (3,4-diaminopyridine, 3,4-DAP)",["Ruzurgi"],"G12_MYASTHENIA"),
   M("amikacin (inhaled, Arikayce)",[],"G16_NEBULISER"),
-  M("amiloride",["Kaluril"],"SKIP_DAY_FLUID"),
-  M("amiloride + hydrochlorothiazide (co-amilozide)",["Moduretic","Amizide"],"SKIP_DAY_FLUID"),
+  M("amiloride",["Kaluril"],"DIURETIC"),
+  M("amiloride + hydrochlorothiazide (co-amilozide)",["Moduretic","Amizide"],"DIURETIC"),
   M("amino acids and other gym supplements (not prescribed)",["BCAA","EAA","L-glutamine","beta-alanine","citrulline malate","L-arginine powder","HMB"],"C2_AMINO_ACIDS_AND_OTHER_GY"),
   M("aminolevulinic acid (skin light treatment)",["Alacare","Lumexia"],"G26_SUNSPOT"),
   M("amiodarone",["Cordarone X","Cordarone","Aratac","Amdarone","Cardinorm"],"NEVER_MISS_TELL"),
@@ -800,7 +801,7 @@ var MEDS=[
   M("budesonide/formoterol",["Symbicort","Symbicort Turbuhaler","Symbicort Rapihaler","DuoResp Spiromax","Bufomix Easyhaler","Rilast Turbuhaler","Rilast Rapihaler"],"C2_BUDESONIDE_FORMOTEROL"),
   M("budesonide/glycopyrronium/formoterol",["Breztri Aerosphere"],"G16_INHALER_DAILY"),
   M("bulevirtide",["Hepcludex"],"G23_DAILY_INJECTION"),
-  M("bumetanide",["Burinex"],"SKIP_DAY_FLUID"),
+  M("bumetanide",["Burinex"],"DIURETIC"),
   M("buprenorphine (low dose under the tongue, for pain)",["Temgesic"],"G14_OPIOID_DISSOLVE"),
   M("buprenorphine (under the tongue, for opioid dependence)",["Subutex"],"G14_OPIOID_TREATMENT"),
   M("buprenorphine long-acting injection",["Buvidal Weekly","Buvidal Monthly","Sublocade"],"G14_OPIOID_TREATMENT_INJECTION"),
@@ -885,7 +886,7 @@ var MEDS=[
   M("chlormethine (skin gel)",["Ledaga"],"CANCER_TEAM"),
   M("chloroquine",["Chlorquin","Nivaquine"],"G24_INFECTION_TELL"),
   M("chlorpromazine",["Largactil"],"NEVER_MISS_TELL"),
-  M("chlorthalidone (chlortalidone)",["Hygroton"],"SKIP_DAY_FLUID"),
+  M("chlorthalidone (chlortalidone)",["Hygroton"],"DIURETIC"),
   M("chondroitin",["chondroitin sulfate"],"STOP7"),
   M("choriogonadotropin alfa (hCG trigger injection)",["Ovidrel"],"G09_TRIGGER"),
   M("ciclesonide (inhaler)",["Alvesco"],"G16_INHALER_DAILY"),
@@ -1153,7 +1154,7 @@ var MEDS=[
   M("epcoritamab",["Epkinly"],"CANCER_TEAM"),
   M("ephedra (ma huang)",["ma huang","herbal ephedrine"],"G27_STIMULANT_HERB"),
   M("epirubicin",["Pharmorubicin"],"G21_HEART_LUNG"),
-  M("eplerenone",["Inspra","Inpler","Espler","Plera"],"SKIP_DAY_FLUID"),
+  M("eplerenone",["Inspra","Inpler","Espler","Plera"],"DIURETIC"),
   M("epoetin alfa (erythropoietin)",["Eprex","EPO"],"G04_EPO"),
   M("epoetin beta",["NeoRecormon"],"G04_EPO"),
   M("epoetin lambda",["Novicrit"],"G04_EPO"),
@@ -1176,7 +1177,7 @@ var MEDS=[
   M("esomeprazole",["Nexium","Nexium 24HR","Nexole","Noxicid","Esopreze","Guardium Acid Reflux Relief","Emeprazol","Esmep","Nexcid","Zanzole","Jubium","Esopran","Jubeso"],"C2_PANTOPRAZOLE"),
   M("esomeprazole with clarithromycin and amoxicillin",["Nexium Hp7","Esomeprazole Hp7","Klacid Hp7","Losec Hp7"],"G17_HELICOBACTER"),
   M("estetrol + drospirenone",["Nextstellis"],"G09_COMBINED_PILL"),
-  M("etacrynic acid (ethacrynic acid)",["Edecrin"],"SKIP_DAY_FLUID"),
+  M("etacrynic acid (ethacrynic acid)",["Edecrin"],"DIURETIC"),
   M("etanercept",["Enbrel","Brenzys","Erelzi","Nepexto"],"ASK_SPECIALIST"),
   M("ethambutol",["Myambutol"],"G24_INFECTION_TELL"),
   M("ethosuximide",["Zarontin"],"NEVER_MISS"),
@@ -1286,8 +1287,8 @@ var MEDS=[
   M("framycetin, gramicidin and dexamethasone (ear drops)",["Sofradex","Otodex"],"G25_INFECTION"),
   M("fremanezumab",["Ajovy"],"G13_SELF_INJECTION"),
   M("fruquintinib",["Fruzaqla"],"G21_VESSEL"),
-  M("frusemide (furosemide)",["Lasix","Lasix High Dose","Urex","Urex-M","Urex Forte","Uremide","Frusid","Frusehexal","Frusemix","Furo","Frusemix-M"],"SKIP_DAY_FLUID"),
-  M("frusemide (furosemide) + amiloride (co-amilofruse)",["Frumil"],"SKIP_DAY_FLUID"),
+  M("frusemide (furosemide)",["Lasix","Lasix High Dose","Urex","Urex-M","Urex Forte","Uremide","Frusid","Frusehexal","Frusemix","Furo","Frusemix-M"],"DIURETIC"),
+  M("frusemide (furosemide) + amiloride (co-amilofruse)",["Frumil"],"DIURETIC"),
   M("fulvestrant",["Faslodex"],"INJECTION_KEEP"),
   M("futibatinib",["Lytgobi"],"CANCER_TEAM"),
   M("gabapentin",["Neurontin","Gabacor","Nupentin","Gapentin","Gabatine","Gabaran","PharmaGabapentin","Mipentine","Gabalep","Gabalex","Gabaccord","Gabapen"],"NEVER_MISS_TELL"),
@@ -1364,7 +1365,7 @@ var MEDS=[
   M("HRT tablets, oestrogen (any)",["HRT","hormone replacement therapy"],"G09_HRT_ORAL"),
   M("human chorionic gonadotrophin (hCG trigger injection)",["Pregnyl"],"G09_TRIGGER"),
   M("hydralazine (tablets)",["Alphapress","Apresoline"],"CONTINUE"),
-  M("hydrochlorothiazide (HCT, HCTZ)",["Dithiazide"],"SKIP_DAY_FLUID"),
+  M("hydrochlorothiazide (HCT, HCTZ)",["Dithiazide"],"DIURETIC"),
   M("hydrocortisone (eye ointment)",["Siguent Hycor","Hycor"],"EYEDROP"),
   M("hydrocortisone (skin)",["Sigmacort","Dermaid","Dermaid Soft","Cortic-DS","Egocort","Resolve Plus","Clotrizone","Hydrocortic","Trimacorte","Candacort","Candaderm","Demacorte"],"G26_STEROID_SKIN"),
   M("hydrocortisone emergency injection (Addison's disease, adrenal insufficiency, congenital adrenal hyperplasia, pituitary failure)",["Solu-Cortef"],"C2_HYDROCORTISONE_EMERGENCY"),
@@ -1408,7 +1409,7 @@ var MEDS=[
   M("indacaterol",["Onbrez","Onbrez Breezhaler"],"G16_INHALER_DAILY"),
   M("indacaterol/glycopyrronium",["Ultibro Breezhaler"],"G16_INHALER_DAILY"),
   M("indacaterol/glycopyrronium/mometasone",["Enerzair Breezhaler","Zimbus Breezhaler"],"G16_INHALER_DAILY"),
-  M("indapamide",["Natrilix","Natrilix SR","Dapa-Tabs","Insig","Tenaxil SR","Odaplix SR","Indahexal"],"SKIP_DAY_FLUID"),
+  M("indapamide",["Natrilix","Natrilix SR","Dapa-Tabs","Insig","Tenaxil SR","Odaplix SR","Indahexal"],"DIURETIC"),
   M("indometacin (indomethacin)",["Indocid","Arthrexin"],"G15_NSAID"),
   M("inebilizumab",["Uplizna"],"ASK_SPECIALIST"),
   M("infliximab",["Remicade","Inflectra","Renflexis","Remsima","Ixifi"],"ASK_SPECIALIST"),
@@ -1631,7 +1632,7 @@ var MEDS=[
   M("methylprednisolone tablets",["Medrol"],"G07_STEROID"),
   M("metirosine (metyrosine)",[],"ASK_SPECIALIST"),
   M("metoclopramide",["Maxolon","Pramin","Emexlon"],"G17_SICKNESS_PARKINSONS"),
-  M("metolazone",["Zaroxolyn"],"SKIP_DAY_FLUID"),
+  M("metolazone",["Zaroxolyn"],"DIURETIC"),
   M("metoprolol",["Betaloc","Minax","Minax XL","Metrol","Metrol XL","Metohexal","Toprol-XL","Lopresor","Lopressor","Toprol","Topreloc-XL","Tobeta-XL"],"NEVER_MISS"),
   M("metronidazole (skin gel or cream)",["Rozex"],"TOPICAL"),
   M("metronidazole tablets or liquid",["Flagyl","Flagyl S","Metrogyl","Metronide","Metronidamed"],"G24_ANTIBIOTIC"),
@@ -2127,7 +2128,7 @@ var MEDS=[
   M("sparsentan",["Filspari"],"ASKROOMS"),
   M("spesolimab",["Spevigo"],"ASK_SPECIALIST"),
   M("spinal cord stimulator for pain (including dorsal root ganglion)",["SCS","Medtronic Intellis","Abbott Eterna","Abbott Proclaim","Boston Scientific WaveWriter","Nevro","Saluda Evoke"],"G30_STIMULATOR"),
-  M("spironolactone",["Aldactone","Spiractin"],"SKIP_DAY_FLUID"),
+  M("spironolactone",["Aldactone","Spiractin"],"DIURETIC"),
   M("St John's wort",["Hypericum","Hypericum perforatum","St Johns wort","St John’s wort"],"G27_MOOD_HERB"),
   M("stiripentol",["Diacomit"],"G11_SEIZURE_ASK"),
   M("strontium ranelate",["Protos"],"ASKROOMS"),
@@ -2256,7 +2257,7 @@ var MEDS=[
   M("triamcinolone injection (cortisone shot)",["Kenacort-A10","Kenacort-A40","cortisone injection","steroid injection"],"G07_STEROID_INJECTION"),
   M("triamcinolone nasal spray",["Telnase","Nasacort"],"G15_NOSE"),
   M("triamcinolone, neomycin, gramicidin and nystatin (ear drops or ointment)",["Otocomb Otic","Kenacomb Otic"],"G25_INFECTION"),
-  M("triamterene + hydrochlorothiazide",["Hydrene"],"SKIP_DAY_FLUID"),
+  M("triamterene + hydrochlorothiazide",["Hydrene"],"DIURETIC"),
   M("triazolam",["Halcion"],"G11_SLEEP"),
   M("triclabendazole",["Egaten"],"ASKROOMS"),
   M("trientine",["Cuprior","Trientine Waymade","Trientine Dr Reddys","Trientine DRLA","Trientine RZ"],"ASK_SPECIALIST"),
@@ -2576,6 +2577,9 @@ function render(){
   if(added.some(function(a){return a.m.r==='INSULIN'||a.m.r==='G05_LOW_SUGAR_TABLET'||a.m.r==='C2_GLIBENCLAMIDE_METFORMIN';}))
     html+='<div class="medrow insulin"><div style="flex:1"><div class="mname">If your blood glucose is low</div><div class="minstr">If your blood glucose is under 4, or you feel low, drink half a glass (125 ml) of clear apple juice or have glucose straight away, even if you are fasting. Check again after 15 minutes, and treat it again if it is still under 4. Do not use diet or sugar-free drinks to treat a low. Ring the hospital after any low, and tell the staff when you arrive. If someone is very drowsy or cannot swallow, give nothing by mouth and call 000.</div>'+
       (added.some(function(a){return a.m.r==='INSULIN';})?'<div class="minstr">If you take insulin, check your blood glucose every 2 hours while you are awake on a clear-fluid day. If you take insulin, do not drive yourself to hospital on the day of surgery.</div>':'')+'</div></div>';
+  /* any card that says to ring, for the times the rooms are shut */
+  if(added.some(function(a){return !a.plan&&/\b[Rr]ing\b/.test(rowContent(a,added.indexOf(a)).instr);}))
+    html+='<div class="medrow ask"><div style="flex:1"><div class="mname">If the rooms are closed</div><div class="minstr">If a card above says to ring today, or your surgery is tomorrow, ring the hospital where you are having surgery. Do not wait until the rooms open. In an emergency, call 000.</div></div></div>';
   box.innerHTML=html;
   renderCalendar();
 }
@@ -2624,6 +2628,7 @@ function icsReminder(it){
     t='If you normally take '+n+' today, this is the last day for it before surgery. Do not take an extra dose. Ask when to start it again after surgery.';
     if(!it.plan&&it.m.r==='DOAC'){title='Check your plan: ';t+=ring+' before you stop if you have a stent or a metal heart valve, or have had a blood clot or stroke in the last 3 months. For a camera test (scope), follow your specialist, not this date.';}
     else if(!it.plan&&/clear-fluid/.test(r.dateLabel||'')){title='Last dose, but not on a clear-fluid day: ';t='If you are eating normal meals today, take your last dose of '+n+' before surgery. If you can have only clear fluids today, such as for bowel preparation, do not take it. Ask when to start it again after surgery.';}
+    else if(!it.plan&&it.m.r==='DIURETIC'){title='Last dose, but not on a bowel preparation day: ';t='If you have no bowel preparation today, take your last dose of '+n+' before surgery. If today is your bowel preparation day, do not take it, unless you take it for heart failure.'+ring+' for a plan if you take it for heart failure. Ask when to start it again after surgery.';}
     else if(!it.plan&&r.cls==='ask') t+=ring+' if you have not already talked to them about '+n+'.';
   }
   return {title:title+n,text:t+' General guide only. Follow any different instructions from Dr Halvey or your hospital. If your surgery date changes, delete this reminder and make a new plan.'};

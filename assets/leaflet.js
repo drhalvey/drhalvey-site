@@ -288,7 +288,7 @@
       '<div class="lf-two"><div class="lf-field"><label for="' + q + '">Medicine name</label><input type="search" id="' + q + '" data-m="q" autocomplete="off" placeholder="For example: Xarelto, Jardiance, Coversyl"></div>' +
       '<div class="lf-field"><label for="' + d + '">Date of your operation</label><input type="date" id="' + d + '" data-m="date"></div></div>' +
       '<div style="margin-top:14px" aria-live="polite" data-m="out"><p class="lf-small">Start typing a medicine name or brand.</p></div>' +
-      '<p class="lf-small" style="margin:10px 0 0">A general guide. Always follow the times your hospital gives you. <a href="medicine-timing.html">Full medicine planner and printable list</a></p>';
+      '<p class="lf-small" style="margin:10px 0 0">If the advice says to ring today and the rooms are closed, ring the hospital where you are having surgery. A general guide. Always follow the times your hospital gives you. <a href="medicine-timing.html">Full medicine planner and printable list</a></p>';
   }
   /* camera tests (data-scope on the page block): specialist-led advice replaces the surgery stop dates */
   var SCOPE_BLEED = 'Before a camera test, your gastroenterologist or surgeon decides whether to stop this blood thinner, because removing a polyp can bleed. Ring them at least 2 weeks before the test, or today if it is sooner. Do not stop this blood thinner without being told to.';
