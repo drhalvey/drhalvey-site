@@ -187,14 +187,15 @@
   }
   function roundTime(t){ var a=t.split(':'), mins=+a[0]*60+ +a[1]; mins=Math.round(mins/15)*15; if(mins<300||mins>20*60+45) return null; return p2(Math.floor(mins/60))+':'+p2(mins%60); }
   var RX_FAST=/\b(eat|eating|ate|food|fast|fasting|starv\w*|hungry|thirsty|drink|drinking|water|coffee|tea|milk|juice|breakfast|lunch|dinner|supper|meal|snack|nil by mouth|nbm|chew|gum|lolly|lollies|lollie)\b/;
-  var RX_GLP=/\b(ozempic|wegovy|mounjaro|trulicity|saxenda|rybelsus|semaglutide|tirzepatide|dulaglutide|liraglutide|glp ?-?1|weight loss injection)\b/;
+  var RX_GLP=/\b(ozempic|wegovy|mounjaro|trulicity|saxenda|victoza|rybelsus|semaglutide|tirzepatide|dulaglutide|liraglutide|glp ?-?1|weight loss injection)\b/;
   var RX_MEDS=/\b(tablets?|medicines?|medications?|pills?|meds|injections?|inhalers?|puffers?)\b/;
   var medWords=null;
   /* every medicine and brand in the planner list (assets/periop-rules.json) is a search word, so a brand the
      search has never seen, such as Sidapvia, finds its medicine class and pages (23/12/2026) */
-  var CLASS_WORDS={SGLT2:'diabetes sglt2 flozins',DIAB_TABLET:'diabetes',GLP1:'glp-1 glp1',GLP1_ORAL:'glp-1 glp1',INSULIN:'diabetes insulin',
-    DOAC:'blood thinners',WARFARIN:'blood thinners warfarin',CLOPIDOGREL:'blood thinners',TICAGRELOR:'blood thinners',PRASUGREL:'blood thinners',
-    DIPYRIDAMOLE:'blood thinners',LMWH:'blood thinners',ASPIRIN:'aspirin blood thinners'};
+  var CLASS_WORDS={SGLT2:'diabetes sglt2 flozins',C2_EMPAGLIFLOZIN_METFORMIN:'diabetes sglt2 flozins',DIAB_TABLET:'diabetes',G05_LOW_SUGAR_TABLET:'diabetes',C2_GLIBENCLAMIDE_METFORMIN:'diabetes',
+    GLP1:'glp-1 glp1',GLP1_ORAL:'glp-1 glp1',G05_GLP1_MEAL:'glp-1 glp1',G05_GLP1_UNAPPROVED:'glp-1 glp1',G06_COMBO_PEN:'glp-1 glp1 diabetes insulin',INSULIN:'diabetes insulin',
+    DOAC:'blood thinners',G03_DOAC_LOW:'blood thinners',G03_WARFARIN:'blood thinners warfarin',G03_ANTIPLATELET_6:'blood thinners',G03_ANTIPLATELET_7:'blood thinners',G03_CLOPIDOGREL_ASPIRIN:'blood thinners',
+    G03_LMWH:'blood thinners',G03_HEPARIN:'blood thinners',G03_FONDAPARINUX:'blood thinners',G03_DANAPAROID:'blood thinners',G03_ASPIRIN:'aspirin blood thinners',G15_NSAID:'pain anti-inflammatories'};
   function prepMeds(){ if(medWords||!window.DRH_TOOLS) return; medWords={}; window.DRH_TOOLS.findMeds(function(md){
     (md.meds||[]).forEach(function(x){ [x[0]].concat(x[1]).forEach(function(n){ n=String(n).toLowerCase();
       if(n.length>=4) medWords[n]=1;
@@ -219,7 +220,7 @@
     T.identifyMed(w,function(res){
       if(!res||!res.ingredients.length) return;
       T.findMeds(function(md){
-        var pk=T.pickMeds(res.ingredients,md.meds,function(){return 0;}); if(!pk.best) return;
+        var pk=T.pickMeds(res.ingredients,md.meds,function(r){var x=md.rules[r];return x?(x.full?99:(x.d||0)):0;}); if(!pk.best) return;
         aiMeds[w]=1; SYN[w]=(res.ingredients.join(' ')+' '+(CLASS_WORDS[pk.best.m[2]]||'medicines')).toLowerCase();
         if(seq===aiSeq&&input.value.trim()===q) update(true);
       });
@@ -290,7 +291,7 @@
   }
   var QSYS="You find answers on Dr Ed Halvey's patient information website (anaesthesia, Perth, Western Australia). "+
     "You are given numbered sentences copied from the website, then a patient's question. Choose up to 3 sentence numbers that, read together, most directly answer the question, best first. "+
-    "Prefer sentences that state the actual rule, time or instruction over introductions or general statements. Do not choose sentences about a different medicine, operation or situation from the one asked about (for example caesarean or labour sentences for a general question). If the question is general, prefer sentences from general pages. "+
+    "Prefer sentences that state the actual rule, time or instruction over introductions or general statements. For a question about stopping a medicine, never choose a sentence that tells the patient to stop without the sentence that says to check first or never to stop on their own. Do not choose sentences about a different medicine, operation or situation from the one asked about (for example caesarean or labour sentences for a general question). If the question is general, prefer sentences from general pages. "+
     "Reply with ONLY a JSON array of numbers, for example [4,9]. Reply [] if no sentence answers the question. Never write anything else.";
   var quoteCache={};
   function aiQuote(q,cands){

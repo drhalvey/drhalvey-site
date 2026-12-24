@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Builds assets/periop-rules.json from the RULES, MEDS, doacDays, INS and INS_TIMED blocks in
+/* Builds assets/periop-rules.json from the RULES, MEDS, doacDays and insulin blocks in
    medicine-timing.html. medicine-timing.html stays the single master copy: edit the rules there,
    then run `node scripts/build-rules.js`. SIOP and the site's mini planner read the JSON.
    Run with --check to fail (exit 1) when the JSON is out of date. */
@@ -15,15 +15,19 @@ const code = [
   slice('var RULES={', '\n};'),
   slice('function doacDays(', '\n}'),
   slice('var INS={', '\n};'),
+  slice('var INS1={', '\n};'),
   slice('var INS_TIMED={', '\n};'),
+  slice('var INS_INTER={', '\n};'),
+  slice('var INS1_TIMED={', '\n};'),
+  slice('var INS1_INTER={', '\n};'),
   'var INS_T1_NOTE=' + /var INS_T1_NOTE=("(?:[^"\\]|\\.)*");/.exec(src)[1] + ';',
   slice('function M(g,b,r,sub)', ';}'),
   slice('var MEDS=[', '\n];'),
-  'module.exports={RULES,MEDS,doacDays,INS,INS_TIMED,INS_T1_NOTE};'
+  'module.exports={RULES,MEDS,doacDays,INS,INS1,INS_TIMED,INS_INTER,INS1_TIMED,INS1_INTER,INS_T1_NOTE};'
 ].join('\n');
 const m = { exports: {} };
 new Function('module', code)(m);
-const { RULES, MEDS, doacDays, INS, INS_TIMED, INS_T1_NOTE } = m.exports;
+const { RULES, MEDS, doacDays, INS, INS1, INS_TIMED, INS_INTER, INS1_TIMED, INS1_INTER, INS_T1_NOTE } = m.exports;
 const plain = s => (s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const rules = {};
 for (const [k, r] of Object.entries(RULES)) {
@@ -35,7 +39,10 @@ const body = {
   medicines: MEDS.map(x => ({ generic: x.g, brands: x.b, rule: x.r, ...(x.sub ? { sub: x.sub } : {}) })),
   doac: { lastDoseDaysBefore: { dabigatran: { normalKidneys: doacDays('DAB', 'no'), reducedKidneys: doacDays('DAB', 'yes') },
                                 apixabanRivaroxabanEdoxaban: { normalKidneys: doacDays('AR', 'no'), reducedKidneys: doacDays('AR', 'yes') } } },
-  insulin: { byType: INS, basalOrIntermediateByTiming: INS_TIMED, type1Note: plain(INS_T1_NOTE) },
+  insulin: { type1: { ...INS1, longActing: INS1_TIMED, intermediate: INS1_INTER },
+             type2: { ...INS, longActing: INS_TIMED, intermediate: INS_INTER }, type1Note: plain(INS_T1_NOTE),
+             /* older readers looked up these two; long-acting and intermediate insulin now differ, so the second sends them to the planner */
+             byType: INS, basalOrIntermediateByTiming: { am: RULES.INSULIN.instr, pm: RULES.INSULIN.instr, bd: RULES.INSULIN.instr } },
   fasting: { foodHoursBeforeArrival: 6, clearFluidHoursBeforeArrival: 2 }
 };
 const hash = crypto.createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 12);
