@@ -220,6 +220,7 @@ function checksHtml(p){
   if(teen)out+='<p><b>Paracetamol and weight:</b> two 500 mg paracetamol tablets (1 g) at a time, at any time of day, is only for a teenager who weighs more than 50 kg. If your teenager weighs 50 kg or less, ring the rooms for the right paracetamol dose before giving any.</p>';
   if(n)out+='<p><b>Anti-inflammatory ('+n+'):</b> do not '+(teen?'give':'take')+' '+n+' until you have checked with the rooms if '+who+' any of these, unless Dr Halvey already knows and has told you '+n+' is fine:</p><ul>'+
     '<li>kidney disease</li><li>a stomach ulcer or stomach bleeding, now or in the past</li><li>heart disease, heart failure or a past stroke</li>'+
+    (p.kind==='caesarean'?'<li>pre-eclampsia or high blood pressure in this pregnancy or since the birth</li>':'')+
     (n==='etoricoxib'?'<li>high blood pressure that is not well controlled</li>':'')+
     '<li>asthma made worse by aspirin or an anti-inflammatory, or an allergy to one</li>'+
     (n==='celecoxib'?'<li>an allergy to sulfonamide (sulfa) medicines</li>':'')+
@@ -268,14 +269,14 @@ function caesareanBody(){
   var rows='';
   rows+=row('8 am, 12 pm, 4 pm, 8 pm','Paracetamol','1 g, four times a day','Regular baseline pain relief. Take on schedule for the first few days. No more than 4 g of paracetamol in 24 hours.');
   rows+=row('8 am &amp; 8 pm','Celecoxib','200 mg','Anti-inflammatory, if appropriate for you. Take regularly for 5 days, then only as you need it.');
-  rows+='<tr class="topup-row"><td class="timecol">As needed</td><td class="med">Tramadol</td><td class="note"><b>A stronger medicine for breakthrough pain</b> - a short course for severe pain, only if the regular medicines are not enough.</td></tr>';
-  rows+='<tr class="topup-row"><td class="timecol">As needed</td><td class="med">Buprenorphine</td><td class="note"><b>A stronger medicine for breakthrough pain</b> - an alternative to tramadol, only if needed. Use tramadol or buprenorphine, not both.</td></tr>';
+  rows+='<tr class="topup-row"><td class="timecol">As needed</td><td class="med">Tramadol</td><td class="note"><b>A stronger medicine for breakthrough pain</b> - a short course for severe pain, only if the regular medicines are not enough. Take tramadol for no more than 3 days. Follow the dose, the gap between doses and the daily limit on your pharmacy label.</td></tr>';
+  rows+='<tr class="topup-row"><td class="timecol">As needed</td><td class="med">Buprenorphine</td><td class="note"><b>A stronger medicine for breakthrough pain</b> - an alternative to tramadol, only if needed. Use tramadol or buprenorphine, not both. Follow the dose, the gap between doses and the daily limit on your pharmacy label.</td></tr>';
   rows+=LAX_ROW;
   return '<div class="panel">'+ONLY_IF_PAIN+'<table class="sched"><thead><tr><th>Time</th><th>Medicine</th><th>What it is / when to take it</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     '<div class="alert info" style="margin-top:14px"><h4><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Breastfeeding</h4>You can breastfeed while taking paracetamol and celecoxib as prescribed. Tramadol and buprenorphine need more care while you are breastfeeding: use them only if you need to, for as short a time as you can, and watch your baby for extra sleepiness, poor feeding or slow breathing. If your baby is very sleepy or feeding poorly, do not take any more tramadol or buprenorphine and get medical advice straight away. If your baby is hard to wake, limp or struggling to breathe, call 000.</div>'+
     '<h3>A simple timetable</h3><ul style="font-size:14.5px;color:#2f3f3e">'+
       '<li><b>Day 0-3:</b> take the regular medicines on schedule.</li>'+
-      '<li><b>Day 3-7:</b> begin reducing any stronger medicine as your pain improves.</li>'+
+      '<li><b>Day 3-7:</b> stop tramadol after 3 days at most, and reduce buprenorphine as your pain improves. If you still have strong pain, ring your hospital or the rooms.</li>'+
       '<li><b>After 1-2 weeks:</b> most people only need paracetamol.</li></ul></div>';
 }
 
@@ -292,14 +293,14 @@ function fullBody(p){
   if(dn) t1+=row('1st night','Dexamethasone','','Anti-inflammatory, in hospital only. Very short course.');
   var amRows=4+(at8am?1:0);
   t1+='<tr><td class="timecol" rowspan="'+amRows+'">8 am</td><td class="med">Panadol Osteo<span class="dose">two 665 mg</span></td><td class="note">Take regularly while you have pain.</td></tr>';
-  if(at8am) t1+='<tr><td class="med">'+n.name+'<span class="dose">'+n.dose+'</span></td><td class="note">'+(dn?'Anti-inflammatory. Most patients take it for the first 3 to 5 days. Some are prescribed a 6-week course - after day 5 the dose drops to 100 mg, once or twice a day. Follow your discharge script. Stop if you become dehydrated.':(isEto?'Anti-inflammatory. Take it for up to 8 days, then stop. Stop earlier if your pain has settled or you become dehydrated.':'Anti-inflammatory. Stop if dehydrated.'))+'</td></tr>';
+  if(at8am) t1+='<tr><td class="med">'+n.name+'<span class="dose">'+n.dose+'</span></td><td class="note">'+(dn?'Anti-inflammatory. Most patients take it for the first 3 to 5 days. Some are prescribed a 6-week course - after day 5 the dose drops to 100 mg, once or twice a day. Follow your discharge script. Stop if you become dehydrated.':(isEto?'Anti-inflammatory. Take it for up to 8 days, then stop. Stop earlier if your pain has settled or you become dehydrated.':'Anti-inflammatory. After day 5 the dose drops to 100 mg, twice a day. Stop if you become dehydrated.'))+'</td></tr>';
   t1+='<tr><td class="med"><span class="pill">S8</span> '+s.full+(s.dose?'<span class="dose">'+s.dose+' - twice a day (8 am and 8 pm)</span>':'')+'</td><td class="note">Strong slow-release baseline. '+(longWean?'Take it twice a day for the first 2 weeks, then follow the wean plan below.':'<b>Take it for 1 week only, then stop.</b>')+'</td></tr>'+
     '<tr><td class="med">Coloxyl + Senna / Movicol</td><td class="note">Laxatives; usually stop by ~day 10.</td></tr>'+
     '<tr><td class="med">Vitamin C 1 g</td><td class="note">Helps healing.</td></tr>'+
     '<tr><td class="timecol">2 pm</td><td class="med">Panadol Osteo (two 665 mg)</td><td class="note">Take regularly while you have pain.</td></tr>';
   var pmRows=2+(at8pm?1:0)+(dn?1:0);
   t1+='<tr><td class="timecol" rowspan="'+pmRows+'">8 pm</td><td class="med">Panadol Osteo (two 665 mg)</td><td class="note">Take regularly while you have pain.</td></tr>';
-  if(at8pm) t1+='<tr><td class="med">'+n.name+' '+n.dose+'</td><td class="note">'+(dn?'Anti-inflammatory - take it for the length of the course on your discharge script.':'Anti-inflammatory.')+'</td></tr>';
+  if(at8pm) t1+='<tr><td class="med">'+n.name+' '+n.dose+'</td><td class="note">'+(dn?'Anti-inflammatory - take it for the length of the course on your discharge script.':(isEto?'Anti-inflammatory.':'Anti-inflammatory. 100 mg after day 5.'))+'</td></tr>';
   t1+='<tr><td class="med"><span class="pill">S8</span> '+s.full+(s.dose?' '+s.dose:'')+'</td><td class="note">Slow-release strong medicine.</td></tr>';
   if(dn) t1+='<tr><td class="med">Pregabalin 50 mg + Melatonin</td><td class="note">Pregabalin for about 12 days; melatonin to help sleep.</td></tr>';
   var topupRow='<tr class="topup-row"><td class="timecol">As needed</td><td class="med"><span class="pill">S8</span> '+s.topup+'<span class="dose">or an alternative as prescribed</span></td><td class="note">Top-up only if pain is 7/10+ or stopping movement/sleep. Wait 4 hours between doses, no more than 6 doses in 24 hours, do not drive.</td></tr>';
@@ -309,16 +310,16 @@ function fullBody(p){
     ? row('Wean plan','<span class="pill">S8</span> '+s.full,'dose changes each week','<b>Begin to wean</b> - follow the week-by-week wean plan below for the dose and time.')
     : row('-','<span class="pill">S8</span> '+s.full,'','The 1-week course is complete - you should now have stopped this medicine. Return any unused tablets to a pharmacy.');
   var t2=row('8 am, 2 pm, 8 pm','Panadol Osteo','two 665 mg','Continue regularly while you have pain.')
-    +(!hasN?'':dn?row(nT,n.name,'100 mg','A 3 to 5 day course has finished by now. If you were prescribed the 6-week course, continue - 100 mg once or twice a day, as on your script.'):(isEto?row('-',n.name,'','The 8-day etoricoxib course is complete - you should now have stopped it.'):row(nT,n.name,n.dose,'Continue the anti-inflammatory. Stop if dehydrated.')))
+    +(!hasN?'':dn?row(nT,n.name,'100 mg','A 3 to 5 day course has finished by now. If you were prescribed the 6-week course, continue - 100 mg once or twice a day, as on your script.'):(isEto?row('-',n.name,'','The 8-day etoricoxib course is complete - you should now have stopped it.'):row(nT,n.name,'100 mg','Continue at the lower dose, 100 mg twice a day. Stop if you become dehydrated.')))
     +row('8 am','Vitamin C','1 g','Continue - part of the 6-week course.')
     +srT2
     +(dn?row('8 pm','Pregabalin 50 mg + Melatonin','','Can usually stop around now.'):'')+topupRow;
   var t3=row('8 am, 2 pm, 8 pm','Panadol Osteo','two 665 mg','Continue while you have pain.')
-    +(!hasN?'':dn?row(nT,n.name,'100 mg','Only if you are on the 6-week course: continue to the end of week 6. Stop if you become dehydrated.'):(isEto?'':row(nT,n.name,n.dose,'Continue while you need it. Stop if dehydrated.')))
+    +(!hasN?'':dn?row(nT,n.name,'100 mg','Only if you are on the 6-week course: continue to the end of week 6. Stop if you become dehydrated.'):(isEto?'':row(nT,n.name,'100 mg','Continue while you need it, no later than the end of week 6. Stop if you become dehydrated.')))
     +row('8 am','Vitamin C','1 g','Continue - part of the 6-week course.')
     +(longWean?row('Wean plan','<span class="pill">S8</span> '+s.full,'','<b>Finish weaning</b> - follow the wean plan below. If you have already stopped, do not start again. Aim to be off it by around week 5 to 6.'):'')+topupRow;
   var t4=row('8 am, 2 pm, 8 pm','Panadol Osteo','two 665 mg','Stop if able - use only on days you need it.')
-    +(!hasN?'':dn?row(nT,n.name,'','If you were on the 6-week course, it is now complete - stop.'):(isEto?'':row(nT,n.name,n.dose,'6-week course complete - stop.')))
+    +(!hasN?'':dn?row(nT,n.name,'','If you were on the 6-week course, it is now complete - stop.'):(isEto?'':row(nT,n.name,'','6-week course complete - stop.')))
     +row('8 am','Vitamin C','1 g','6-week course complete - stop.')
     +(longWean?row('Wean plan','<span class="pill">S8</span> '+s.full,'','Aim to finish the wean. If you have already stopped, do not start again. If you feel you still need it, talk to your GP or your surgeon at your follow-up.'):'')+topupLate;
   function pane(id,rows){return '<div class="tabpane" id="'+id+'"><table class="sched"><thead><tr><th>Time</th><th>Medicine</th><th>Notes</th></tr></thead><tbody>'+rows+'</tbody></table></div>';}

@@ -274,7 +274,7 @@ var PATHS={
            "PPI not required if a coxib is used, or if no GI risk factors (age > 65, concurrent aspirin, high-dose NSAID)."]
   },
   coxib:{
-    ci:["Ischaemic heart disease, cerebrovascular disease or peripheral arterial disease","Inflammatory bowel disease",
+    ci:["Heart failure","Ischaemic heart disease, cerebrovascular disease or peripheral arterial disease","Inflammatory bowel disease",
         "Hepatic impairment (albumin < 25 g/L)","Uncontrolled hypertension","eGFR < 60",
         "Current physiological stress (hypotension, dehydration, prolonged surgery, significant blood loss, sepsis)",
         "Significant drug interaction (e.g. diuretics and anticoagulants)"],
@@ -360,7 +360,7 @@ document.getElementById('vte-bleed').addEventListener('change',computeVTE);
 computeVTE();
 
 /* ---------- OME ---------- */
-var OME=[["Oxycodone (oral)",1.5],["Tapentadol",0.4],["Tramadol",0.15],["Codeine",0.15],["Hydromorphone (oral)",5],["Morphine (oral)",1]];
+var OME=[["Oxycodone (oral)",1.5],["Tapentadol",0.3],["Tramadol",0.2],["Codeine",0.13],["Hydromorphone (oral)",5],["Morphine (oral)",1]];
 var orr=document.getElementById('omerows');
 orr.innerHTML=OME.map(function(p,i){return '<div class="ome-row"><span style="min-width:200px">'+p[0]+'</span><input type="number" min="0" id="o'+i+'" data-f="'+p[1]+'"> mg total <span style="color:var(--muted)">(x'+p[1]+')</span></div>';}).join('');
 orr.addEventListener('input',function(){var t=0;orr.querySelectorAll('input').forEach(function(i){t+=(parseFloat(i.value)||0)*parseFloat(i.getAttribute('data-f'));});document.getElementById('ometotal').textContent='Total OME: '+Math.round(t)+' mg';});
