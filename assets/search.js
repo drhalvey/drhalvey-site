@@ -23,7 +23,7 @@
     xarelto:'blood thinners rivaroxaban',eliquis:'blood thinners apixaban',pradaxa:'blood thinners dabigatran',warfarin:'blood thinners warfarin',
     clexane:'blood thinners',aspirin:'aspirin blood thinners',clopidogrel:'blood thinners plavix',plavix:'blood thinners',anticoagulant:'blood thinners',
     jardiance:'diabetes sglt2 empagliflozin',forxiga:'diabetes sglt2 dapagliflozin',metformin:'diabetes metformin',insulin:'diabetes insulin',
-    diabetic:'diabetes',sugar:'diabetes',
+    diabetic:'diabetes',sugar:'diabetes',hypo:'diabetes insulin',hypos:'diabetes insulin',hypoglycaemia:'diabetes insulin',hypoglycemia:'diabetes insulin',
     coversyl:'blood pressure perindopril',perindopril:'blood pressure',candesartan:'blood pressure',ramipril:'blood pressure',bp:'blood pressure',
     tablets:'medicines',pills:'medicines',meds:'medicines',medication:'medicines',medications:'medicines',
     eat:'fasting eating food',eating:'fasting food',food:'fasting food',breakfast:'fasting food',hungry:'fasting',starve:'fasting',
@@ -63,7 +63,7 @@
     if(DF[tk]||SYN[tk]||tk.length<5) return tk;
     var best=null,bd=3;
     for(var i=0;i<VOCAB.length;i++){var w=VOCAB[i]; if(Math.abs(w.length-tk.length)>2||w[0]!==tk[0]) continue; var d=lev(tk,w); if(d<bd||(d===bd&&best&&DF[w]>DF[best])){bd=d;best=w;}}
-    if(!(best&&bd<=1)) for(var k=0;k<MEDKEYS.length;k++){ var m=MEDKEYS[k]; if(m[0]===tk[0]&&Math.abs(m.length-tk.length)<=1&&lev(tk,m)<=1) return m; }   /* a misspelt medicine brand */
+    if(!(best&&bd<=1)){ var m=medTypo(tk); if(m) return m; }   /* a misspelt medicine brand */
     return (best&&bd<=(tk.length>=8?2:1))?best:tk;
   }
   function terms(q){
@@ -187,7 +187,7 @@
   }
   function roundTime(t){ var a=t.split(':'), mins=+a[0]*60+ +a[1]; mins=Math.round(mins/15)*15; if(mins<300||mins>20*60+45) return null; return p2(Math.floor(mins/60))+':'+p2(mins%60); }
   var RX_FAST=/\b(eat|eating|ate|food|fast|fasting|starv\w*|hungry|thirsty|drink|drinking|water|coffee|tea|milk|juice|breakfast|lunch|dinner|supper|meal|snack|nil by mouth|nbm|chew|gum|lolly|lollies|lollie)\b/;
-  var RX_GLP=/\b(ozempic|wegovy|mounjaro|trulicity|saxenda|victoza|rybelsus|semaglutide|tirzepatide|dulaglutide|liraglutide|glp ?-?1|weight loss injection)\b/;
+  var RX_GLP=/\b(ozempic|wegovy|mounjaro|trulicity|saxenda|victoza|rybelsus|bydureon|byetta|foundayo|soliqua|xultophy|zepbound|retatrutide|semaglutide|tirzepatide|dulaglutide|liraglutide|exenatide|orforglipron|glp ?-?1|weight loss (injections?|jabs?))\b/;
   var RX_MEDS=/\b(tablets?|medicines?|medications?|pills?|meds|injections?|inhalers?|puffers?)\b/;
   var medWords=null;
   /* every medicine and brand in the planner list (assets/periop-rules.json) is a search word, so a brand the
@@ -196,10 +196,16 @@
     GLP1:'glp-1 glp1',GLP1_ORAL:'glp-1 glp1',G05_GLP1_MEAL:'glp-1 glp1',G05_GLP1_UNAPPROVED:'glp-1 glp1',G06_COMBO_PEN:'glp-1 glp1 diabetes insulin',INSULIN:'diabetes insulin',
     DOAC:'blood thinners',G03_DOAC_LOW:'blood thinners',G03_WARFARIN:'blood thinners warfarin',G03_ANTIPLATELET_6:'blood thinners',G03_ANTIPLATELET_7:'blood thinners',G03_CLOPIDOGREL_ASPIRIN:'blood thinners',
     G03_LMWH:'blood thinners',G03_HEPARIN:'blood thinners',G03_FONDAPARINUX:'blood thinners',G03_DANAPAROID:'blood thinners',G03_ASPIRIN:'aspirin blood thinners',G15_NSAID:'pain anti-inflammatories'};
+  /* names and questions are compared in the same shape: no apostrophes, brackets or commas, single spaces */
+  function medNorm(s){ return String(s).toLowerCase().replace(/[\u2018\u2019'`]/g,'').replace(/[^a-z0-9. -]/g,' ').replace(/\.(?!\d)/g,' ').replace(/\s+/g,' ').trim(); }
+  /* brands that are also ordinary words or first names: only a medicine when the words around them say so */
+  var PLAIN_WORDS={proven:1,resolve:1,ensure:1,speed:1,retrieve:1,inspire:1,refresh:1,replete:1,constella:1,velo:1,percept:1,activa:1,spirits:1,centrum:1,harmonise:1,bella:1,rosie:1,isabelle:1,brooke:1,mila:1,lucinda:1,yana:1,yelena:1};
+  function plainUse(s,w){ return s!==w&&!new RegExp('\\b(take|taking|took|stop|stopping|use|using|on|my) '+w+'\\b|\\b'+w+' (tablets?|pills?|gel|cream|drops|drinks?)\\b').test(s); }
   function prepMeds(){ if(medWords||!window.DRH_TOOLS) return; medWords={}; window.DRH_TOOLS.findMeds(function(md){
-    (md.meds||[]).forEach(function(x){ [x[0]].concat(x[1]).forEach(function(n){ n=String(n).toLowerCase();
-      if(n.length>=4) medWords[n]=1;
+    (md.meds||[]).forEach(function(x){ var g=x[0].toLowerCase(); [g,g.replace(/[ ,]*\(.*$/,'').replace(/, (also called|low dose).*$/,'')].concat(x[1]).forEach(function(n){ n=String(n).toLowerCase();
+      var nk=medNorm(n); if(nk.length>=4&&nk!=='same'&&!medWords[nk]) medWords[nk]=n;   /* "aspirin (low dose, ...)" is found by "aspirin" */
       var key=n.replace(/[^a-z0-9]/g,''); if(key.length>=4&&!SYN[key]&&!STOP[key]) SYN[key]=(x[0]+' '+(CLASS_WORDS[x[2]]||'medicines')).toLowerCase(); }); });
+    medWords.insulin='insulin'; medWords.iron='iron'; medWords.hrt='hrt';   /* family names: the checker lists every match */
     MEDKEYS=Object.keys(medWords).filter(function(k){return k.length>=6&&k.indexOf(' ')<0;});
     var q=input.value.trim(); if(q.length>=2&&document.activeElement===input) update(false);   /* the list arrived after the patient typed */
   }); }
@@ -220,19 +226,31 @@
     T.identifyMed(w,function(res){
       if(!res||!res.ingredients.length) return;
       T.findMeds(function(md){
-        var pk=T.pickMeds(res.ingredients,md.meds,function(r){var x=md.rules[r];return x?(x.full?99:(x.d||0)):0;}); if(!pk.best) return;
+        var pk=T.pickMeds(res.ingredients,md.meds,function(r){var x=md.rules[r];return x?(x.full?99:(x.c==='ask'?50:0)+(x.d||0)):0;}); if(!pk.best) return;
         aiMeds[w]=1; SYN[w]=(res.ingredients.join(' ')+' '+(CLASS_WORDS[pk.best.m[2]]||'medicines')).toLowerCase();
         if(seq===aiSeq&&input.value.trim()===q) update(true);
       });
     });
   }
-  function findMedWord(q){
-    if(!medWords) return null; var ws=q.toLowerCase().replace(/[^a-z0-9 -]/g,' ').split(/\s+/);
-    for(var i=0;i<ws.length;i++){ if(ws[i].length>=4&&medWords[ws[i]]) return ws[i]; }
-    for(i=0;i<ws.length-1;i++){ var two=ws[i]+' '+ws[i+1]; if(medWords[two]) return two; }
+  /* every medicine named in the question, longest name first ("Panadol Night" is not "Panadol"), in the order typed */
+  function findMedWords(q){
+    if(!medWords) return []; var s=medNorm(q), ws=s.split(' '), used={}, got=[], i, n, j, key, free;
+    for(n=Math.min(8,ws.length);n>0;n--) for(i=0;i+n<=ws.length;i++){
+      key=ws.slice(i,i+n).join(' '); if(!medWords.hasOwnProperty(key)) continue;
+      if(PLAIN_WORDS[key]&&plainUse(s,key)) continue;
+      for(free=true,j=i;j<i+n;j++) if(used[j]) free=false;
+      if(!free) continue; for(j=i;j<i+n;j++) used[j]=1;
+      got.push({i:i,n:medWords[key]});
+    }
     /* one slip of spelling in a longer name (Jardience, Sidapvea) still finds the medicine */
-    for(i=0;i<ws.length;i++){ var w=ws[i]; if(w.length<6||STOP[w]||DF[w]) continue;
-      for(var k=0;k<MEDKEYS.length;k++){ var m=MEDKEYS[k]; if(m[0]===w[0]&&Math.abs(m.length-w.length)<=1&&lev(w,m)<=1) return m; } }
+    if(!got.length) for(i=0;i<ws.length;i++){ var m=medTypo(ws[i]); if(m){ got.push({i:i,n:medWords[m]}); break; } }
+    return got.sort(function(a,b){return a.i-b.i;}).map(function(x){return x.n;}).filter(function(x,k,a){return a.indexOf(x)===k;});
+  }
+  /* ordinary words one letter away from a brand ("routine" and Roxtine) are not spelling slips */
+  var NOT_TYPO={routine:1,percent:1,creator:1,creative:1,creating:1,resolved:1,resolves:1,retrieved:1,retrieves:1,inspired:1,enabled:1,enables:1,tolerate:1,ensures:1,ensured:1,besides:1,magical:1,singular:1,cortical:1,rotator:1,arginine:1,betadine:1,sorbitol:1};
+  function medTypo(w){
+    if(w.length<7||STOP[w]||DF[w]||NOT_TYPO[w]) return null;
+    for(var k=0;k<MEDKEYS.length;k++){ var m=MEDKEYS[k]; if(!PLAIN_WORDS[m]&&m[0]===w[0]&&Math.abs(m.length-w.length)<=1&&lev(w,m)<=1) return m; }
     return null;
   }
   /* questions the adult before-surgery rules must not answer (07/10/2026 break tests):
@@ -246,7 +264,10 @@
   function intents(q){
     var s=q.toLowerCase(), out={}, c=ctx(q);
     if(RX_GLP.test(s)) out.glp1=1;
-    var mw=findMedWord(q)||aiMedWord(q); if(mw&&!out.glp1) out.meds=mw; else if(!out.glp1&&/\b(water|fluid) (tablets?|pills?)\b/.test(s)) out.meds=''; else if(!out.glp1&&RX_MEDS.test(s)&&!RX_FAST.test(s)) out.meds='';
+    var mws=findMedWords(q); if(!mws.length){ var aw=aiMedWord(q); if(aw) mws=[aw]; }
+    if(out.glp1) mws=mws.filter(function(n){return !RX_GLP.test(n);});   /* "Ozempic and insulin": the second medicine still gets its card */
+    if(mws.some(function(n){return RX_GLP.test(n);})){ out.glp1=1; mws=mws.filter(function(n){return !RX_GLP.test(n);}); }   /* a misspelt GLP-1 name */
+    if(mws.length){ out.meds=mws[0]; if(mws.length>1) out.more=mws.slice(1,4); } else if(!out.glp1&&/\b(water|fluid) (tablets?|pills?)\b/.test(s)) out.meds=''; else if(!out.glp1&&RX_MEDS.test(s)&&!RX_FAST.test(s)) out.meds='';
     if((RX_FAST.test(s)||itemWords(q).length)&&!out.glp1&&!c.after&&!c.child&&!c.notfood&&!c.scope) out.fasting=1;
     if(c.child) out.child=1;
     if(c.scope) out.scope=1;
@@ -301,7 +322,7 @@
     return Promise.all(Object.keys(pages).map(function(p){return getPage(p).then(function(d){return [p,d];});})).then(function(docs){
       var dm={}; docs.forEach(function(x){dm[x[0]]=x[1];});
       var list=[], seen={}, len=0;
-      var glp=RX_GLP.test(q.toLowerCase()), cx=ctx(q);
+      var glp=RX_GLP.test(q.toLowerCase())||findMedWords(q).some(function(n){return RX_GLP.test(n);}), cx=ctx(q);
       cands.forEach(function(i){
         var d=dm[IDX[i].p]; if(!d) return;
         if(!glp&&/glp1/.test(IDX[i].p)) return;   /* GLP-1 fasting rules differ: never quote them to someone not on one */
@@ -465,7 +486,7 @@
     return '<a class="sr-row" role="option" id="sr-o'+n+'" href="'+esc(e.u)+'">'+
       '<span class="sr-crumb">'+crumb(e)+'</span>'+
       '<span class="sr-title">'+mark(e.t,q)+'</span>'+
-      (e.d?'<span class="sr-snip">'+mark(e.d,q)+'</span>':'')+'</a>';
+      (e.d?'<span class="sr-snip">'+(/^Medicine (What to do|Examples)/.test(e.d)?'A table of these medicines. Open it and read the row for your medicine.':mark(e.d,q))+'</span>':'')+'</a>';
   }
   var cur=-1, lastIds=[], ansKey='';
   function show(){ out.style.display='block'; input.setAttribute('aria-expanded','true'); place(); }
@@ -514,7 +535,8 @@
     var T=window.DRH_TOOLS;
     if(T){
       var f=elAns.querySelector('[data-sr-tool="fasting"]'); if(f) T.fasting(f,{date:w.date, time:(w.time&&w.arrival)?roundTime(w.time):null});
-      var m=elAns.querySelector('[data-sr-tool="meds"]'); if(m&&it.scope) m.setAttribute('data-scope',''); if(m) T.meds(m,{q:it.meds||'',date:w.date});
+      var m=elAns.querySelector('[data-sr-tool="meds"]'); if(m&&it.scope) m.setAttribute('data-scope','');
+      if(m) [it.meds||''].concat(it.more||[]).forEach(function(n){ var d=document.createElement('div'); m.appendChild(d); T.meds(d,{q:n,date:w.date}); });   /* one card for each medicine named */
       var g=elAns.querySelector('[data-sr-tool="glp1"]'); if(g) T.glp1(g);
     } else {
       Array.prototype.forEach.call(elAns.querySelectorAll('[data-sr-tool]'),function(x){ x.innerHTML='<p><a href="fasting.html">Open the fasting guide</a></p>'; });

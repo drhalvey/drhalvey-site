@@ -42,7 +42,7 @@ const body = {
   insulin: { type1: { ...INS1, longActing: INS1_TIMED, intermediate: INS1_INTER },
              type2: { ...INS, longActing: INS_TIMED, intermediate: INS_INTER }, type1Note: plain(INS_T1_NOTE),
              /* older readers looked up these two; long-acting and intermediate insulin now differ, so the second sends them to the planner */
-             byType: INS, basalOrIntermediateByTiming: { am: RULES.INSULIN.instr, pm: RULES.INSULIN.instr, bd: RULES.INSULIN.instr } },
+             byType: { meal: INS.meal, premix: RULES.INSULIN.instr, pump: INS.pump }, basalOrIntermediateByTiming: { am: RULES.INSULIN.instr, pm: RULES.INSULIN.instr, bd: RULES.INSULIN.instr } },
   fasting: { foodHoursBeforeArrival: 6, clearFluidHoursBeforeArrival: 2 }
 };
 const hash = crypto.createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 12);

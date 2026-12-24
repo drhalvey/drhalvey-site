@@ -1,6 +1,6 @@
 {
  "about": "General peri-operative medicine and fasting rules from drhalvey.com.au/medicine-timing.html. A general guide; the hospital's times come first. Built by scripts/build-rules.js; do not edit by hand.",
- "version": "80bd7973abe5",
+ "version": "64dabc014199",
  "source": "medicine-timing.html",
  "rules": {
   "ASKROOMS": {
@@ -85,7 +85,7 @@
    "text": "Have your last dose at least 7 days before surgery, and none after that. If you have taken any in the 7 days before surgery, tell your anaesthetist. After surgery, do not take it while you are taking strong pain medicine. Check with your pharmacist or doctor before you start it again.",
    "html": "Have your last dose at least 7 days before surgery, and none after that. If you have taken any in the 7 days before surgery, tell your anaesthetist. After surgery, do not take it while you are taking strong pain medicine. Check with your pharmacist or doctor before you start it again.",
    "lastDoseDaysBefore": 7,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "C2_DEXAMETHASONE": {
    "kind": "continue",
@@ -99,7 +99,7 @@
    "text": "Take this as usual up to and including the day before surgery. Do not take it on the morning of surgery. If you take it for narcolepsy, do not drive yourself to hospital. Start again the day after surgery, unless you have been told something different. Tell your anaesthetist you take it, because it can affect the anaesthetic.",
    "html": "Take this as usual up to and including the day before surgery. Do not take it on the morning of surgery. If you take it for narcolepsy, do not drive yourself to hospital. Start again the day after surgery, unless you have been told something different. Tell your anaesthetist you take it, because it can affect the anaesthetic.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "C2_DOXYCYCLINE": {
    "kind": "ask",
@@ -120,7 +120,7 @@
    "text": "Take your last dose 3 days before surgery, even if you take it for your heart or kidneys, then none until after surgery. Ring the rooms if you take any in that time, or before you start a diet of shakes. For a gastroscopy alone, with normal meals the day before, skip it on the day only. Start again when you are eating normally, at least 2 days after a big operation. If your kidneys do not work well, or you had a scan with contrast dye, ask your doctor before you start again. If you vomit, have tummy pain or are breathless, get emergency care and say you take this, even with normal blood sugar.",
    "html": "Take your last dose 3 days before surgery, even if you take it for your heart or kidneys, then none until after surgery. Ring the rooms if you take any in that time, or before you start a diet of shakes. For a gastroscopy alone, with normal meals the day before, skip it on the day only. Start again when you are eating normally, at least 2 days after a big operation. If your kidneys do not work well, or you had a scan with contrast dye, ask your doctor before you start again. If you vomit, have tummy pain or are breathless, get emergency care and say you take this, even with normal blood sugar.",
    "lastDoseDaysBefore": 3,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "C2_FLUORIDE_TOOTHPASTE_OR_M": {
    "kind": "continue",
@@ -138,8 +138,8 @@
   },
   "C2_GLIBENCLAMIDE_METFORMIN": {
    "kind": "stop",
-   "text": "Do not take this on the day of surgery. Take it as usual the day before, but only if you are eating normal meals. Do not take it on a day of only clear fluids, such as bowel preparation. Ring the rooms for a plan before a clear-fluid day or a diet of shakes. If your blood sugar is under 4, or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital. Start again the day after surgery, once you are eating normally. If your kidneys do not work well, or you had a scan with contrast dye, ask your doctor before you start again.",
-   "html": "Do not take this on the day of surgery. Take it as usual the day before, but only if you are eating normal meals. Do not take it on a day of only clear fluids, such as bowel preparation. Ring the rooms for a plan before a clear-fluid day or a diet of shakes. If your blood sugar is under 4, or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital. Start again the day after surgery, once you are eating normally. If your kidneys do not work well, or you had a scan with contrast dye, ask your doctor before you start again.",
+   "text": "Do not take this on the day of surgery. Take it as usual the day before, but only if you are eating normal meals. Do not take it on a day of only clear fluids, such as bowel preparation or the longer fast for a GLP-1 medicine (like Ozempic). Ring the rooms for a plan before a clear-fluid day or a diet of shakes. If your blood sugar is under 4, or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital. Start again the day after surgery, once you are eating normally. If your kidneys do not work well, or you had a scan with contrast dye, ask your doctor before you start again.",
+   "html": "Do not take this on the day of surgery. Take it as usual the day before, but only if you are eating normal meals. Do not take it on a day of only clear fluids, such as bowel preparation or the longer fast for a GLP-1 medicine (like Ozempic). Ring the rooms for a plan before a clear-fluid day or a diet of shakes. If your blood sugar is under 4, or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital. Start again the day after surgery, once you are eating normally. If your kidneys do not work well, or you had a scan with contrast dye, ask your doctor before you start again.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -197,7 +197,7 @@
    "text": "Take this as usual up to the day before surgery, but not on the morning of surgery. If you are given a bowel preparation drink, stop your usual laxative when you start the drink, unless your specialist says to take both. Start again when you are eating and drinking normally. If you have had bowel surgery, ask your surgeon before you start again. Do not take it on a clear-fluid day, because it is an oil and not a clear fluid.",
    "html": "Take this as usual up to the day before surgery, but not on the morning of surgery. If you are given a bowel preparation drink, stop your usual laxative when you start the drink, unless your specialist says to take both. Start again when you are eating and drinking normally. If you have had bowel surgery, ask your surgeon before you start again. Do not take it on a clear-fluid day, because it is an oil and not a clear fluid.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "C2_LUMASIRAN": {
    "kind": "ask",
@@ -239,14 +239,14 @@
    "text": "Take your last dose 7 days before surgery. If surgery is less than 7 days away, stop now and ring the rooms today. Tell your anaesthetist you have taken it, because it can react badly with some anaesthetic and pain medicines. Do not start it again until you have finished any strong pain medicine and your pharmacist or doctor says it is safe.",
    "html": "Take your last dose 7 days before surgery. If surgery is less than 7 days away, stop now and ring the rooms today. Tell your anaesthetist you have taken it, because it can react badly with some anaesthetic and pain medicines. Do not start it again until you have finished any strong pain medicine and your pharmacist or doctor says it is safe.",
    "lastDoseDaysBefore": 7,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "C2_MICONAZOLE": {
    "kind": "stop",
    "text": "If you take warfarin, do not use any more of this gel, and ring the rooms and your GP today. This gel can make warfarin much stronger and cause serious bleeding. If you have any bleeding, a swollen neck or trouble swallowing, go to an emergency department straight away. If you do not take warfarin, use the gel as usual up to and including the day before surgery, but not on the morning of surgery. Start again the day after surgery.",
    "html": "If you take warfarin, do not use any more of this gel, and ring the rooms and your GP today. This gel can make warfarin much stronger and cause serious bleeding. If you have any bleeding, a swollen neck or trouble swallowing, go to an emergency department straight away. If you do not take warfarin, use the gel as usual up to and including the day before surgery, but not on the morning of surgery. Start again the day after surgery.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "C2_MIFEPRISTONE": {
    "kind": "ask",
@@ -274,7 +274,7 @@
    "text": "Use these eye drops as usual up to and including the day before surgery. Do not use them on the day of surgery. You can start them again the day after surgery if you still need them. If your operation is on your eye, follow your eye surgeon's instructions.",
    "html": "Use these eye drops as usual up to and including the day before surgery. Do not use them on the day of surgery. You can start them again the day after surgery if you still need them. If your operation is on your eye, follow your eye surgeon's instructions.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "C2_NIRAPARIB_ABIRATERONE": {
    "kind": "ask",
@@ -344,7 +344,7 @@
    "text": "Take your last dose 7 days before surgery. If surgery is sooner than that, stop taking it today. If you have a new cough, cold, sore throat or fever, ring the rooms before the day of surgery. Start again only if you still need it, when you are eating and drinking normally.",
    "html": "Take your last dose 7 days before surgery. If surgery is sooner than that, stop taking it today. If you have a new cough, cold, sore throat or fever, ring the rooms before the day of surgery. Start again only if you still need it, when you are eating and drinking normally.",
    "lastDoseDaysBefore": 7,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "C2_PIROXICAM": {
    "kind": "ask",
@@ -404,8 +404,8 @@
   },
   "C2_TRAMADOL_WITH_PARACETAMO": {
    "kind": "continue",
-   "text": "Take your usual dose up to and including the morning of surgery, but never extra, and do not stop suddenly if you take it every day. That morning, take the ordinary tablet with a small sip of water, not the fizzy one. It contains paracetamol, so do not take other paracetamol with it. If you take an MAOI antidepressant such as Nardil or Parnate, or stopped one in the last 2 weeks, ring the rooms before your next dose. Also ring before surgery if you take another antidepressant or a Parkinson's medicine, or have ever had a fit.",
-   "html": "Take your usual dose up to and including the morning of surgery, but never extra, and do not stop suddenly if you take it every day. That morning, take the ordinary tablet with a small sip of water, not the fizzy one. It contains paracetamol, so do not take other paracetamol with it. If you take an MAOI antidepressant such as Nardil or Parnate, or stopped one in the last 2 weeks, ring the rooms before your next dose. Also ring before surgery if you take another antidepressant or a Parkinson's medicine, or have ever had a fit.",
+   "text": "Take your usual dose up to and including the morning of surgery, but never extra, and do not stop suddenly if you take it every day. That morning, take the ordinary tablet with a small sip of water, not the fizzy one. It contains paracetamol, so do not take other paracetamol with it. If you take an MAOI antidepressant such as Nardil, Parnate or moclobemide (Aurorix), or stopped one in the last 2 weeks, ring the rooms before your next dose. Also ring before surgery if you take another antidepressant or a Parkinson's medicine, or have ever had a fit.",
+   "html": "Take your usual dose up to and including the morning of surgery, but never extra, and do not stop suddenly if you take it every day. That morning, take the ordinary tablet with a small sip of water, not the fizzy one. It contains paracetamol, so do not take other paracetamol with it. If you take an MAOI antidepressant such as Nardil, Parnate or moclobemide (Aurorix), or stopped one in the last 2 weeks, ring the rooms before your next dose. Also ring before surgery if you take another antidepressant or a Parkinson's medicine, or have ever had a fit.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -432,10 +432,10 @@
   },
   "DIAB_TABLET": {
    "kind": "stop",
-   "text": "Take this as usual up to and including the day before surgery, but not on a day when you can have only clear fluids, such as for bowel preparation. Do not take it on the day of surgery. Start again when you are eating and drinking normally, usually the next day. If your kidneys do not work well, ask your doctor before you restart it after a big operation or a scan with contrast dye.",
-   "html": "Take this as usual up to and including the day before surgery, but not on a day when you can have only clear fluids, such as for bowel preparation. Do not take it on the day of surgery. Start again when you are eating and drinking normally, usually the next day. If your kidneys do not work well, ask your doctor before you restart it after a big operation or a scan with contrast dye.",
+   "text": "Take this as usual up to and including the day before surgery, but not on a day when you can have only clear fluids, such as for bowel preparation or the longer fast for a GLP-1 medicine (like Ozempic). If the day before surgery is a clear-fluid day, take your last dose the day before that. Do not take it on the day of surgery. Start again when you are eating and drinking normally, usually the next day. If your kidneys do not work well, ask your doctor before you restart it after a big operation or a scan with contrast dye.",
+   "html": "Take this as usual up to and including the day before surgery, but not on a day when you can have only clear fluids, such as for bowel preparation or the longer fast for a GLP-1 medicine (like Ozempic). If the day before surgery is a clear-fluid day, take your last dose the day before that. Do not take it on the day of surgery. Start again when you are eating and drinking normally, usually the next day. If your kidneys do not work well, ask your doctor before you restart it after a big operation or a scan with contrast dye.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery (but not on a clear-fluid day)"
   },
   "DOAC": {
    "kind": "ask",
@@ -463,7 +463,7 @@
    "text": "Take your usual doses up to and including the evening before surgery, but not on the morning of surgery. Do not stop this heart medicine any earlier, unless your doctor tells you to. After surgery, ask the hospital team when to take your next dose, so you do not have a long gap. If your heart failure is severe or has got worse lately, ring your heart specialist and the rooms now, before surgery.",
    "html": "Take your usual doses up to and including the evening before surgery, but not on the morning of surgery. Do not stop this heart medicine any earlier, unless your doctor tells you to. After surgery, ask the hospital team when to take your next dose, so you do not have a long gap. If your heart failure is severe or has got worse lately, ring your heart specialist and the rooms now, before surgery.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G02_ALPHA": {
    "kind": "continue",
@@ -481,15 +481,15 @@
   },
   "G02_ANGINA_PATCH": {
    "kind": "continue",
-   "text": "Keep using your angina patch as usual, including on the day of surgery. If you normally put a new patch on in the morning, do this on the morning of surgery. Keep to your usual patch-free time each day. Tell the nurses and your anaesthetist that you wear a patch, and where it is on your body.",
-   "html": "Keep using your angina patch as usual, including on the day of surgery. If you normally put a new patch on in the morning, do this on the morning of surgery. Keep to your usual patch-free time each day. Tell the nurses and your anaesthetist that you wear a patch, and where it is on your body.",
+   "text": "Keep using your angina patch as usual, including on the day of surgery. If you normally put a new patch on in the morning, do this on the morning of surgery. Keep to your usual patch-free time each day. Never take an erection tablet, such as Viagra or Cialis, while you use angina patches, even in the patch-free time. Tell the nurses and your anaesthetist that you wear a patch, and where it is on your body.",
+   "html": "Keep using your angina patch as usual, including on the day of surgery. If you normally put a new patch on in the morning, do this on the morning of surgery. Keep to your usual patch-free time each day. Never take an erection tablet, such as Viagra or Cialis, while you use angina patches, even in the patch-free time. Tell the nurses and your anaesthetist that you wear a patch, and where it is on your body.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
   "G02_ANGINA_RELIEF": {
    "kind": "continue",
-   "text": "Use this for chest pain exactly as you normally would, even while you are fasting. Call 000 if the pain is severe, is getting worse, or lasts more than 10 minutes. If you are getting chest pain more often than usual, see your doctor and ring the rooms straight away, before surgery. Bring this medicine to hospital, and if you needed it on the day of surgery, tell the staff as soon as you arrive.",
-   "html": "Use this for chest pain exactly as you normally would, even while you are fasting. Call 000 if the pain is severe, is getting worse, or lasts more than 10 minutes. If you are getting chest pain more often than usual, see your doctor and ring the rooms straight away, before surgery. Bring this medicine to hospital, and if you needed it on the day of surgery, tell the staff as soon as you arrive.",
+   "text": "Use this for chest pain exactly as you normally would, even while you are fasting. Call 000 if the pain is severe, is getting worse, or lasts more than 10 minutes. If you are getting chest pain more often than usual, see your doctor and ring the rooms straight away, before surgery. If you have taken sildenafil (Viagra), tadalafil (Cialis) or any erection tablet in the last 2 days, do not use this: call 000 for chest pain and say what you took. Bring this medicine to hospital, and if you needed it on the day of surgery, tell the staff as soon as you arrive.",
+   "html": "Use this for chest pain exactly as you normally would, even while you are fasting. Call 000 if the pain is severe, is getting worse, or lasts more than 10 minutes. If you are getting chest pain more often than usual, see your doctor and ring the rooms straight away, before surgery. If you have taken sildenafil (Viagra), tadalafil (Cialis) or any erection tablet in the last 2 days, do not use this: call 000 for chest pain and say what you took. Bring this medicine to hospital, and if you needed it on the day of surgery, tell the staff as soon as you arrive.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -505,7 +505,7 @@
    "text": "Take your last dose 2 days before surgery, with none on the day before or the day of surgery. This medicine makes you lose a lot of water, which is risky while you are fasting. Ring the rooms and your kidney specialist as soon as you have a surgery date to check this plan, especially if you need bowel preparation or a day of clear fluids only. Start it again only when you are drinking normally and your doctor says it is safe.",
    "html": "Take your last dose 2 days before surgery, with none on the day before or the day of surgery. This medicine makes you lose a lot of water, which is risky while you are fasting. Ring the rooms and your kidney specialist as soon as you have a surgery date to check this plan, especially if you need bowel preparation or a day of clear fluids only. Start it again only when you are drinking normally and your doctor says it is safe.",
    "lastDoseDaysBefore": 2,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G03_ANTIPLATELET_6": {
    "kind": "ask",
@@ -523,8 +523,8 @@
   },
   "G03_ASPIRIN": {
    "kind": "continue",
-   "text": "Keep taking this every day, including the morning of surgery if you take it in the morning, with a small sip of water. Only stop it if Dr Halvey or your surgeon has told you to. If you have a heart stent or have had a stroke, never stop it without checking with the rooms first. If your operation is on your brain, spine, prostate or eye, or you would not accept a blood transfusion, ring the rooms at least 2 weeks before surgery, or today if it is sooner.",
-   "html": "Keep taking this every day, including the morning of surgery if you take it in the morning, with a small sip of water. Only stop it if Dr Halvey or your surgeon has told you to. If you have a heart stent or have had a stroke, never stop it without checking with the rooms first. If your operation is on your brain, spine, prostate or eye, or you would not accept a blood transfusion, ring the rooms at least 2 weeks before surgery, or today if it is sooner.",
+   "text": "Keep taking this every day, including the morning of surgery if you take it in the morning, with a small sip of water. If you are pregnant, follow the stop date from your midwife or obstetrician instead. If you are not pregnant, only stop it if Dr Halvey or your surgeon has told you to. If you have a heart stent or have had a stroke, never stop it without checking with the rooms first. If your operation is on your brain, spine, prostate or eye, or you would not accept a blood transfusion, ring the rooms at least 2 weeks before surgery, or today if it is sooner.",
+   "html": "Keep taking this every day, including the morning of surgery if you take it in the morning, with a small sip of water. If you are pregnant, follow the stop date from your midwife or obstetrician instead. If you are not pregnant, only stop it if Dr Halvey or your surgeon has told you to. If you have a heart stent or have had a stroke, never stop it without checking with the rooms first. If your operation is on your brain, spine, prostate or eye, or you would not accept a blood transfusion, ring the rooms at least 2 weeks before surgery, or today if it is sooner.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -572,8 +572,8 @@
   },
   "G03_LMWH": {
    "kind": "ask",
-   "text": "Ring the rooms at least 3 days before surgery to check the time of your last injection. It may need to be earlier if you have kidney problems. If you inject a low dose to prevent clots, do not inject after 8 pm the evening before surgery. If you inject a high (treatment) dose, do not inject after 8 am the day before surgery. Do not inject any dose on the morning of surgery. Do not stop earlier unless you have been told to, and ask when to start again before you go home.",
-   "html": "Ring the rooms at least 3 days before surgery to check the time of your last injection. It may need to be earlier if you have kidney problems. If you inject a low dose to prevent clots, do not inject after 8 pm the evening before surgery. If you inject a high (treatment) dose, do not inject after 8 am the day before surgery. Do not inject any dose on the morning of surgery. Do not stop earlier unless you have been told to, and ask when to start again before you go home.",
+   "text": "Ring the rooms at least 3 days before surgery, or today if it is sooner, to check the time of your last injection. It may need to be earlier if you have kidney problems. If you inject a low dose to prevent clots, do not inject after 8 pm the evening before surgery. If you inject a high (treatment) dose, do not inject after 8 am the day before surgery. Do not inject any dose on the morning of surgery. If you are pregnant and think you are in labour, or you are bleeding, do not inject until you have rung your maternity unit. Do not stop earlier unless you have been told to, and ask when to start again before you go home.",
+   "html": "Ring the rooms at least 3 days before surgery, or today if it is sooner, to check the time of your last injection. It may need to be earlier if you have kidney problems. If you inject a low dose to prevent clots, do not inject after 8 pm the evening before surgery. If you inject a high (treatment) dose, do not inject after 8 am the day before surgery. Do not inject any dose on the morning of surgery. If you are pregnant and think you are in labour, or you are bleeding, do not inject until you have rung your maternity unit. Do not stop earlier unless you have been told to, and ask when to start again before you go home.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -593,8 +593,8 @@
   },
   "G04_BLOOD": {
    "kind": "ask",
-   "text": "Ring your blood specialist and the rooms as soon as you have a surgery date, because you may need a blood test and a plan. Until you have a plan, keep taking this at your usual times. Do not stop it suddenly or skip a dose on your own. If a tablet or capsule is due on the morning of surgery and you have no other plan, take it with a small sip of water.",
-   "html": "Ring your blood specialist and the rooms as soon as you have a surgery date, because you may need a blood test and a plan. Until you have a plan, keep taking this at your usual times. Do not stop it suddenly or skip a dose on your own. If a tablet or capsule is due on the morning of surgery and you have no other plan, take it with a small sip of water.",
+   "text": "Ring your blood specialist and the rooms as soon as you have a surgery date, because you may need a blood test and a plan. If you have sickle cell disease, ask for a written fluid plan too, because getting short of fluid while fasting can set off a sickle cell crisis. Until you have a plan, keep taking this at your usual times. Do not stop it suddenly or skip a dose on your own. If a tablet or capsule is due on the morning of surgery and you have no other plan, take it with a small sip of water.",
+   "html": "Ring your blood specialist and the rooms as soon as you have a surgery date, because you may need a blood test and a plan. If you have sickle cell disease, ask for a written fluid plan too, because getting short of fluid while fasting can set off a sickle cell crisis. Until you have a plan, keep taking this at your usual times. Do not stop it suddenly or skip a dose on your own. If a tablet or capsule is due on the morning of surgery and you have no other plan, take it with a small sip of water.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -614,17 +614,17 @@
   },
   "G04_ED": {
    "kind": "stop",
-   "text": "Do not take this on the day before surgery or on the day of surgery. Your last dose can be 2 days before surgery. If you do take it on either of those days, tell your anaesthetist before your operation. Do not take it again until you are home and feeling well.",
-   "html": "Do not take this on the day before surgery or on the day of surgery. Your last dose can be 2 days before surgery. If you do take it on either of those days, tell your anaesthetist before your operation. Do not take it again until you are home and feeling well.",
+   "text": "Do not take this on the day before surgery or on the day of surgery. Your last dose can be 2 days before surgery. If you do take it on either of those days, tell your anaesthetist before your operation. Never take this with a nitrate heart medicine, such as GTN spray, an angina patch, isosorbide or nicorandil. Do not take it again until you are home and feeling well.",
+   "html": "Do not take this on the day before surgery or on the day of surgery. Your last dose can be 2 days before surgery. If you do take it on either of those days, tell your anaesthetist before your operation. Never take this with a nitrate heart medicine, such as GTN spray, an angina patch, isosorbide or nicorandil. Do not take it again until you are home and feeling well.",
    "lastDoseDaysBefore": 2,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G04_ED_INJ": {
    "kind": "stop",
    "text": "Do not use this injection on the day of surgery. You can use it as usual up to and including the day before surgery. If your operation is on the penis, prostate, bladder or groin, ask your surgeon when you can use it again. If an erection lasts more than 4 hours, go to an emergency department straight away.",
    "html": "Do not use this injection on the day of surgery. You can use it as usual up to and including the day before surgery. If your operation is on the penis, prostate, bladder or groin, ask your surgeon when you can use it again. If an erection lasts more than 4 hours, go to an emergency department straight away.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G04_EPO": {
    "kind": "continue",
@@ -649,8 +649,8 @@
   },
   "G04_PDE5": {
    "kind": "ask",
-   "text": "If you take this only for erections, do not take it on the day before surgery or on the day of surgery. If you take it every day for prostate or bladder symptoms, or for sore or cold fingers, keep taking it as usual. If you take it for high blood pressure in the lungs, never miss a dose, even on the morning of surgery, and ring your specialist and the rooms as soon as you have a surgery date. Tell your anaesthetist about any dose in the 2 days before surgery.",
-   "html": "If you take this only for erections, do not take it on the day before surgery or on the day of surgery. If you take it every day for prostate or bladder symptoms, or for sore or cold fingers, keep taking it as usual. If you take it for high blood pressure in the lungs, never miss a dose, even on the morning of surgery, and ring your specialist and the rooms as soon as you have a surgery date. Tell your anaesthetist about any dose in the 2 days before surgery.",
+   "text": "If you take this only for erections, do not take it on the day before surgery or on the day of surgery. If you take it every day for prostate or bladder symptoms, or for sore or cold fingers, keep taking it as usual, including on the morning of surgery with a small sip of water if that is when you take it. If you take it for high blood pressure in the lungs, never miss a dose, even on the morning of surgery, and ring your specialist and the rooms as soon as you have a surgery date. Never take this with a nitrate heart medicine, such as GTN spray, an angina patch, isosorbide or nicorandil. Tell your anaesthetist about any dose in the 2 days before surgery.",
+   "html": "If you take this only for erections, do not take it on the day before surgery or on the day of surgery. If you take it every day for prostate or bladder symptoms, or for sore or cold fingers, keep taking it as usual, including on the morning of surgery with a small sip of water if that is when you take it. If you take it for high blood pressure in the lungs, never miss a dose, even on the morning of surgery, and ring your specialist and the rooms as soon as you have a surgery date. Never take this with a nitrate heart medicine, such as GTN spray, an angina patch, isosorbide or nicorandil. Tell your anaesthetist about any dose in the 2 days before surgery.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -677,8 +677,8 @@
   },
   "G05_LOW_SUGAR_TABLET": {
    "kind": "stop",
-   "text": "Do not take this on the day of surgery. Take it as usual the day before, but only if you are eating normal meals. Do not take it on a day of only clear fluids, such as bowel preparation. Ring the rooms for a plan before a clear-fluid day or a diet of shakes. If your blood sugar is under 4, or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital. Start again the day after surgery, once you are eating normally.",
-   "html": "Do not take this on the day of surgery. Take it as usual the day before, but only if you are eating normal meals. Do not take it on a day of only clear fluids, such as bowel preparation. Ring the rooms for a plan before a clear-fluid day or a diet of shakes. If your blood sugar is under 4, or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital. Start again the day after surgery, once you are eating normally.",
+   "text": "Do not take this on the day of surgery. Take it as usual the day before, but only if you are eating normal meals. Do not take it on a day of only clear fluids, such as bowel preparation or the longer fast for a GLP-1 medicine (like Ozempic). Ring the rooms for a plan before a clear-fluid day or a diet of shakes. If your blood sugar is under 4, or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital. Start again the day after surgery, once you are eating normally.",
+   "html": "Do not take this on the day of surgery. Take it as usual the day before, but only if you are eating normal meals. Do not take it on a day of only clear fluids, such as bowel preparation or the longer fast for a GLP-1 medicine (like Ozempic). Ring the rooms for a plan before a clear-fluid day or a diet of shakes. If your blood sugar is under 4, or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital. Start again the day after surgery, once you are eating normally.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -810,8 +810,8 @@
   },
   "G08_BISPHOSPHONATE": {
    "kind": "stop",
-   "text": "Do not take this tablet on the morning of surgery, because it needs a full glass of water. If your weekly or monthly tablet is due that day, take it the day before instead. Never take two on one day. Leave out any calcium from the same pack that morning too. Start again when you can drink a full glass of water and sit or stand upright. After surgery on your teeth, jaw, food pipe, stomach or bowel, ask your surgeon before you restart.",
-   "html": "Do not take this tablet on the morning of surgery, because it needs a full glass of water. If your weekly or monthly tablet is due that day, take it the day before instead. Never take two on one day. Leave out any calcium from the same pack that morning too. Start again when you can drink a full glass of water and sit or stand upright. After surgery on your teeth, jaw, food pipe, stomach or bowel, ask your surgeon before you restart.",
+   "text": "Do not take this tablet on the morning of surgery, because it needs a full glass of water. If your weekly or monthly tablet is due that day, take it on the morning of the day before instead. If you missed that, leave it until after surgery, and never take it at bedtime. Never take two on one day. Leave out any calcium from the same pack that morning too. Start again when you can drink a full glass of water and sit or stand upright. If you are having a tooth out or jaw surgery, tell your dentist or surgeon now that you take this. After surgery on your teeth, jaw, food pipe, stomach or bowel, ask your surgeon before you restart.",
+   "html": "Do not take this tablet on the morning of surgery, because it needs a full glass of water. If your weekly or monthly tablet is due that day, take it on the morning of the day before instead. If you missed that, leave it until after surgery, and never take it at bedtime. Never take two on one day. Leave out any calcium from the same pack that morning too. Start again when you can drink a full glass of water and sit or stand upright. If you are having a tooth out or jaw surgery, tell your dentist or surgeon now that you take this. After surgery on your teeth, jaw, food pipe, stomach or bowel, ask your surgeon before you restart.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -978,10 +978,10 @@
   },
   "G10_CLOZAPINE": {
    "kind": "ask",
-   "text": "Ring the rooms and your clozapine clinic as soon as you have a surgery date. If you normally take an evening dose, still take it the day before surgery, ideally at least 12 hours before your operation. Do not take clozapine on the morning of surgery. Before you go home, ask when to take your next dose. If your last dose was more than 48 hours ago, do not take your usual dose, and ring your clinic straight away. Ring your clinic before you stop smoking, because your dose may need to change.",
-   "html": "Ring the rooms and your clozapine clinic as soon as you have a surgery date. If you normally take an evening dose, still take it the day before surgery, ideally at least 12 hours before your operation. Do not take clozapine on the morning of surgery. Before you go home, ask when to take your next dose. If your last dose was more than 48 hours ago, do not take your usual dose, and ring your clinic straight away. Ring your clinic before you stop smoking, because your dose may need to change.",
+   "text": "Ring the rooms and your clozapine clinic as soon as you have a surgery date. If you normally take an evening dose, still take it the day before surgery, ideally at least 12 hours before your operation. Keep taking clozapine as usual up to the day before surgery, and do not stop it any earlier. Do not take clozapine on the morning of surgery. Before you go home, ask when to take your next dose. If your last dose was more than 48 hours ago, do not take your usual dose, and ring your clinic straight away. Ring your clinic before you stop smoking, because your dose may need to change.",
+   "html": "Ring the rooms and your clozapine clinic as soon as you have a surgery date. If you normally take an evening dose, still take it the day before surgery, ideally at least 12 hours before your operation. Keep taking clozapine as usual up to the day before surgery, and do not stop it any earlier. Do not take clozapine on the morning of surgery. Before you go home, ask when to take your next dose. If your last dose was more than 48 hours ago, do not take your usual dose, and ring your clinic straight away. Ring your clinic before you stop smoking, because your dose may need to change.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G10_LINEZOLID": {
    "kind": "ask",
@@ -992,22 +992,22 @@
   },
   "G10_LITHIUM": {
    "kind": "ask",
-   "text": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. For minor surgery, keep taking it as usual. For major surgery, take your last dose the day before, and ask the hospital team when to start again. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
-   "html": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. For minor surgery, keep taking it as usual. For major surgery, take your last dose the day before, and ask the hospital team when to start again. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
+   "text": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, take your last dose the day before and none on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
+   "html": "Ring the rooms at least a week before surgery, or today if it is sooner, to check which plan is yours. Until you have a plan, keep taking it as usual. For minor surgery, keep taking it, including on the day of surgery. For major surgery, if the rooms agree, take your last dose the day before and none on the day of surgery, then ask the hospital team when to start again. Do not stop it for longer on your own. Ring before you start any bowel preparation. Do not take anti-inflammatory tablets, such as ibuprofen, unless your doctor knows you take lithium. If you have vomiting, diarrhoea, bad shaking or confusion, do not take your next dose and get medical help straight away.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
   "G10_MAOI": {
    "kind": "ask",
-   "text": "Ring the rooms and your psychiatrist as soon as you have a surgery date, at least 4 weeks before if you can. This medicine is usually stopped 2 weeks before surgery, but only with a plan from your psychiatrist. Never stop it or cut it down on your own. If surgery is less than 2 weeks away and you still take it, keep taking it and ring the rooms today. Do not start tramadol, tapentadol, pethidine or cough and cold medicines while you take it, or for 2 weeks after your last dose.",
-   "html": "Ring the rooms and your psychiatrist as soon as you have a surgery date, at least 4 weeks before if you can. This medicine is usually stopped 2 weeks before surgery, but only with a plan from your psychiatrist. Never stop it or cut it down on your own. If surgery is less than 2 weeks away and you still take it, keep taking it and ring the rooms today. Do not start tramadol, tapentadol, pethidine or cough and cold medicines while you take it, or for 2 weeks after your last dose.",
+   "text": "Never stop this medicine or cut it down on your own. If surgery is less than 2 weeks away and you still take it, keep taking it and ring the rooms today. If surgery is further away, ring the rooms and your psychiatrist now, at least 4 weeks before if you can. This medicine is usually stopped 2 weeks before surgery, but only with a plan from your psychiatrist. Do not start tramadol, tapentadol, pethidine or cough and cold medicines while you take it, or for 2 weeks after your last dose.",
+   "html": "Never stop this medicine or cut it down on your own. If surgery is less than 2 weeks away and you still take it, keep taking it and ring the rooms today. If surgery is further away, ring the rooms and your psychiatrist now, at least 4 weeks before if you can. This medicine is usually stopped 2 weeks before surgery, but only with a plan from your psychiatrist. Do not start tramadol, tapentadol, pethidine or cough and cold medicines while you take it, or for 2 weeks after your last dose.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
   "G10_MOCLOBEMIDE": {
    "kind": "stop",
-   "text": "Take your last dose at least 24 hours before surgery, which for most people is the morning dose the day before. Do not take an evening dose the night before surgery, or any dose on the day of surgery. Ring the rooms as soon as you have a surgery date to say you take this. Do not start tramadol, tapentadol, pethidine or cough and cold medicines with it unless your anaesthetist or pharmacist says it is safe. Before you go home, ask when to start it again.",
-   "html": "Take your last dose at least 24 hours before surgery, which for most people is the morning dose the day before. Do not take an evening dose the night before surgery, or any dose on the day of surgery. Ring the rooms as soon as you have a surgery date to say you take this. Do not start tramadol, tapentadol, pethidine or cough and cold medicines with it unless your anaesthetist or pharmacist says it is safe. Before you go home, ask when to start it again.",
+   "text": "Take your last dose at least 24 hours before surgery, which for most people is the morning dose the day before. Do not take an evening dose the night before surgery, or any dose on the day of surgery. Ring the rooms as soon as you have a surgery date to say you take this. Do not start tramadol, tapentadol, pethidine or cough and cold medicines with it unless your anaesthetist or pharmacist says it is safe. Do not stop it any earlier than the day before surgery, because your mood could dip. Before you go home, ask when to start it again.",
+   "html": "Take your last dose at least 24 hours before surgery, which for most people is the morning dose the day before. Do not take an evening dose the night before surgery, or any dose on the day of surgery. Ring the rooms as soon as you have a surgery date to say you take this. Do not start tramadol, tapentadol, pethidine or cough and cold medicines with it unless your anaesthetist or pharmacist says it is safe. Do not stop it any earlier than the day before surgery, because your mood could dip. Before you go home, ask when to start it again.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -1111,15 +1111,15 @@
   },
   "G12_DEMENTIA_PATCH": {
    "kind": "stop",
-   "text": "Take this patch off on the morning of the day before surgery, and do not put a new one on until the day after surgery. Leave any other medicine patches on, unless you have been told to remove them. If you had a bowel or bladder operation, ask your surgeon before you put a new patch on. If you go more than 3 days without a patch, ask your doctor what strength to restart on.",
-   "html": "Take this patch off on the morning of the day before surgery, and do not put a new one on until the day after surgery. Leave any other medicine patches on, unless you have been told to remove them. If you had a bowel or bladder operation, ask your surgeon before you put a new patch on. If you go more than 3 days without a patch, ask your doctor what strength to restart on.",
+   "text": "Take this patch off on the morning of the day before surgery, and do not put a new one on until the day after surgery. Do not stop it any earlier. If a patch was still on in the last 24 hours, tell your anaesthetist. Leave any other medicine patches on, unless you have been told to remove them. If you had a bowel or bladder operation, ask your surgeon before you put a new patch on. If you go more than 3 days without a patch, ask your doctor what strength to restart on.",
+   "html": "Take this patch off on the morning of the day before surgery, and do not put a new one on until the day after surgery. Do not stop it any earlier. If a patch was still on in the last 24 hours, tell your anaesthetist. Leave any other medicine patches on, unless you have been told to remove them. If you had a bowel or bladder operation, ask your surgeon before you put a new patch on. If you go more than 3 days without a patch, ask your doctor what strength to restart on.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
   "G12_DEMENTIA_SKIP": {
    "kind": "stop",
-   "text": "Do not take this in the 24 hours before surgery. If you take it in the morning, or morning and evening, have your last dose on the morning of the day before surgery. If you only take it in the evening, have your last dose 2 evenings before surgery. Start again the day after surgery, but ask your surgeon first if you had a bowel or bladder operation. If you miss more than 3 days, ask your doctor what dose to restart on.",
-   "html": "Do not take this in the 24 hours before surgery. If you take it in the morning, or morning and evening, have your last dose on the morning of the day before surgery. If you only take it in the evening, have your last dose 2 evenings before surgery. Start again the day after surgery, but ask your surgeon first if you had a bowel or bladder operation. If you miss more than 3 days, ask your doctor what dose to restart on.",
+   "text": "Do not take this in the 24 hours before surgery, but do not stop it any earlier than this card says. Tell your anaesthetist you take it, and say so if you had a dose in the last 24 hours. If you take it in the morning, or morning and evening, have your last dose on the morning of the day before surgery. If you only take it in the evening, have your last dose 2 evenings before surgery. Start again the day after surgery, but ask your surgeon first if you had a bowel or bladder operation. If you miss more than 3 days, ask your doctor what dose to restart on.",
+   "html": "Do not take this in the 24 hours before surgery, but do not stop it any earlier than this card says. Tell your anaesthetist you take it, and say so if you had a dose in the last 24 hours. If you take it in the morning, or morning and evening, have your last dose on the morning of the day before surgery. If you only take it in the evening, have your last dose 2 evenings before surgery. Start again the day after surgery, but ask your surgeon first if you had a bowel or bladder operation. If you miss more than 3 days, ask your doctor what dose to restart on.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -1153,8 +1153,8 @@
   },
   "G12_PARKINSONS_PUMP": {
    "kind": "ask",
-   "text": "Ring the rooms and your Parkinson's team as soon as you have a surgery date. Keep your pump running at its usual settings and hours, including on the morning of surgery, unless they give you a different plan. Bring your spare pump supplies to hospital. Tell your anaesthetist which medicine is in it, because some anti-sickness medicines, such as ondansetron (Zofran), are not safe with it. If it stops working, ring your Parkinson's team straight away, or call 000 if you become very stiff, hot or confused.",
-   "html": "Ring the rooms and your Parkinson's team as soon as you have a surgery date. Keep your pump running at its usual settings and hours, including on the morning of surgery, unless they give you a different plan. Bring your spare pump supplies to hospital. Tell your anaesthetist which medicine is in it, because some anti-sickness medicines, such as ondansetron (Zofran), are not safe with it. If it stops working, ring your Parkinson's team straight away, or call 000 if you become very stiff, hot or confused.",
+   "text": "Ring the rooms and your Parkinson's team as soon as you have a surgery date. Keep your pump running at its usual settings and hours, including on the morning of surgery, unless they give you a different plan. Bring your spare pump supplies to hospital. Tell your anaesthetist which medicine is in it. Metoclopramide (Maxolon) is not safe with any Parkinson's pump, and ondansetron (Zofran) is not safe if your pump contains apomorphine. If it stops working, ring your Parkinson's team straight away, or call 000 if you become very stiff, hot or confused.",
+   "html": "Ring the rooms and your Parkinson's team as soon as you have a surgery date. Keep your pump running at its usual settings and hours, including on the morning of surgery, unless they give you a different plan. Bring your spare pump supplies to hospital. Tell your anaesthetist which medicine is in it. Metoclopramide (Maxolon) is not safe with any Parkinson's pump, and ondansetron (Zofran) is not safe if your pump contains apomorphine. If it stops working, ring your Parkinson's team straight away, or call 000 if you become very stiff, hot or confused.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -1212,7 +1212,7 @@
    "text": "Keep using this as usual up to and including the day before surgery. On the day of surgery, do not put any of this medicine on your skin. If this medicine is a patch, take off only this patch before you leave home, and leave any other medicine patches on unless you have been told to remove them. Tell your anaesthetist if you used it in the 24 hours before surgery. You can start again the day after surgery, but keep it off your wound until the skin has healed.",
    "html": "Keep using this as usual up to and including the day before surgery. On the day of surgery, do not put any of this medicine on your skin. If this medicine is a patch, take off only this patch before you leave home, and leave any other medicine patches on unless you have been told to remove them. Tell your anaesthetist if you used it in the 24 hours before surgery. You can start again the day after surgery, but keep it off your wound until the skin has healed.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G14_ALCOHOL": {
    "kind": "ask",
@@ -1226,7 +1226,7 @@
    "text": "You can use this as usual up to and including the day before surgery. Do not use it on the day of surgery. If your operation is on your bowel or belly, do not start it again until your surgeon says it is safe. After other operations, you can use it again from the day after surgery, if you still need it and have not been told something different.",
    "html": "You can use this as usual up to and including the day before surgery. Do not use it on the day of surgery. If your operation is on your bowel or belly, do not start it again until your surgeon says it is safe. After other operations, you can use it again from the day after surgery, if you still need it and have not been told something different.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G14_CANNABIS_OTHER": {
    "kind": "stop",
@@ -1258,10 +1258,10 @@
   },
   "G14_NALTREXONE": {
    "kind": "ask",
-   "text": "Ring the rooms as soon as you have a surgery date, because this medicine blocks strong pain relief. If you take it to stay off alcohol or opioids, speak to your prescriber before you stop. Take your last dose 4 days before surgery, so you have 3 clear days without it. If surgery is less than 4 days away, ring the rooms today. After you stop, strong pain medicines can affect you more, so never take more than prescribed. Do not start it again until your prescriber says it is safe.",
-   "html": "Ring the rooms as soon as you have a surgery date, because this medicine blocks strong pain relief. If you take it to stay off alcohol or opioids, speak to your prescriber before you stop. Take your last dose 4 days before surgery, so you have 3 clear days without it. If surgery is less than 4 days away, ring the rooms today. After you stop, strong pain medicines can affect you more, so never take more than prescribed. Do not start it again until your prescriber says it is safe.",
+   "text": "Ring the rooms as soon as you have a surgery date, because this medicine blocks strong pain relief. If you take it to stay off alcohol or opioids, speak to your prescriber before you stop. Take your last dose 4 days before surgery, so you have 3 clear days without it. If surgery is less than 4 days away, ring the rooms today. If you also use a strong pain medicine or a pain patch such as Norspan, ring the rooms before you stop this medicine. After you stop, strong pain medicines and patches can affect you much more and slow your breathing, so never take more than prescribed. Do not start it again until you have finished all strong pain medicines and your prescriber says it is safe.",
+   "html": "Ring the rooms as soon as you have a surgery date, because this medicine blocks strong pain relief. If you take it to stay off alcohol or opioids, speak to your prescriber before you stop. Take your last dose 4 days before surgery, so you have 3 clear days without it. If surgery is less than 4 days away, ring the rooms today. If you also use a strong pain medicine or a pain patch such as Norspan, ring the rooms before you stop this medicine. After you stop, strong pain medicines and patches can affect you much more and slow your breathing, so never take more than prescribed. Do not start it again until you have finished all strong pain medicines and your prescriber says it is safe.",
    "lastDoseDaysBefore": 4,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G14_NALTREXONE_LONG": {
    "kind": "ask",
@@ -1342,8 +1342,8 @@
   },
   "G14_TRAMADOL_TYPE": {
    "kind": "continue",
-   "text": "You can take your usual dose up to and including the morning of surgery, with a sip of water, but never extra. If you take it every day, do not stop it suddenly. If you only take it for bad pain, skip it when you have none. If you take an MAOI antidepressant such as Nardil or Parnate, or stopped one in the last 2 weeks, ring the rooms before your next dose. Also ring before surgery if you take another antidepressant or a Parkinson's medicine, or have ever had a fit.",
-   "html": "You can take your usual dose up to and including the morning of surgery, with a sip of water, but never extra. If you take it every day, do not stop it suddenly. If you only take it for bad pain, skip it when you have none. If you take an MAOI antidepressant such as Nardil or Parnate, or stopped one in the last 2 weeks, ring the rooms before your next dose. Also ring before surgery if you take another antidepressant or a Parkinson's medicine, or have ever had a fit.",
+   "text": "You can take your usual dose up to and including the morning of surgery, with a sip of water, but never extra. If you take it every day, do not stop it suddenly. If you only take it for bad pain, skip it when you have none. If you take an MAOI antidepressant such as Nardil, Parnate or moclobemide (Aurorix), or stopped one in the last 2 weeks, ring the rooms before your next dose. Also ring before surgery if you take another antidepressant or a Parkinson's medicine, or have ever had a fit.",
+   "html": "You can take your usual dose up to and including the morning of surgery, with a sip of water, but never extra. If you take it every day, do not stop it suddenly. If you only take it for bad pain, skip it when you have none. If you take an MAOI antidepressant such as Nardil, Parnate or moclobemide (Aurorix), or stopped one in the last 2 weeks, ring the rooms before your next dose. Also ring before surgery if you take another antidepressant or a Parkinson's medicine, or have ever had a fit.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -1352,19 +1352,19 @@
    "text": "Take your last dose the day before surgery, and none on the day of surgery. If it is a 12-hour or 24-hour tablet, take the last one on the morning of the day before. If you have a new cold, cough or fever, ring the rooms before the day of surgery. Do not take it with an MAOI antidepressant such as Nardil or Parnate, or for 2 weeks after stopping one. If you take a Parkinson's medicine or another antidepressant, ask your pharmacist first. If it contains paracetamol, do not take other paracetamol with it.",
    "html": "Take your last dose the day before surgery, and none on the day of surgery. If it is a 12-hour or 24-hour tablet, take the last one on the morning of the day before. If you have a new cold, cough or fever, ring the rooms before the day of surgery. Do not take it with an MAOI antidepressant such as Nardil or Parnate, or for 2 weeks after stopping one. If you take a Parkinson's medicine or another antidepressant, ask your pharmacist first. If it contains paracetamol, do not take other paracetamol with it.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G15_COUGH_THROAT": {
    "kind": "stop",
    "text": "Use this as usual up to and including the day before surgery. Do not use it on the morning of surgery while you are fasting. If you have a new cough, cold, sore throat or fever, ring the rooms before the day of surgery. If your doctor wants you to take it every day for a lung condition, ring the rooms before surgery to ask about the morning dose.",
    "html": "Use this as usual up to and including the day before surgery. Do not use it on the morning of surgery while you are fasting. If you have a new cough, cold, sore throat or fever, ring the rooms before the day of surgery. If your doctor wants you to take it every day for a lung condition, ring the rooms before surgery to ask about the morning dose.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G15_COX2": {
    "kind": "continue",
-   "text": "If your heart, kidneys and stomach are healthy, keep taking this as usual, including any usual dose on the morning of surgery with a small sip of water. Ring the rooms as soon as you can if you have kidney or heart disease, a stomach ulcer or a past stroke, or are having brain, spine, eye or heart surgery. Do not take it on bowel preparation days, or if you are vomiting, have diarrhoea or cannot drink normally. Tell your anaesthetist when you had your last dose.",
-   "html": "If your heart, kidneys and stomach are healthy, keep taking this as usual, including any usual dose on the morning of surgery with a small sip of water. Ring the rooms as soon as you can if you have kidney or heart disease, a stomach ulcer or a past stroke, or are having brain, spine, eye or heart surgery. Do not take it on bowel preparation days, or if you are vomiting, have diarrhoea or cannot drink normally. Tell your anaesthetist when you had your last dose.",
+   "text": "If your heart, kidneys and stomach are healthy, keep taking this as usual, including any usual dose on the morning of surgery with a small sip of water. Ring the rooms today, before your next dose, if you are pregnant, take a blood thinner such as Eliquis, Xarelto or warfarin, take lithium, or have kidney or heart disease, a stomach ulcer or a past stroke, or are having brain, spine, eye or heart surgery. Do not take it on bowel preparation days, or if you are vomiting, have diarrhoea or cannot drink normally. Tell your anaesthetist when you had your last dose.",
+   "html": "If your heart, kidneys and stomach are healthy, keep taking this as usual, including any usual dose on the morning of surgery with a small sip of water. Ring the rooms today, before your next dose, if you are pregnant, take a blood thinner such as Eliquis, Xarelto or warfarin, take lithium, or have kidney or heart disease, a stomach ulcer or a past stroke, or are having brain, spine, eye or heart surgery. Do not take it on bowel preparation days, or if you are vomiting, have diarrhoea or cannot drink normally. Tell your anaesthetist when you had your last dose.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -1384,17 +1384,17 @@
   },
   "G15_NOSE_DECONGESTANT": {
    "kind": "continue",
-   "text": "You can use this spray up to the night before surgery. On the morning of surgery, use it only if your nose is very blocked, and tell your anaesthetist if you did. Never use more than the label says. If you have a new cold, cough or fever, ring the rooms before the day of surgery. If your operation is on your nose or sinuses, follow your surgeon's instructions.",
-   "html": "You can use this spray up to the night before surgery. On the morning of surgery, use it only if your nose is very blocked, and tell your anaesthetist if you did. Never use more than the label says. If you have a new cold, cough or fever, ring the rooms before the day of surgery. If your operation is on your nose or sinuses, follow your surgeon's instructions.",
+   "text": "You can use this spray up to the night before surgery. On the morning of surgery, use it only if your nose is very blocked, and tell your anaesthetist if you did. Never use more than the label says. Do not use it with an MAOI antidepressant such as Nardil or Parnate, or for 2 weeks after stopping one, because it can raise your blood pressure a lot. If you have a new cold, cough or fever, ring the rooms before the day of surgery. If your operation is on your nose or sinuses, follow your surgeon's instructions.",
+   "html": "You can use this spray up to the night before surgery. On the morning of surgery, use it only if your nose is very blocked, and tell your anaesthetist if you did. Never use more than the label says. Do not use it with an MAOI antidepressant such as Nardil or Parnate, or for 2 weeks after stopping one, because it can raise your blood pressure a lot. If you have a new cold, cough or fever, ring the rooms before the day of surgery. If your operation is on your nose or sinuses, follow your surgeon's instructions.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
   "G15_NSAID": {
    "kind": "stop",
-   "text": "Have your last dose no later than 3 days before surgery, because this can increase bleeding. Do not have any on the 2 days before surgery or on the day. If you forget and have some, or your pain is hard to manage without it, ring the rooms. For pain, paracetamol is usually a safe swap if you can normally take it, but never more than the packet says. Start again after surgery only when your surgeon or anaesthetist says you can. If you are pregnant, ask your maternity team before you take any.",
-   "html": "Have your last dose no later than 3 days before surgery, because this can increase bleeding. Do not have any on the 2 days before surgery or on the day. If you forget and have some, or your pain is hard to manage without it, ring the rooms. For pain, paracetamol is usually a safe swap if you can normally take it, but never more than the packet says. Start again after surgery only when your surgeon or anaesthetist says you can. If you are pregnant, ask your maternity team before you take any.",
+   "text": "Have your last dose no later than 3 days before surgery, because this can increase bleeding. Do not have any on the 2 days before surgery or on the day. If you take a blood thinner, clopidogrel or low-dose aspirin, ask your GP or pharmacist before you have any more of this. If you forget and have some, or your pain is hard to manage without it, ring the rooms. For pain, paracetamol is usually a safe swap if you can normally take it, but never more than the packet says. If yours also contains paracetamol, such as Nuromol or Maxigesic, do not take other paracetamol with it. Start again after surgery only when your surgeon or anaesthetist says you can. If you are pregnant, ask your maternity team before you take any.",
+   "html": "Have your last dose no later than 3 days before surgery, because this can increase bleeding. Do not have any on the 2 days before surgery or on the day. If you take a blood thinner, clopidogrel or low-dose aspirin, ask your GP or pharmacist before you have any more of this. If you forget and have some, or your pain is hard to manage without it, ring the rooms. For pain, paracetamol is usually a safe swap if you can normally take it, but never more than the packet says. If yours also contains paracetamol, such as Nuromol or Maxigesic, do not take other paracetamol with it. Start again after surgery only when your surgeon or anaesthetist says you can. If you are pregnant, ask your maternity team before you take any.",
    "lastDoseDaysBefore": 3,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G15_NSAID_CODEINE": {
    "kind": "stop",
@@ -1408,7 +1408,7 @@
    "text": "Take your last dose no later than 3 days before surgery, because this can increase bleeding. Do not take it on the 2 days before surgery or on the day. If you have a new cold, sore throat, cough or fever, ring the rooms before the day of surgery. For pain, paracetamol is usually a safe swap if you can normally take it, but never more than the packet says. If it contains pseudoephedrine or phenylephrine, do not take it with an MAOI antidepressant such as Nardil or Parnate, or for 2 weeks after stopping one.",
    "html": "Take your last dose no later than 3 days before surgery, because this can increase bleeding. Do not take it on the 2 days before surgery or on the day. If you have a new cold, sore throat, cough or fever, ring the rooms before the day of surgery. For pain, paracetamol is usually a safe swap if you can normally take it, but never more than the packet says. If it contains pseudoephedrine or phenylephrine, do not take it with an MAOI antidepressant such as Nardil or Parnate, or for 2 weeks after stopping one.",
    "lastDoseDaysBefore": 3,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G15_PAIN_SLEEPY": {
    "kind": "stop",
@@ -1475,10 +1475,10 @@
   },
   "G17_ANTACID": {
    "kind": "stop",
-   "text": "Do not take this on the day of surgery, because your stomach needs to be empty. You can take it as usual up to the evening before surgery. If you need it most days, ring the rooms before surgery. If you have bad heartburn on the day of surgery, tell the nurse or anaesthetist as soon as you arrive. Start again when you are eating normally.",
-   "html": "Do not take this on the day of surgery, because your stomach needs to be empty. You can take it as usual up to the evening before surgery. If you need it most days, ring the rooms before surgery. If you have bad heartburn on the day of surgery, tell the nurse or anaesthetist as soon as you arrive. Start again when you are eating normally.",
+   "text": "Do not take this on the day of surgery, because your stomach needs to be empty. You can take it as usual up to the evening before surgery, but not on a clear-fluid day (such as before a colonoscopy or with a GLP-1 medicine), because it is not a clear fluid. If you need it most days, ring the rooms before surgery. If you have bad heartburn on the day of surgery, tell the nurse or anaesthetist as soon as you arrive. Start again when you are eating normally.",
+   "html": "Do not take this on the day of surgery, because your stomach needs to be empty. You can take it as usual up to the evening before surgery, but not on a clear-fluid day (such as before a colonoscopy or with a GLP-1 medicine), because it is not a clear fluid. If you need it most days, ring the rooms before surgery. If you have bad heartburn on the day of surgery, tell the nurse or anaesthetist as soon as you arrive. Start again when you are eating normally.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G17_BOWEL_DAILY": {
    "kind": "continue",
@@ -1489,8 +1489,8 @@
   },
   "G17_BOWEL_PREP": {
    "kind": "continue",
-   "text": "Follow your specialist's instruction sheet exactly, and finish all drinks at least 2 hours before you arrive. Ring the rooms before you start if you have diabetes, kidney disease, heart failure or trouble swallowing, or take steroid tablets or a weight-loss injection. If your blood sugar is under 4 or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital. Take other tablets at least an hour before or after each drink. If you faint, become confused or keep vomiting, get medical help straight away.",
-   "html": "Follow your specialist's instruction sheet exactly, and finish all drinks at least 2 hours before you arrive. Ring the rooms before you start if you have diabetes, kidney disease, heart failure or trouble swallowing, or take steroid tablets or a weight-loss injection. If your blood sugar is under 4 or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital. Take other tablets at least an hour before or after each drink. If you faint, become confused or keep vomiting, get medical help straight away.",
+   "text": "Follow your specialist's instruction sheet exactly, and finish all drinks at least 2 hours before you arrive. Ring the rooms before you start if you have diabetes, kidney disease, heart failure or trouble swallowing, or take lithium, steroid tablets or a weight-loss injection. If your blood sugar is under 4 or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital. Take other tablets at least an hour before or after each drink. If you faint, become confused or keep vomiting, get medical help straight away. If you take a GLP-1 medicine (such as Ozempic, Mounjaro or Trulicity) and any drink is due in the 6 hours before you arrive, ring the rooms before the day.",
+   "html": "Follow your specialist's instruction sheet exactly, and finish all drinks at least 2 hours before you arrive. Ring the rooms before you start if you have diabetes, kidney disease, heart failure or trouble swallowing, or take lithium, steroid tablets or a weight-loss injection. If your blood sugar is under 4 or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital. Take other tablets at least an hour before or after each drink. If you faint, become confused or keep vomiting, get medical help straight away. If you take a GLP-1 medicine (such as Ozempic, Mounjaro or Trulicity) and any drink is due in the 6 hours before you arrive, ring the rooms before the day.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -1503,8 +1503,8 @@
   },
   "G17_DIARRHOEA": {
    "kind": "continue",
-   "text": "If you take this every day, keep taking it as usual, including any morning dose with a small sip of water. If you need bowel preparation or bowel surgery, ask your specialist beforehand when to stop it. If you have new diarrhoea in the week before surgery, ring the rooms straight away, even if this medicine is helping. If you take more than 8 tablets or capsules a day, ring the rooms as soon as you have a surgery date.",
-   "html": "If you take this every day, keep taking it as usual, including any morning dose with a small sip of water. If you need bowel preparation or bowel surgery, ask your specialist beforehand when to stop it. If you have new diarrhoea in the week before surgery, ring the rooms straight away, even if this medicine is helping. If you take more than 8 tablets or capsules a day, ring the rooms as soon as you have a surgery date.",
+   "text": "If you take this every day, keep taking it as usual, including any morning dose with a small sip of water. If you are having a colonoscopy, bowel preparation or bowel surgery, ring your specialist as soon as it is booked to ask when to stop it, because it works against bowel preparation. If you have new diarrhoea in the week before surgery, ring the rooms straight away, even if this medicine is helping. If you take more than 8 tablets or capsules a day, ring the rooms as soon as you have a surgery date.",
+   "html": "If you take this every day, keep taking it as usual, including any morning dose with a small sip of water. If you are having a colonoscopy, bowel preparation or bowel surgery, ring your specialist as soon as it is booked to ask when to stop it, because it works against bowel preparation. If you have new diarrhoea in the week before surgery, ring the rooms straight away, even if this medicine is helping. If you take more than 8 tablets or capsules a day, ring the rooms as soon as you have a surgery date.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -1538,10 +1538,10 @@
   },
   "G17_LAXATIVE": {
    "kind": "stop",
-   "text": "Take this as usual up to the day before surgery, but not on the morning of surgery. If you are given a bowel preparation drink, stop your usual laxative when you start the drink, unless your specialist says to take both. Start again when you are eating and drinking normally. If you have had bowel surgery, ask your surgeon before you start again.",
-   "html": "Take this as usual up to the day before surgery, but not on the morning of surgery. If you are given a bowel preparation drink, stop your usual laxative when you start the drink, unless your specialist says to take both. Start again when you are eating and drinking normally. If you have had bowel surgery, ask your surgeon before you start again.",
+   "text": "Take this as usual up to the day before surgery, but not on the morning of surgery, unless your bowel preparation sheet tells you to. If you are given a bowel preparation drink, stop your usual laxative when you start the drink, unless your specialist says to take both. Start again when you are eating and drinking normally. If you have had bowel surgery, ask your surgeon before you start again.",
+   "html": "Take this as usual up to the day before surgery, but not on the morning of surgery, unless your bowel preparation sheet tells you to. If you are given a bowel preparation drink, stop your usual laxative when you start the drink, unless your specialist says to take both. Start again when you are eating and drinking normally. If you have had bowel surgery, ask your surgeon before you start again.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G17_LAXATIVE_RECTAL": {
    "kind": "stop",
@@ -1667,7 +1667,7 @@
    "text": "You can use this up to the day before surgery. Do not take it on the morning of surgery. If you have burning, a fever or other signs of a bladder infection before surgery, ring the rooms straight away, even if this helps, because your operation may need to wait.",
    "html": "You can use this up to the day before surgery. Do not take it on the morning of surgery. If you have burning, a fever or other signs of a bladder infection before surgery, ring the rooms straight away, even if this helps, because your operation may need to wait.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G20_DIALYSIS": {
    "kind": "ask",
@@ -1709,7 +1709,7 @@
    "text": "Take this with your meals as usual up to the day before surgery. Do not take it on the morning of surgery, or on a day of clear fluids only, because it only works with food. Start again with your first proper meal after surgery. If your surgery is on your stomach or bowel, or you have trouble swallowing, ask the hospital team before you start again.",
    "html": "Take this with your meals as usual up to the day before surgery. Do not take it on the morning of surgery, or on a day of clear fluids only, because it only works with food. Start again with your first proper meal after surgery. If your surgery is on your stomach or bowel, or you have trouble swallowing, ask the hospital team before you start again.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G21_BLOOD_MATCH": {
    "kind": "ask",
@@ -1720,8 +1720,8 @@
   },
   "G21_HEART_LUNG": {
    "kind": "ask",
-   "text": "Ring the rooms as soon as you have a surgery date if you have ever had this treatment, even many years ago. It can affect the heart or lungs for a long time, so tell your anaesthetist too. If you are still having it, ring your cancer team as well, and do not skip or move a dose on your own. If you have a new cough, swollen ankles or get puffed easily, see your doctor before surgery. If you suddenly struggle to breathe or have chest pain, call triple zero (000).",
-   "html": "Ring the rooms as soon as you have a surgery date if you have ever had this treatment, even many years ago. It can affect the heart or lungs for a long time, so tell your anaesthetist too. If you are still having it, ring your cancer team as well, and do not skip or move a dose on your own. If you have a new cough, swollen ankles or get puffed easily, see your doctor before surgery. If you suddenly struggle to breathe or have chest pain, call triple zero (000).",
+   "text": "Ring the rooms as soon as you have a surgery date if you have ever had this treatment, even many years ago. It can affect the heart or lungs for a long time, so tell your anaesthetist too. If you have ever had bleomycin, say so again on the day of surgery, because extra oxygen can harm your lungs. If you are still having it, ring your cancer team as well, and do not skip or move a dose on your own. If you have a new cough, swollen ankles or get puffed easily, see your doctor before surgery. If you suddenly struggle to breathe or have chest pain, call triple zero (000).",
+   "html": "Ring the rooms as soon as you have a surgery date if you have ever had this treatment, even many years ago. It can affect the heart or lungs for a long time, so tell your anaesthetist too. If you have ever had bleomycin, say so again on the day of surgery, because extra oxygen can harm your lungs. If you are still having it, ring your cancer team as well, and do not skip or move a dose on your own. If you have a new cough, swollen ankles or get puffed easily, see your doctor before surgery. If you suddenly struggle to breathe or have chest pain, call triple zero (000).",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -1797,8 +1797,8 @@
   },
   "G24_ANTIBIOTIC": {
    "kind": "ask",
-   "text": "Keep taking this as prescribed, and do not stop it early. If a dose is due on the morning of surgery, take it with a small sip of water, unless the label says to take it with food or a full glass of water. In that case, take it after surgery, once you are eating and drinking. Ring the rooms now if you have an infection, because your operation may need to wait. Ring too if you take warfarin, because some antibiotics make it stronger.",
-   "html": "Keep taking this as prescribed, and do not stop it early. If a dose is due on the morning of surgery, take it with a small sip of water, unless the label says to take it with food or a full glass of water. In that case, take it after surgery, once you are eating and drinking. Ring the rooms now if you have an infection, because your operation may need to wait. Ring too if you take warfarin, because some antibiotics make it stronger.",
+   "text": "Keep taking this as prescribed, and do not stop it early. If a dose is due on the morning of surgery, take it with a small sip of water, unless the label says to take it with food or a full glass of water. In that case, take it after surgery, once you are eating and drinking. Ring the rooms now if you have an infection, because your operation may need to wait. Ring too if you take warfarin, because some antibiotics make it stronger. If you take methotrexate with trimethoprim (Alprim, Bactrim or Septrin), ring the doctor who prescribed it today, because together they can badly harm your blood cells.",
+   "html": "Keep taking this as prescribed, and do not stop it early. If a dose is due on the morning of surgery, take it with a small sip of water, unless the label says to take it with food or a full glass of water. In that case, take it after surgery, once you are eating and drinking. Ring the rooms now if you have an infection, because your operation may need to wait. Ring too if you take warfarin, because some antibiotics make it stronger. If you take methotrexate with trimethoprim (Alprim, Bactrim or Septrin), ring the doctor who prescribed it today, because together they can badly harm your blood cells.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -1933,7 +1933,7 @@
    "text": "Have your last dose 7 days before surgery, or stop today if surgery is sooner. If you have this most days, also ring the rooms as soon as you have a surgery date and ask if you need a blood test, because it can raise your blood pressure and lower the potassium in your blood. After surgery, check with your GP before you start it again.",
    "html": "Have your last dose 7 days before surgery, or stop today if surgery is sooner. If you have this most days, also ring the rooms as soon as you have a surgery date and ask if you need a blood test, because it can raise your blood pressure and lower the potassium in your blood. After surgery, check with your GP before you start it again.",
    "lastDoseDaysBefore": 7,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G27_MIXTURE": {
    "kind": "ask",
@@ -1954,7 +1954,7 @@
    "text": "Take your last dose 7 days before surgery, and none after that. If surgery is less than 7 days away, stop today, ring the rooms and say when you last took it. It can raise your blood pressure and make your heart beat too fast. If it has given you a racing heart or made you faint, see a doctor before surgery. After surgery, check with your GP before you take it again.",
    "html": "Take your last dose 7 days before surgery, and none after that. If surgery is less than 7 days away, stop today, ring the rooms and say when you last took it. It can raise your blood pressure and make your heart beat too fast. If it has given you a racing heart or made you faint, see a doctor before surgery. After surgery, check with your GP before you take it again.",
    "lastDoseDaysBefore": 7,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G28_B12_INJECTION": {
    "kind": "continue",
@@ -2031,7 +2031,7 @@
    "text": "Have your last one at least 7 days before surgery, and none after that. If you have used one in the 7 days before surgery, stop now, ring the rooms and tell us its name. Some contain strong stimulants, laxatives or medicines that are not on the label. If it has given you a racing heart, fainting or diarrhoea, see your GP before surgery and ring the rooms.",
    "html": "Have your last one at least 7 days before surgery, and none after that. If you have used one in the 7 days before surgery, stop now, ring the rooms and tell us its name. Some contain strong stimulants, laxatives or medicines that are not on the label. If it has given you a racing heart, fainting or diarrhoea, see your GP before surgery and ring the rooms.",
    "lastDoseDaysBefore": 7,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G28_VITAMIN": {
    "kind": "stop",
@@ -2073,7 +2073,7 @@
    "text": "Take your last dose 7 days before surgery, then take no more until after surgery. Ring the rooms before the day of surgery to tell them you take this medicine. If you have taken it in the last 7 days before surgery, stop now and ring the rooms today, because it can affect your blood pressure during the anaesthetic. Start again only when you are eating and drinking normally and your prescriber agrees.",
    "html": "Take your last dose 7 days before surgery, then take no more until after surgery. Ring the rooms before the day of surgery to tell them you take this medicine. If you have taken it in the last 7 days before surgery, stop now and ring the rooms today, because it can affect your blood pressure during the anaesthetic. Start again only when you are eating and drinking normally and your prescriber agrees.",
    "lastDoseDaysBefore": 7,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G29_PORPHYRIA": {
    "kind": "ask",
@@ -2108,7 +2108,7 @@
    "text": "Take your under-the-tongue allergy treatment as usual up to and including the day before surgery. Do not take it on the day of surgery. If your surgery is in your mouth, teeth or throat, ring the clinic that prescribes it as soon as you have a surgery date, and do not restart until they say so. After any other surgery, start again the next day, unless your mouth or throat is sore. If you miss several days, ask that clinic how to restart.",
    "html": "Take your under-the-tongue allergy treatment as usual up to and including the day before surgery. Do not take it on the day of surgery. If your surgery is in your mouth, teeth or throat, ring the clinic that prescribes it as soon as you have a surgery date, and do not restart until they say so. After any other surgery, start again the next day, unless your mouth or throat is sore. If you miss several days, ask that clinic how to restart.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "G30_CPAP": {
    "kind": "continue",
@@ -2192,7 +2192,7 @@
    "text": "Take your last dose the day before surgery, none on the day, and restart the next day if eating. From 24 hours before you arrive at hospital, have no food, only clear fluids. From 6 hours before, only water (up to 200 ml an hour), and nothing from 2 hours before. If you also take insulin or a tablet such as gliclazide that can cause low sugar, ring the rooms for a plan before your clear-fluid day. If your sugar is under 4 or feels low, have clear apple juice or glucose at once, even while fasting, then tell the hospital.",
    "html": "Take your last dose the day before surgery, none on the day, and restart the next day if eating. From 24 hours before you arrive at hospital, have no food, only clear fluids. From 6 hours before, only water (up to 200 ml an hour), and nothing from 2 hours before. If you also take insulin or a tablet such as gliclazide that can cause low sugar, ring the rooms for a plan before your clear-fluid day. If your sugar is under 4 or feels low, have clear apple juice or glucose at once, even while fasting, then tell the hospital.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "INJECTION_KEEP": {
    "kind": "continue",
@@ -2234,28 +2234,28 @@
    "text": "Take your last dose 3 days before surgery, even if you take it for your heart or kidneys, then none until after surgery. Ring the rooms if you take any in that time, or before you start a diet of shakes. For a gastroscopy alone, with normal meals the day before, skip it on the day only. Start again when you are eating normally, at least 2 days after a big operation. If you vomit, have tummy pain or are breathless, get emergency care and say you take this, even with normal blood sugar.",
    "html": "Take your last dose 3 days before surgery, even if you take it for your heart or kidneys, then none until after surgery. Ring the rooms if you take any in that time, or before you start a diet of shakes. For a gastroscopy alone, with normal meals the day before, skip it on the day only. Start again when you are eating normally, at least 2 days after a big operation. If you vomit, have tummy pain or are breathless, get emergency care and say you take this, even with normal blood sugar.",
    "lastDoseDaysBefore": 3,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "SKIP_DAY": {
    "kind": "stop",
    "text": "Take or use this as usual up to and including the day before surgery. Do not take or use it on the day of surgery. Start again the day after surgery, unless you have been told something different.",
    "html": "Take or use this as usual up to and including the day before surgery. Do not take or use it on the day of surgery. Start again the day after surgery, unless you have been told something different.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "SKIP_DAY_FLUID": {
    "kind": "stop",
    "text": "Take this as usual up to and including the day before surgery. Do not take it on the day of surgery. If bowel preparation, vomiting or diarrhoea makes you dizzy or faint, or you cannot drink normally, ring the rooms before your next dose. Start again the day after surgery if you are drinking normally and do not feel faint. If you are not ready to start again that day, ring the rooms.",
    "html": "Take this as usual up to and including the day before surgery. Do not take it on the day of surgery. If bowel preparation, vomiting or diarrhoea makes you dizzy or faint, or you cannot drink normally, ring the rooms before your next dose. Start again the day after surgery if you are drinking normally and do not feel faint. If you are not ready to start again that day, ring the rooms.",
    "lastDoseDaysBefore": 1,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "STOP7": {
    "kind": "stop",
    "text": "Take your last dose 7 days before surgery. If your surgery is sooner than that, stop today and tell your anaesthetist. Start again when you are eating and drinking normally and any wound is healing.",
    "html": "Take your last dose 7 days before surgery. If your surgery is sooner than that, stop today and tell your anaesthetist. Start again when you are eating and drinking normally and any wound is healing.",
    "lastDoseDaysBefore": 7,
-   "dateLabel": "Last dose"
+   "dateLabel": "Last dose before surgery"
   },
   "TELL": {
    "kind": "continue",
@@ -2319,7 +2319,7 @@
    "rule": "CANCER_TEAM"
   },
   {
-   "generic": "abiraterone (taken with prednisolone or prednisone)",
+   "generic": "abiraterone (you also take prednisolone or prednisone)",
    "brands": [
     "Zytiga",
     "Zyron",
@@ -3056,7 +3056,8 @@
     "Lincocin",
     "Targocid",
     "Invanz",
-    "Vancocin CP"
+    "Vancocin CP",
+    "Flubiclox"
    ],
    "rule": "ASK_SPECIALIST"
   },
@@ -3217,7 +3218,8 @@
   {
    "generic": "artemether with lumefantrine",
    "brands": [
-    "Riamet"
+    "Riamet",
+    "Coartem"
    ],
    "rule": "G24_INFECTION_TELL"
   },
@@ -3398,7 +3400,7 @@
     "Donnatab",
     "Donnalix"
    ],
-   "rule": "CONTINUE"
+   "rule": "TELL"
   },
   {
    "generic": "auranofin (gold tablets)",
@@ -3820,7 +3822,7 @@
   {
    "generic": "bevacizumab (drip, for cancer)",
    "brands": [
-    "Avastin drip",
+    "Avastin",
     "Mvasi",
     "Zirabev",
     "Abevmy",
@@ -4536,7 +4538,9 @@
    "brands": [
     "Tiger Balm",
     "Tiger Balm White",
-    "Tiger Balm Oil"
+    "Tiger Balm Oil",
+    "Vicks VapoRub",
+    "Vapour Rub (Medix)"
    ],
    "rule": "G15_HEAT"
   },
@@ -4553,6 +4557,14 @@
     "Ilaris"
    ],
    "rule": "ASK_SPECIALIST"
+  },
+  {
+   "generic": "cancer immunotherapy (if you do not know the name)",
+   "brands": [
+    "immunotherapy for cancer",
+    "checkpoint inhibitor"
+   ],
+   "rule": "G22_IMMUNO"
   },
   {
    "generic": "candesartan",
@@ -4861,6 +4873,13 @@
    "generic": "cetuximab",
    "brands": [
     "Erbitux"
+   ],
+   "rule": "CANCER_TEAM"
+  },
+  {
+   "generic": "chemotherapy or other cancer treatment (if you do not know the name)",
+   "brands": [
+    "chemo"
    ],
    "rule": "CANCER_TEAM"
   },
@@ -5417,7 +5436,9 @@
    "generic": "combined pill (any brand; combined oral contraceptive)",
    "brands": [
     "the pill",
-    "combined pill"
+    "combined pill",
+    "contraceptive pill",
+    "contraception"
    ],
    "rule": "G09_COMBINED_PILL"
   },
@@ -5821,6 +5842,13 @@
     "Dapsomed"
    ],
    "rule": "TELL"
+  },
+  {
+   "generic": "dapsone gel (skin)",
+   "brands": [
+    "Aczone"
+   ],
+   "rule": "TOPICAL"
   },
   {
    "generic": "daratumumab",
@@ -6284,6 +6312,13 @@
    "rule": "G29_PHENTERMINE"
   },
   {
+   "generic": "difelikefalin (injection for itch, given with dialysis)",
+   "brands": [
+    "Korsuva"
+   ],
+   "rule": "G20_DIALYSIS"
+  },
+  {
    "generic": "digoxin",
    "brands": [
     "Lanoxin",
@@ -6498,7 +6533,7 @@
     "Aridon ODT",
     "Aridon APN"
    ],
-   "rule": "TELL"
+   "rule": "NEVER_MISS_TELL"
   },
   {
    "generic": "dong quai",
@@ -7076,7 +7111,7 @@
    "rule": "SKIP_DAY_FLUID"
   },
   {
-   "generic": "epoetin alfa",
+   "generic": "epoetin alfa (erythropoietin)",
    "brands": [
     "Eprex",
     "EPO"
@@ -7638,7 +7673,8 @@
   {
    "generic": "feverfew",
    "brands": [
-    "Tanacetum parthenium"
+    "Tanacetum parthenium",
+    "Crampeze Forte"
    ],
    "rule": "STOP7"
   },
@@ -7799,7 +7835,6 @@
    "generic": "flucloxacillin (floxacillin) capsules",
    "brands": [
     "Flopen",
-    "Flubiclox",
     "Staphlex",
     "Staphylex"
    ],
@@ -8725,6 +8760,13 @@
    "rule": "G20_DIALYSIS"
   },
   {
+   "generic": "haemophilia, von Willebrand or other bleeding disorder treatment (if you do not know the name)",
+   "brands": [
+    "clotting factor"
+   ],
+   "rule": "G04_BLEEDING"
+  },
+  {
    "generic": "haemorrhoid ointments and suppositories (cinchocaine, hydrocortisone, prednisolone, zinc oxide)",
    "brands": [
     "Proctosedyl",
@@ -9271,6 +9313,7 @@
   {
    "generic": "insulin aspart with insulin aspart protamine (premixed insulin)",
    "brands": [
+    "NovoMix",
     "NovoMix 30",
     "NovoMix 50"
    ],
@@ -9509,7 +9552,8 @@
     "ferrous bisglycinate",
     "Ferrogen",
     "Incremin",
-    "Ferropods"
+    "Ferropods",
+    "Floradix"
    ],
    "rule": "G28_IRON"
   },
@@ -10199,6 +10243,14 @@
    "rule": "CONTINUE"
   },
   {
+   "generic": "lidocaine (lignocaine) + prilocaine (numbing cream)",
+   "brands": [
+    "Emla",
+    "Numit"
+   ],
+   "rule": "C2_LIDOCAINE_PRILOCAINE"
+  },
+  {
    "generic": "lidocaine (lignocaine) patch",
    "brands": [
     "Versatis",
@@ -10207,14 +10259,23 @@
    "rule": "G13_SKIN_OFF"
   },
   {
-   "generic": "lidocaine (numbing cream used before needles)",
+   "generic": "lidocaine (lignocaine) with antiseptic (skin cream, gel or spray for burns and bites)",
+   "brands": [
+    "Soov",
+    "Soov Bite",
+    "Soov Burn"
+   ],
+   "rule": "TOPICAL"
+  },
+  {
+   "generic": "lidocaine (lignocaine; numbing cream used before needles)",
    "brands": [
     "LMX 4"
    ],
    "rule": "C2_LIDOCAINE_PRILOCAINE"
   },
   {
-   "generic": "lidocaine (skin, mouth or genital gel, cream, spray or liquid)",
+   "generic": "lidocaine (lignocaine; skin, mouth or genital gel, cream, spray or liquid)",
    "brands": [
     "Xylocaine Viscous",
     "Mucosoothe",
@@ -10227,23 +10288,6 @@
     "Instillagel"
    ],
    "rule": "C2_LIDOCAINE"
-  },
-  {
-   "generic": "lidocaine + prilocaine (numbing cream)",
-   "brands": [
-    "Emla",
-    "Numit"
-   ],
-   "rule": "C2_LIDOCAINE_PRILOCAINE"
-  },
-  {
-   "generic": "lidocaine with antiseptic (skin cream, gel or spray for burns and bites)",
-   "brands": [
-    "Soov",
-    "Soov Bite",
-    "Soov Burn"
-   ],
-   "rule": "TOPICAL"
   },
   {
    "generic": "lifitegrast",
@@ -10331,7 +10375,7 @@
    "rule": "GLP1"
   },
   {
-   "generic": "lisdexamfetamine",
+   "generic": "lisdexamfetamine (lisdexamphetamine)",
    "brands": [
     "Vyvanse",
     "Actavanz"
@@ -10803,7 +10847,7 @@
     "Provera",
     "Ralovera"
    ],
-   "rule": "CONTINUE"
+   "rule": "G09_HRT_ORAL"
   },
   {
    "generic": "mefenamic acid",
@@ -11028,7 +11072,7 @@
    "rule": "CANCER_TEAM"
   },
   {
-   "generic": "methotrexate (once a week, for arthritis, skin or bowel disease)",
+   "generic": "methotrexate (once a week)",
    "brands": [
     "Methoblastin",
     "Trexject",
@@ -11304,7 +11348,9 @@
   {
    "generic": "mini-pill (any brand; progestogen-only pill)",
    "brands": [
-    "POP"
+    "POP",
+    "mini pill",
+    "contraceptive pill (mini-pill)"
    ],
    "rule": "G09_MINI_PILL"
   },
@@ -11600,6 +11646,7 @@
   {
    "generic": "mycophenolate mofetil",
    "brands": [
+    "mycophenolate",
     "CellCept",
     "Ceptolate",
     "Mofit",
@@ -11844,6 +11891,7 @@
   {
    "generic": "neutral insulin with isophane insulin (premixed insulin)",
    "brands": [
+    "Mixtard",
     "Humulin 30/70",
     "Mixtard 30/70",
     "Mixtard 50/50"
@@ -11960,7 +12008,8 @@
   {
    "generic": "nintedanib",
    "brands": [
-    "Ofev"
+    "Ofev",
+    "Vargatef"
    ],
    "rule": "G22_BLEED_HEAL"
   },
@@ -12550,7 +12599,17 @@
     "inositol",
     "L-theanine",
     "propolis",
-    "royal jelly"
+    "royal jelly",
+    "apple cider vinegar",
+    "aloe vera",
+    "astaxanthin",
+    "celery seed",
+    "chamomile",
+    "cinnamon capsules",
+    "DHEA tablets",
+    "elderberry",
+    "hemp seed oil",
+    "L-lysine"
    ],
    "rule": "STOP7"
   },
@@ -12863,7 +12922,8 @@
     "Hedanol",
     "Lemsip Max Cold and Flu",
     "Paralgin",
-    "Paramyl"
+    "Paramyl",
+    "Tylenol"
    ],
    "rule": "G15_PARACETAMOL"
   },
@@ -13430,6 +13490,13 @@
    "rule": "G15_COLD_FLU"
   },
   {
+   "generic": "phenylephrine with chlorhexidine nose cream",
+   "brands": [
+    "Nasalate"
+   ],
+   "rule": "G15_NOSE_DECONGESTANT"
+  },
+  {
    "generic": "phenytoin",
    "brands": [
     "Dilantin",
@@ -13447,6 +13514,14 @@
     "Duro-Tuss Dry Cough Liquid plus Nasal Decongestant"
    ],
    "rule": "G15_PHOLCODINE"
+  },
+  {
+   "generic": "phosphate (effervescent phosphorus tablets)",
+   "brands": [
+    "Phosphate Phebra",
+    "Phosphate Sandoz"
+   ],
+   "rule": "ASKROOMS"
   },
   {
    "generic": "pilocarpine (eye drops)",
@@ -13724,7 +13799,8 @@
     "Solone",
     "Predsolone",
     "Redipred",
-    "Predmix"
+    "Predmix",
+    "steroid tablets"
    ],
    "rule": "G07_STEROID"
   },
@@ -14705,6 +14781,7 @@
   {
    "generic": "salbutamol, also called albuterol (inhaler or nebuliser)",
    "brands": [
+    "Ventolin",
     "Ventolin Inhaler",
     "Ventolin Nebules",
     "Asmol",
@@ -15126,6 +15203,13 @@
    "rule": "CONTINUE"
   },
   {
+   "generic": "sodium chloride tablets (salt tablets)",
+   "brands": [
+    "Salt (Toppin)"
+   ],
+   "rule": "ASKROOMS"
+  },
+  {
    "generic": "sodium cromoglicate, also called cromoglycate (inhaler)",
    "brands": [
     "Intal"
@@ -15362,7 +15446,9 @@
    "generic": "St John's wort",
    "brands": [
     "Hypericum",
-    "Hypericum perforatum"
+    "Hypericum perforatum",
+    "St Johns wort",
+    "St John’s wort"
    ],
    "rule": "G27_MOOD_HERB"
   },
@@ -16039,7 +16125,8 @@
   {
    "generic": "tirzepatide",
    "brands": [
-    "Mounjaro"
+    "Mounjaro",
+    "Zepbound"
    ],
    "rule": "GLP1"
   },
@@ -16369,7 +16456,9 @@
    "generic": "triamcinolone injection (cortisone shot)",
    "brands": [
     "Kenacort-A10",
-    "Kenacort-A40"
+    "Kenacort-A40",
+    "cortisone injection",
+    "steroid injection"
    ],
    "rule": "G07_STEROID_INJECTION"
   },
@@ -16813,6 +16902,7 @@
   {
    "generic": "venlafaxine",
    "brands": [
+    "Effexor",
     "Efexor",
     "Efexor-XR",
     "Enlafax-XR",
@@ -17057,7 +17147,7 @@
    "brands": [
     "Brintellix"
    ],
-   "rule": "TELL"
+   "rule": "NEVER_MISS_TELL"
   },
   {
    "generic": "vosoritide",
@@ -17199,6 +17289,15 @@
    "rule": "SKIP_DAY"
   },
   {
+   "generic": "zinc oxide barrier and nappy creams",
+   "brands": [
+    "Sudocrem",
+    "zinc and castor oil cream",
+    "Silic 15"
+   ],
+   "rule": "G26_BARE_SKIN"
+  },
+  {
    "generic": "ziprasidone",
    "brands": [
     "Zeldox",
@@ -17301,9 +17400,9 @@
  },
  "insulin": {
   "type1": {
-   "meal": "Take mealtime insulin only when you eat, not for meals you miss. If you are allowed an early light breakfast before afternoon surgery, take half your usual breakfast dose with it. With type 1 diabetes, never stop your background (long-acting) insulin or your pump, which have their own instructions. If you have a written plan for high readings, you can still follow it. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
-   "premix": "Ring the rooms at least a week before surgery, or today if it is sooner, for your insulin plan. With type 1 diabetes, never go without insulin. If you take an evening dose, the usual plan is 80% of it the evening before surgery, or less on a clear-fluid day. On the morning of surgery, do not take your full dose; follow your plan, or ring the hospital when you wake if you have none. If your blood glucose is under 4, have clear apple juice or glucose, even while fasting, then ring the hospital.",
-   "pump": "Do not stop, suspend or take off your insulin pump. Keep your usual background (basal) rate unless your diabetes team lowers it, and take no mealtime doses while fasting. Ring the rooms and your diabetes team now for a plan, including any clear-fluid day, automatic mode or recent lows. Change your set or pod 24 hours before surgery, away from your operation. If your pump fails, use back-up insulin straight away and ring the hospital. If your blood glucose is under 4, have clear apple juice or glucose, even while fasting, then ring the hospital.",
+   "meal": "Take mealtime insulin only when you eat, not for meals you miss. If you are allowed an early light breakfast before afternoon surgery, take half your usual breakfast dose with it. With type 1 diabetes, never stop your background (long-acting) insulin or your pump, which have their own instructions. If you have a written plan for high readings, you can still follow it. On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
+   "premix": "Ring the rooms at least a week before surgery, or today if it is sooner, for your insulin plan. With type 1 diabetes, never go without insulin. If you take an evening dose, the usual plan is 80% of it the evening before surgery, or less on a clear-fluid day. On the morning of surgery, do not take your full dose; follow your plan, or ring the hospital when you wake if you have none. On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
+   "pump": "Do not stop, suspend or take off your insulin pump. Keep your usual background (basal) rate unless your diabetes team lowers it, and take no mealtime doses while fasting. Ring the rooms and your diabetes team now for a plan, including any clear-fluid day, automatic mode or recent lows. Change your set or pod 24 hours before surgery, away from your operation. If your pump fails, use back-up insulin straight away and ring the hospital. On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
    "longActing": {
     "am": "On the morning of surgery, take 80% of your usual long-acting insulin dose (for example, 16 units if you usually take 20). With type 1 diabetes, never stop your long-acting insulin, even while fasting. Ring the rooms now to check your plan, and your dose for any clear-fluid day (like bowel preparation). On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
     "pm": "The evening before surgery, take 80% of your usual long-acting insulin dose (for example, 16 units if you usually take 20). With type 1 diabetes, never stop your long-acting insulin, even while fasting. Ring the rooms now to check your plan, and your dose for any clear-fluid day (like bowel preparation). On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
@@ -17317,8 +17416,8 @@
   },
   "type2": {
    "meal": "Take mealtime insulin only when you eat, not for meals you miss. If you are allowed an early light breakfast before afternoon surgery, take half your usual breakfast dose with it. Do not stop any background (long-acting) insulin or pump, which have their own instructions. On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
-   "premix": "The evening before surgery, take 80% of your usual evening premixed dose. On a clear-fluid day before surgery (bowel preparation or GLP-1 medicine fasting), take half of each dose, and ring the rooms first. On the day of surgery, take no premixed insulin while fasting. If surgery is after 1 pm and you are allowed a light breakfast, take half your usual morning dose with it. Check your blood glucose hourly on the day of surgery, and if it is under 4 have clear apple juice or glucose. Before going home, ask when to restart.",
-   "pump": "Do not stop, suspend or take off your insulin pump. Keep your usual background (basal) rate unless your diabetes team lowers it, and take no mealtime doses while fasting. Ring the rooms and your diabetes team now for a plan, including any clear-fluid day, automatic mode or recent lows. Change your set or pod 24 hours before surgery, away from your operation. If your pump fails, use back-up insulin straight away and ring the hospital. If your blood glucose is under 4, have clear apple juice or glucose, even while fasting, then ring the hospital.",
+   "premix": "The evening before surgery, take 80% of your usual evening premixed dose. On a clear-fluid day before surgery (bowel preparation or GLP-1 medicine fasting), take half of each dose, and ring the rooms first. On the day of surgery, take no premixed insulin while fasting. If surgery is after 1 pm and you are allowed a light breakfast, take half your usual morning dose with it. On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital. Before going home, ask when to restart.",
+   "pump": "Do not stop, suspend or take off your insulin pump. Keep your usual background (basal) rate unless your diabetes team lowers it, and take no mealtime doses while fasting. Ring the rooms and your diabetes team now for a plan, including any clear-fluid day, automatic mode or recent lows. Change your set or pod 24 hours before surgery, away from your operation. If your pump fails, use back-up insulin straight away and ring the hospital. On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
    "longActing": {
     "am": "On the morning of surgery, take 80% of your usual long-acting insulin dose (for example, 16 units if you usually take 20). On a clear-fluid day before surgery (such as bowel preparation or GLP-1 medicine fasting), take half your usual dose. Ring the rooms for a plan before any clear-fluid day. On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
     "pm": "The evening before surgery, take 80% of your usual long-acting insulin dose (for example, 16 units if you usually take 20). If that is a clear-fluid day (such as bowel preparation or GLP-1 medicine fasting), take half instead. Ring the rooms for a plan before any clear-fluid day. On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
@@ -17333,8 +17432,8 @@
   "type1Note": "If you have type 1 diabetes, never stop all of your insulin, even when you are not eating. Ring the rooms as soon as you have a surgery date. If your blood glucose is above 15 before surgery, or you are vomiting, check your ketones if you can and ring the hospital straight away. If you are vomiting and cannot reach anyone, go to an emergency department. If you take insulin, do not drive yourself to hospital on the day of surgery.",
   "byType": {
    "meal": "Take mealtime insulin only when you eat, not for meals you miss. If you are allowed an early light breakfast before afternoon surgery, take half your usual breakfast dose with it. Do not stop any background (long-acting) insulin or pump, which have their own instructions. On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital.",
-   "premix": "The evening before surgery, take 80% of your usual evening premixed dose. On a clear-fluid day before surgery (bowel preparation or GLP-1 medicine fasting), take half of each dose, and ring the rooms first. On the day of surgery, take no premixed insulin while fasting. If surgery is after 1 pm and you are allowed a light breakfast, take half your usual morning dose with it. Check your blood glucose hourly on the day of surgery, and if it is under 4 have clear apple juice or glucose. Before going home, ask when to restart.",
-   "pump": "Do not stop, suspend or take off your insulin pump. Keep your usual background (basal) rate unless your diabetes team lowers it, and take no mealtime doses while fasting. Ring the rooms and your diabetes team now for a plan, including any clear-fluid day, automatic mode or recent lows. Change your set or pod 24 hours before surgery, away from your operation. If your pump fails, use back-up insulin straight away and ring the hospital. If your blood glucose is under 4, have clear apple juice or glucose, even while fasting, then ring the hospital."
+   "premix": "Never stop all of your insulin on your own. The dose before surgery depends on your type of diabetes and your type of insulin. Use the full medicine planner, which asks which insulin you use, or ring the rooms.",
+   "pump": "Do not stop, suspend or take off your insulin pump. Keep your usual background (basal) rate unless your diabetes team lowers it, and take no mealtime doses while fasting. Ring the rooms and your diabetes team now for a plan, including any clear-fluid day, automatic mode or recent lows. Change your set or pod 24 hours before surgery, away from your operation. If your pump fails, use back-up insulin straight away and ring the hospital. On the day of surgery, check your blood glucose when you wake, then hourly until you arrive. If your blood glucose is under 4, or you feel low, have clear apple juice or glucose, even while fasting, then ring the hospital."
   },
   "basalOrIntermediateByTiming": {
    "am": "Never stop all of your insulin on your own. The dose before surgery depends on your type of diabetes and your type of insulin. Use the full medicine planner, which asks which insulin you use, or ring the rooms.",

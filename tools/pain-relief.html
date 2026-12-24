@@ -66,6 +66,7 @@
   .tag{font-size:12px;font-weight:600;background:var(--teal-l);color:var(--teal-d);padding:4px 11px;border-radius:20px}
   .tag.grey{background:#f0e9e1;color:var(--muted)}
   .plan-meta{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+  @media(max-width:720px){.panel{padding:16px 14px}.panel .panel{padding:0;border:0;box-shadow:none}.sched th,.sched td{padding:8px 6px;overflow-wrap:break-word}.timecol{white-space:normal;width:58px}}
   @media print{.proto-banner,.backbar,.noprint{display:none !important}body{background:#fff}}
 </style>
 <!-- Google tag (gtag.js) -->
@@ -148,7 +149,7 @@
         <div class="alert warn" id="dehydbox"><h4><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg> Dehydrated? Stop the anti-inflammatory</h4>If you are vomiting, have diarrhoea or are not drinking enough, <b>stop the anti-inflammatory</b> until you are well again.</div>
         <div class="alert info"><h4><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> This is your personal plan</h4>It was prescribed for you and your operation. <b>Do not share your medicines or this plan with anyone else.</b></div>
         <div class="alert info"><h4><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg> Don't double up</h4>Take only what is listed, at the times listed. Never exceed the maximum on your prescription label. <span id="dblnsaid">Do not take any other anti-inflammatory medicine, such as ibuprofen (Nurofen) or diclofenac (Voltaren), on top of the one in your plan.</span> <span id="dblparac">Panadol Osteo is paracetamol - do not take any other medicine containing paracetamol on top of your plan.</span></div>
-        <div class="alert warn"><h4><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg> Strong medicines and driving</h4><b>Do not drive</b> or operate machinery while taking any strong (opioid) pain medicine. That means slow-release tablets as well as top-ups: tapentadol (Palexia), Targin, oxycodone (Endone), tramadol and buprenorphine. <b>Do not drink alcohol</b> while taking a strong pain medicine, because together they can slow or stop your breathing. Sleeping tablets and calming tablets, such as temazepam or diazepam, carry the same risk: ring the rooms or ask your pharmacist before taking one with a strong pain medicine, but if you take one every day, do not stop it suddenly. If you have a CPAP machine, use it every time you sleep.</div>
+        <div class="alert warn"><h4><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg> Strong medicines and driving</h4><b>Do not drive</b> or operate machinery while taking any strong (opioid) pain medicine. That means slow-release tablets as well as top-ups: tapentadol (Palexia), Targin, oxycodone (Endone), tramadol and buprenorphine. <b>Do not drink alcohol</b> while taking a strong pain medicine, because together they can slow or stop your breathing. Sleeping tablets and calming tablets, such as temazepam or diazepam, carry the same risk: ring the rooms or ask your pharmacist before taking one with a strong pain medicine, but if you take one every day, do not stop it suddenly. If you are very sleepy or confused, do not take any more strong pain medicine and get medical advice straight away. If a person taking strong pain medicine is hard to wake or breathing very slowly, call 000. If you have a CPAP machine, use it every time you sleep.</div>
       </div>
     </div>
 
@@ -222,13 +223,13 @@ function checksHtml(p){
     (n==='etoricoxib'?'<li>high blood pressure that is not well controlled</li>':'')+
     '<li>asthma made worse by aspirin or an anti-inflammatory, or an allergy to one</li>'+
     (n==='celecoxib'?'<li>an allergy to sulfonamide (sulfa) medicines</li>':'')+
-    '<li>a blood thinner, lithium, or a transplant medicine such as ciclosporin or tacrolimus</li></ul>';
+    '<li>a blood thinner, lithium, methotrexate, a water tablet, or a transplant medicine such as ciclosporin or tacrolimus</li><li>a bleeding disorder, such as haemophilia or von Willebrand disease</li></ul>';
   if(strong!=='oxycodone'){var st=strong==='tramadol'?'tramadol (Tramal)':'tapentadol (Palexia)';
-    out+='<p><b>'+strong.charAt(0).toUpperCase()+strong.slice(1)+':</b> do not '+(teen?'give ':'take ')+st+' if '+takes+' an MAOI antidepressant such as Nardil or Parnate, or stopped one in the last 2 weeks. Ring the rooms before the first dose of '+strong+' if '+takes+' any other antidepressant or a Parkinson\'s medicine, or '+(teen?'has':'have')+' ever had a fit (seizure).'+(teen?' Tramadol must not be given to a child under 12.':'')+'</p>';}
-  out+='<p><b>Naltrexone (also in Contrave)</b> blocks strong pain medicines. Do not start naltrexone or Contrave again while taking a strong pain medicine, or until the prescriber says it is safe.</p>';
-  if(srName)out+='<p><b>Slow-release tablets:</b> swallow '+srName+' whole. Crushing or chewing '+srName+' can release a dangerous amount at once.'+
+    out+='<p><b>'+strong.charAt(0).toUpperCase()+strong.slice(1)+':</b> do not '+(teen?'give ':'take ')+st+' if '+takes+' an MAOI antidepressant such as Nardil, Parnate or moclobemide (Aurorix), or stopped Nardil or Parnate in the last 2 weeks. Ring the rooms before the first dose of '+strong+' if '+takes+' any other antidepressant or a Parkinson\'s medicine, or '+(teen?'has':'have')+' ever had a fit (seizure).'+(teen?' Tramadol must not be given to a child under 12.':'')+'</p>';}
+  out+='<p><b>Naltrexone (also in Contrave)</b> blocks strong pain medicines. If '+(teen?'your teenager has':'you have')+' taken naltrexone or Contrave in the last 3 days, or '+(teen?'has':'have')+' a naltrexone implant or injection, ring the rooms before the first dose of strong pain medicine. Do not start naltrexone or Contrave again until all strong pain medicine has finished and the prescriber says it is safe.</p>';
+  if(srName)out+='<p><b>Slow-release tablets:</b> swallow '+srName+' whole. Crushing or chewing '+srName+' can release a dangerous amount at once. If you took a strong pain medicine every day before surgery, do not stop it suddenly: ring the rooms for your own plan.'+
     (p.sr&&/^(100|200|10\/5)$/.test(p.sr.dose)?' Do not stop '+srName+' suddenly after taking it for 2 weeks: follow the wean plan below.':'')+'</p>';
-  if(joint)out+='<p><b>Pregabalin</b> can make you sleepier when taken with a strong pain medicine. If you are very drowsy, do not take the next dose of pregabalin or strong pain medicine, and get medical advice straight away.</p>';
+  if(joint)out+='<p><b>Pregabalin</b> can make you sleepier when taken with a strong pain medicine. If you are very drowsy, do not take the next dose of pregabalin or strong pain medicine, and get medical advice straight away. If you took pregabalin every day before surgery, do not stop it suddenly.</p>';
   return '<div class="alert warn" id="checkbox" style="margin-bottom:20px"><h4>Check this before the first dose</h4>'+out+
     '<p>The rooms are on <a href="tel:0862676200">(08) 6267 6200</a> in business hours. If the rooms are closed, ask your pharmacist or your hospital ward before the first dose.</p></div>';
 }
@@ -292,7 +293,7 @@ function fullBody(p){
   var amRows=4+(at8am?1:0);
   t1+='<tr><td class="timecol" rowspan="'+amRows+'">8 am</td><td class="med">Panadol Osteo<span class="dose">two 665 mg</span></td><td class="note">Take regularly while you have pain.</td></tr>';
   if(at8am) t1+='<tr><td class="med">'+n.name+'<span class="dose">'+n.dose+'</span></td><td class="note">'+(dn?'Anti-inflammatory. Most patients take it for the first 3 to 5 days. Some are prescribed a 6-week course - after day 5 the dose drops to 100 mg, once or twice a day. Follow your discharge script. Stop if you become dehydrated.':(isEto?'Anti-inflammatory. Take it for up to 8 days, then stop. Stop earlier if your pain has settled or you become dehydrated.':'Anti-inflammatory. Stop if dehydrated.'))+'</td></tr>';
-  t1+='<tr><td class="med"><span class="pill">S8</span> '+s.full+(s.dose?'<span class="dose">'+s.dose+' - twice a day (8 am and 8 pm)</span>':'')+'</td><td class="note">Strong slow-release baseline. Take regularly while you need it.</td></tr>'+
+  t1+='<tr><td class="med"><span class="pill">S8</span> '+s.full+(s.dose?'<span class="dose">'+s.dose+' - twice a day (8 am and 8 pm)</span>':'')+'</td><td class="note">Strong slow-release baseline. '+(longWean?'Take it twice a day for the first 2 weeks, then follow the wean plan below.':'<b>Take it for 1 week only, then stop.</b>')+'</td></tr>'+
     '<tr><td class="med">Coloxyl + Senna / Movicol</td><td class="note">Laxatives; usually stop by ~day 10.</td></tr>'+
     '<tr><td class="med">Vitamin C 1 g</td><td class="note">Helps healing.</td></tr>'+
     '<tr><td class="timecol">2 pm</td><td class="med">Panadol Osteo (two 665 mg)</td><td class="note">Take regularly while you have pain.</td></tr>';
@@ -305,7 +306,7 @@ function fullBody(p){
   var topupLate='<tr class="topup-row"><td class="timecol">As needed</td><td class="med"><span class="pill">S8</span> '+s.topup+'<span class="dose">or an alternative as prescribed</span></td>'+
     '<td class="note">Still available if you need it - most people need it only occasionally by now, for example after physiotherapy or a big day. Same rules: wait at least 4 hours between doses, no more than 6 doses in 24 hours, do not drive.</td></tr>';
   var srT2=longWean
-    ? row('8 am &amp; 8 pm','<span class="pill">S8</span> '+s.full,s.dose,'<b>Begin to wean</b> - follow the week-by-week wean plan below.')
+    ? row('Wean plan','<span class="pill">S8</span> '+s.full,'dose changes each week','<b>Begin to wean</b> - follow the week-by-week wean plan below for the dose and time.')
     : row('-','<span class="pill">S8</span> '+s.full,'','The 1-week course is complete - you should now have stopped this medicine. Return any unused tablets to a pharmacy.');
   var t2=row('8 am, 2 pm, 8 pm','Panadol Osteo','two 665 mg','Continue regularly while you have pain.')
     +(!hasN?'':dn?row(nT,n.name,'100 mg','A 3 to 5 day course has finished by now. If you were prescribed the 6-week course, continue - 100 mg once or twice a day, as on your script.'):(isEto?row('-',n.name,'','The 8-day etoricoxib course is complete - you should now have stopped it.'):row(nT,n.name,n.dose,'Continue the anti-inflammatory. Stop if dehydrated.')))
@@ -315,7 +316,7 @@ function fullBody(p){
   var t3=row('8 am, 2 pm, 8 pm','Panadol Osteo','two 665 mg','Continue while you have pain.')
     +(!hasN?'':dn?row(nT,n.name,'100 mg','Only if you are on the 6-week course: continue to the end of week 6. Stop if you become dehydrated.'):(isEto?'':row(nT,n.name,n.dose,'Continue while you need it. Stop if dehydrated.')))
     +row('8 am','Vitamin C','1 g','Continue - part of the 6-week course.')
-    +(longWean?row('8 am &amp; 8 pm','<span class="pill">S8</span> '+s.full,'','<b>Keep weaning</b> - follow the wean plan below. Aim to be off it by around week 5 to 6.'):'')+topupRow;
+    +(longWean?row('Wean plan','<span class="pill">S8</span> '+s.full,'','<b>Finish weaning</b> - follow the wean plan below. If you have already stopped, do not start again. Aim to be off it by around week 5 to 6.'):'')+topupRow;
   var t4=row('8 am, 2 pm, 8 pm','Panadol Osteo','two 665 mg','Stop if able - use only on days you need it.')
     +(!hasN?'':dn?row(nT,n.name,'','If you were on the 6-week course, it is now complete - stop.'):(isEto?'':row(nT,n.name,n.dose,'6-week course complete - stop.')))
     +row('8 am','Vitamin C','1 g','6-week course complete - stop.')
@@ -329,7 +330,7 @@ function fullBody(p){
       '<p class="hint">'+(longWean?'Aim to be off the slow-release medicine by around week 5 to 6. If you are still needing it, talk to your GP or your surgeon at your follow-up.':'The slow-release medicine is a short course - 1 week from discharge. If you feel you still need it beyond that, talk to your GP or your surgeon.')+'</p></div>';
   } else {
     weanPanel='<div class="panel"><h3>Reducing your slow-release medicine ('+weanTitle+')</h3>'+
-      '<p class="note">Choose the dose you were taking when you left hospital to see your week-by-week plan. Reduce the daytime dose first and keep the night-time dose longest.</p>'+
+      '<p class="note">Choose the dose you were taking when you left hospital to see your plan.</p>'+
       '<label class="field" for="wdose">My tapentadol dose on discharge</label>'+
       '<select id="wdose" style="max-width:320px"><option value="">- Select your dose -</option><option value="50">50 mg twice a day</option><option value="100">100 mg twice a day</option></select>'+
       '<div class="weanbox hidden" id="weanout"></div>'+
@@ -389,7 +390,7 @@ function paedsBody(p){
       '<button data-tab="t4" data-s="42" data-e="">Week 7+<span class="rng"></span></button>'+
     '</div><div id="dateban"></div>'+
     '<div class="tabpane active" id="t1"><table class="sched"><thead><tr><th>Time</th><th>Medicine</th><th>Notes</th></tr></thead><tbody>'+t1+'</tbody></table></div>'+
-    '<div class="tabpane" id="t2"><p class="note" style="margin-top:10px"><b>Weeks 3-4.</b> Most teenagers need less pain relief by now. Continue <b>paracetamol 1 g up to three times a day</b> on days you need it (physio days especially), and <b>ibuprofen lysine 400 mg</b> only when the knee is sore or swollen. Stop the pantoprazole when you stop the anti-inflammatory.</p>'+prnLate+'</div>'+
+    '<div class="tabpane" id="t2"><p class="note" style="margin-top:10px"><b>Weeks 3-4.</b> Most teenagers need less pain relief by now. Continue <b>paracetamol 1 g up to three times a day (only if above 50 kg)</b> on days you need it (physio days especially), and <b>ibuprofen lysine 400 mg</b> only when the knee is sore or swollen. Stop the pantoprazole when you stop the anti-inflammatory.</p>'+prnLate+'</div>'+
     '<div class="tabpane" id="t3"><p class="note" style="margin-top:10px"><b>Weeks 5-6.</b> Simple pain relief only, as needed - usually just paracetamol before physio or after a big day. If you still need ibuprofen most days, or pain is getting worse rather than better, check in with the surgeon or your GP.</p>'+prnLate+'</div>'+
     '<div class="tabpane" id="t4"><p class="note" style="margin-top:10px"><b>Week 7 and beyond.</b> Usually no regular pain relief. Occasional paracetamol around physiotherapy is fine. Any new swelling, fever, or worsening pain deserves a review rather than more tablets.</p>'+prnLate+'</div>'+
     '</div>';
@@ -415,7 +416,7 @@ function renderPlan(){
   var p=PLANS[op.value]; if(!p) return;
   var dp=document.getElementById('dblparac');
   if(dp)dp.textContent=(p.kind==='paeds')?'Do not take any other medicine containing paracetamol on top of your plan - many cold and flu products contain it.':(p.kind==='caesarean')?'Paracetamol is already in your plan - do not take any other medicine containing paracetamol on top of it.':'Panadol Osteo is paracetamol - do not take any other medicine containing paracetamol on top of your plan.';
-  var noN=(p.kind==='simple'||p.kind==='tapsr'||p.kind==='full')&&!p.nsaid, db=document.getElementById('dehydbox'), dn2=document.getElementById('dblnsaid');
+  var noN=((p.kind==='simple'||p.kind==='tapsr'||p.kind==='full')&&!p.nsaid)||(p.kind==='chooser'&&NO_ANTI), db=document.getElementById('dehydbox'), dn2=document.getElementById('dblnsaid');
   if(db)db.style.display=noN?'none':''; if(dn2)dn2.style.display=noN?'none':'';
   document.getElementById('planTitle').textContent='Your pain relief plan - '+p.label;
   document.getElementById('planTag').textContent=p.tag;

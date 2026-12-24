@@ -221,18 +221,18 @@
   function isCombo(n) { return / \+ | with |\//.test(n); }
   /* list: [[generic, brands, rule, entry]]; days(rule) gives how many days before surgery it stops (99 for medicines that need the full planner) */
   function pickMeds(ings, list, days) {
-    var found = [], missing = [];
+    var found = [], missing = [], forms = [];
     ings.forEach(function (ing) {
       var hit = null, i;
       for (i = 0; i < list.length && !hit; i++) if (list[i][0].toLowerCase() === ing) hit = list[i];
       /* one medicine can have several entries (tablets, gel, patch): with no way to tell which, the strictest one is used */
-      if (!hit) list.forEach(function (x) { var n = x[0].toLowerCase(); if (isCombo(n) || (plainName(n) !== ing && n.indexOf(ing + ' ') !== 0)) return; if (!hit || (days(x[2]) || 0) > (days(hit[2]) || 0)) hit = x; });
+      if (!hit) list.forEach(function (x) { var n = x[0].toLowerCase(); if (isCombo(n) || (plainName(n) !== ing && n.indexOf(ing + ' ') !== 0)) return; if (hit && hit[2] !== x[2] && forms.indexOf(ing) < 0) forms.push(ing); if (!hit || (days(x[2]) || 0) > (days(hit[2]) || 0)) hit = x; });
       for (i = 0; i < list.length && !hit; i++) if (ing.indexOf(list[i][0].toLowerCase() + ' ') === 0 || (!isCombo(list[i][0].toLowerCase()) && ing.indexOf(plainName(list[i][0]) + ' ') === 0)) hit = list[i];   /* "dabigatran etexilate", "metformin hydrochloride" */
       for (var c = 0; c < CLASS_END.length && !hit; c++) if (CLASS_END[c][0].test(ing)) for (i = 0; i < list.length && !hit; i++) if (list[i][2] === CLASS_END[c][1]) hit = list[i];
       if (hit) found.push({ ing: ing, m: hit }); else missing.push(ing);
     });
     found.sort(function (a, b) { return (days(b.m[2]) || 0) - (days(a.m[2]) || 0); });
-    return { best: found.length ? found[0] : null, found: found, missing: missing };
+    return { best: found.length ? found[0] : null, found: found, missing: missing, forms: forms };
   }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   /* one plain sentence that says what the typed name was matched to */
@@ -241,6 +241,10 @@
     var s = cap(nm) + ' was recognised as ' + ings + (res.source ? ' (found on ' + res.source + ')' : '') + '. This was looked up by computer, so check the ingredients against your medicine packet.';
     if (pk.best && res.ingredients.length > 1) s += ' Follow the ' + pk.best.ing + ' advice' + (pk.found.length > 1 ? ', which is the strictest.' : '.');
     if (pk.missing.length) s += ' ' + cap(pk.missing.join(' and ')) + (pk.missing.length > 1 ? ' are' : ' is') + ' not on this list: ask the rooms or your pharmacist about ' + (pk.missing.length > 1 ? 'them' : 'it') + '.';
+    /* a combination can hide a medicine that must not be stopped suddenly (perindopril + bisoprolol) */
+    var KEEP = /^(NEVER_MISS|NEVER_MISS_TELL|C2_LABETALOL)$/;
+    if (pk.best && !KEEP.test(pk.best.m[2])) pk.found.forEach(function (f) { if (KEEP.test(f.m[2])) s += ' ' + cap(f.ing) + ' must not be stopped suddenly: ring the rooms before you skip a dose of ' + nm + '.'; });
+    if (pk.forms && pk.forms.length) s += ' There is more than one form of ' + pk.forms.join(' and ') + ', and this advice may be for a different one. Search for ' + pk.forms.join(' or ') + ' to choose yours, or ring the rooms.';
     return s;
   }
 
@@ -273,7 +277,7 @@
       rules.INSULIN = { i: 'Never stop all of your insulin on your own. The dose before surgery depends on your type of diabetes and your type of insulin. Use the full medicine planner, or ring the rooms.', d: null, full: 1 };
       var mi = src.indexOf('var MEDS=['), mj = src.indexOf('];', mi), mre = /M\("([^"]+)",\[([^\]]*)\],"([A-Z_0-9]+)"/g;
       var mb = src.slice(mi, mj);
-      while ((m = mre.exec(mb))) meds.push([m[1], m[2].split(',').map(function (x) { return x.trim().replace(/^"|"$/g, ''); }).filter(Boolean), m[3]]);
+      while ((m = mre.exec(mb))) meds.push([m[1], (m[2].match(/"[^"]*"/g) || []).map(function (x) { return x.slice(1, -1); }), m[3]]);
       medData = { rules: rules, meds: meds };
     }).catch(function () { medData = { rules: {}, meds: [], failed: true }; })
       .then(function () { medWaiters.forEach(function (f) { f(medData); }); medWaiters = []; });
@@ -288,15 +292,18 @@
   }
   /* camera tests (data-scope on the page block): specialist-led advice replaces the surgery stop dates */
   var SCOPE_BLEED = 'Before a camera test, your gastroenterologist or surgeon decides whether to stop this blood thinner, because removing a polyp can bleed. Ring them at least 2 weeks before the test, or today if it is sooner. Do not stop this blood thinner without being told to.';
+  var SCOPE_INJ = 'Before a camera test, your gastroenterologist or surgeon decides when you have your last blood thinner injection, because removing a polyp can bleed. Ring them at least 2 weeks before the test, or today if it is sooner. Do not inject a blood thinner on the morning of the test unless they have told you to. Do not stop your blood thinner injections earlier on your own. If you have heparin with dialysis, do not miss dialysis.';
   var SCOPE_DIAB = 'Insulin doses usually need to be lower while you have only clear fluids or bowel preparation. Ring the rooms or your diabetes team for a plan before that day. With type 1 diabetes, never stop your long-acting insulin or your pump. If your blood sugar is under 4, or you feel low, have clear apple juice or glucose straight away, even while fasting, then tell the hospital.';
   /* keys are the rule names in medicine-timing.html: if one is renamed there, rename it here */
   var SCOPE_RULES = { G03_WARFARIN: SCOPE_BLEED, DOAC: SCOPE_BLEED, G03_DOAC_LOW: SCOPE_BLEED, G03_ANTIPLATELET_6: SCOPE_BLEED, G03_ANTIPLATELET_7: SCOPE_BLEED, G03_CLOPIDOGREL_ASPIRIN: SCOPE_BLEED,
-    G03_LMWH: SCOPE_BLEED, G03_HEPARIN: SCOPE_BLEED, G03_FONDAPARINUX: SCOPE_BLEED, G03_DANAPAROID: SCOPE_BLEED, G03_ASPIRIN: SCOPE_BLEED, INSULIN: SCOPE_DIAB };
+    G03_LMWH: SCOPE_INJ, G03_HEPARIN: SCOPE_INJ, G03_FONDAPARINUX: SCOPE_INJ, G03_DANAPAROID: SCOPE_INJ, G03_ASPIRIN: SCOPE_BLEED, INSULIN: SCOPE_DIAB };
   /* best match first: the name itself, then a name or brand that starts with what was typed */
+  function medNorm(s) { return s.toLowerCase().replace(/[\u2018\u2019'`]/g, '').replace(/\s+/g, ' ').trim(); }   /* phones type a curly apostrophe */
+  function noStrength(q) { return q.replace(/\s+\d[\d.,\/]*\s*(mg|mcg|microgram\w*|g|ml|units?|iu|%).*$/, '').replace(/ (xr|sr|er|mr|cr|tablets?|capsules?)$/, ''); }
   function medRank(x, q) {
-    var best = 9;
+    var best = 9; q = medNorm(q);
     [x[0]].concat(x[1]).forEach(function (n, k) {
-      var l = n.toLowerCase(), i = l.indexOf(q), r = i < 0 ? 9 : l === q ? 0 : (!k && plainName(l) === q) ? 0.2 : i === 0 ? (/[a-z0-9]/.test(l.charAt(q.length)) ? 1 : 0.7) : /[a-z0-9]/.test(l.charAt(i - 1)) ? 4 : 2;
+      var l = medNorm(n), i = l.indexOf(q), r = i < 0 ? 9 : l === q ? 0 : (!k && l.replace(/ *\(.*\)$/, '') === q) ? 0.2 : i === 0 ? (/[a-z0-9]/.test(l.charAt(q.length)) ? 1 : 0.7) : /[a-z0-9]/.test(l.charAt(i - 1)) ? 4 : 2;
       if (r < 9) best = Math.min(best, r + (k ? 0.5 : 0));
     });
     return best + (isCombo(x[0]) ? 0.6 : 0) - (/\bany\b/.test(x[0]) ? 0.6 : 0);
@@ -308,8 +315,9 @@
   /* the last-dose line: a date when the date of the operation is known, a warning when that day has gone */
   function lastDose(r, op) {
     if (!r.d) return '';
-    var label = r.l || 'Last dose', plan = /if your plan/.test(label);
+    var label = r.l || 'Last dose before surgery', plan = /if your plan/.test(label);
     if (!op) return '<p class="ld">' + esc(label) + ': ' + r.d + (r.d === 1 ? ' day' : ' days') + ' before surgery. Add your date above to see the day.</p>';
+    if (op < today) return '<p class="ld late">The date you entered has already gone. Check the date of your operation.</p>';
     var ld = new Date(op.getFullYear(), op.getMonth(), op.getDate() - r.d), late = ld < today && op >= today;
     return '<p class="ld">' + esc(label) + ': ' + dayName(ld) + '</p>' + (late ? '<p class="ld late">This date has already passed. ' +
       (plan ? 'Do not stop on your own. Ring the rooms today on (08) 6267 6200.' : 'If you have taken it since then, ring the rooms today on (08) 6267 6200.') + '</p>' : '');
@@ -324,8 +332,16 @@
       loadMeds(function (md) {
         if (md.failed) { out.innerHTML = '<p class="lf-small">The medicine list could not load. Use the <a href="medicine-timing.html">full medicine planner</a>.</p>'; return; }
         var op = parseIso(di.value), hits = [], scope = !!root.closest('[data-scope]'), all = [];
-        md.meds.forEach(function (m, n) { var k = medRank(m, ql); if (k < 8) all.push({ m: m, k: k, n: n }); });
-        all.sort(function (a, b) { return a.k - b.k || a.m[0].length - b.m[0].length || a.n - b.n; });
+        function match(q) { md.meds.forEach(function (m, n) { var k = medRank(m, q); if (k < 8) all.push({ m: m, k: k, n: n }); }); }
+        match(ql); if (!all.length && noStrength(ql) !== ql && noStrength(ql).length > 2) match(noStrength(ql));   /* "metformin 500 mg", "metformin XR" */
+        /* "Norspan patch", "Parnate tablets": match every word, then try again without the strength and the form */
+        if (!all.length && ql.indexOf(' ') > 0) [ql, ql.replace(/\b\d[\d.,\/]*\s*(mg|mcg|micrograms?|ml|g|units?)?\b|\b(tablets?|capsules?|pills?|patch(es)?|liquid|syrup|mg|mcg)\b/g, ' ').trim()].some(function (t) {
+          var ws = t.split(/\s+/).filter(function (w) { return w.length > 1; });
+          if (ws.join('').length < 4) return false;
+          md.meds.forEach(function (m, n) { var s = (m[0] + ' ' + m[1].join(' ')).toLowerCase(); if (ws.every(function (w) { return s.indexOf(w) >= 0; })) all.push({ m: m, k: 5, n: n }); });
+          return all.length > 0;
+        });
+        all.sort(function (a, b) { var d = function (x) { return (md.rules[x.m[2]] || {}).d || 0; }; return a.k - b.k || d(b) - d(a) || a.m[0].length - b.m[0].length || a.n - b.n; });   /* on a tie, the one that stops earliest comes first: diclofenac tablets before the gel */
         for (var i = 0; i < all.length && hits.length < 8; i++) {
           var x = all[i].m, r = md.rules[x[2]] || { i: 'Please check with the rooms before surgery.', d: null };
           if (scope && SCOPE_RULES[x[2]]) r = { i: SCOPE_RULES[x[2]], d: null, full: 1 };
@@ -339,7 +355,7 @@
         identifyMed(ql, function (res) {
           if (qi.value.trim().toLowerCase() !== ql) return;   /* the patient has typed on */
           if (!res || !res.ingredients.length) { out.innerHTML = NOTFOUND; return; }
-          var pk = pickMeds(res.ingredients, md.meds, function (r) { var x = md.rules[r]; return x ? (x.full ? 99 : (x.d || (x.c === 'ask' ? 0.5 : 0))) : 0; });
+          var pk = pickMeds(res.ingredients, md.meds, function (r) { var x = md.rules[r]; return x ? (x.full ? 99 : (x.c === 'ask' ? 50 : 0) + (x.d || 0)) : 0; });
           var say = '<p class="lf-small lf-medid">' + esc(medidSay(qi.value.trim(), res, pk)) + '</p>';
           if (!pk.best) { out.innerHTML = say + NOTFOUND; return; }
           var x = pk.best.m, r = md.rules[x[2]] || { i: 'Please check with the rooms before surgery.', d: null };
@@ -353,7 +369,7 @@
     if (pre && pre.q) draw();
   }
 
-  var GLP1 = '<p style="margin:0 0 12px">If you take Ozempic, Wegovy, Mounjaro, Trulicity, Rybelsus or a similar medicine, you need special fasting rules. Do not skip your injection because of surgery. Have your last Rybelsus or Wegovy tablet the day before.</p>' +
+  var GLP1 = '<p style="margin:0 0 12px">If you take Ozempic, Wegovy, Mounjaro, Trulicity, Rybelsus or a similar medicine, you need special fasting rules. Do not skip a weekly injection, Saxenda or Victoza because of surgery. Have your last Rybelsus, Wegovy or Foundayo tablet the day before. Do not have Byetta on your clear-fluid day or on the day of surgery. Soliqua and Xultophy contain insulin, so ring the rooms for a dose plan. For a pharmacy-made version, ring the rooms.</p>' +
     '<table class="lf-stack"><tbody><tr><td style="width:34%;font-weight:600;color:#241a18">24 to 6 hours before admission</td><td>Clear fluids only.</td></tr>' +
     '<tr><td style="font-weight:600;color:#241a18">6 to 2 hours before</td><td>Water only, up to 200 ml an hour.</td></tr>' +
     '<tr><td style="font-weight:600;color:#241a18">2 hours before</td><td>Nothing by mouth.</td></tr></tbody></table>' +
