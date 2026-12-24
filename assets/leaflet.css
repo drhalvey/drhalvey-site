@@ -43,6 +43,7 @@ body.lf :focus-visible{outline:3px solid rgba(107,37,48,.45);outline-offset:2px}
 .lf-crumb a{color:#f3e9e2!important;text-underline-offset:4px}
 .lf-hero h1{margin:0;font-family:var(--lf-serif);font-weight:500;font-size:60px;line-height:1.06;letter-spacing:-.01em;color:#fff;max-width:20em}
 .lf-hero.lf-home h1{font-size:66px;max-width:11em}
+.lf-hero .lf-lead a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .lf-hero .lf-lead{margin:18px 0 0;font-size:20px;line-height:1.5;color:#f3e9e2;max-width:34em}
 .lf-cap{position:absolute;right:40px;bottom:16px;font-size:13px;color:rgba(255,255,255,.85)}
 @media (prefers-reduced-motion:reduce){.lf-hero>img,.lf-hero>picture img{animation:none}}
@@ -226,7 +227,7 @@ body.lf :focus-visible{outline:3px solid rgba(107,37,48,.45);outline-offset:2px}
   .lf-hero{background:none}
   .lf-hero>img,.lf-hero>picture,.lf-hero .lf-shade{display:none}
   .lf-hero .lf-wrap{min-height:0;padding:0 0 12pt;color:#000}
-  .lf-hero h1,.lf-hero .lf-lead,.lf-crumb,.lf-crumb a{color:#000!important}
+  .lf-hero h1,.lf-hero .lf-lead,.lf-hero .lf-lead a,.lf-crumb,.lf-crumb a{color:#000!important}
   .lf-hero h1{font-size:22pt}
   .lf-grid{display:block}
   .lf-main{max-width:none}
