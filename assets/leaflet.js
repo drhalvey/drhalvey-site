@@ -375,7 +375,7 @@
         s.textContent = b === null ? 'From ' + shortDate(new Date(op.getTime() + a * DAY)) : shortDate(new Date(op.getTime() + a * DAY)) + ' to ' + shortDate(new Date(op.getTime() + b * DAY));
         r.classList.toggle('cur', since >= a && (b === null || since <= b));
       });
-      now.textContent = since < 0 ? 'Your operation is in ' + (-since) + (since === -1 ? ' day.' : ' days.') : since === 0 ? 'Today is the day of your operation.' : 'You are on day ' + since + ' after your operation. Your current stage is highlighted.';
+      now.textContent = since < 0 ? 'Your operation is in ' + (-since) + (since === -1 ? ' day.' : ' days.') : since === 0 ? 'These dates are for an operation today. If yours is on another day, change the date above.' : 'You are on day ' + since + ' after your operation. Your current stage is highlighted.';
     }
     inp.value = opDate; opListeners.push(function (v) { if (inp.value !== v) inp.value = v; draw(); });
     inp.addEventListener('change', function () { setOpDate(inp.value); draw(); });

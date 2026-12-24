@@ -19,7 +19,7 @@
   .presult{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
   .presult:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
   .presult .ico{width:38px;height:38px;border-radius:10px;background:var(--teal-l);display:grid;place-items:center;font-size:18px;flex:0 0 auto}
-  .presult h4{margin:0;font-size:16px}.presult p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+  .presult h2{margin:0;font-size:16px}.presult p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
   .nohit{color:var(--muted);font-size:14.5px;padding:6px 0}
 </style>
 <!-- Google tag (gtag.js) -->
@@ -65,7 +65,7 @@
 <div class="lf-wrap">
 <p class="lf-crumb">Procedures</p>
 <h1>Anaesthetic information by procedure</h1>
-<p class="lf-lead">Find clear information about the anaesthetic and recovery for your operation. Type the name of your operation below - it understands common names and copes with spelling.</p>
+<p class="lf-lead">Find clear information about the anaesthetic and recovery for your operation. Type the name of your operation below. Common names and small spelling mistakes are fine.</p>
 <div class="lf-search noprint" role="search">
 <label for="siteq">Search the guides</label>
 <div class="lf-sbox"><input type="search" id="siteq" autocomplete="off" placeholder="For example: when do I stop eating?"><button type="button" onclick="var e=document.getElementById('siteq');e.focus();e.dispatchEvent(new Event('input'));">Search</button>
@@ -76,7 +76,7 @@
 </section>
 <div class="lf-wrap lf-body" id="main"><div class="lf-main lf-wide">
 <div class="psearch">
-      <input type="text" id="procq" autocomplete="off" placeholder="e.g. knee replacement, c-section, hip, arthroscopy">
+      <input type="text" id="procq" autocomplete="off" aria-label="Name of your operation" placeholder="e.g. knee replacement">
     </div>
     <div class="presults" id="presults"></div>
 </div></div>
@@ -123,7 +123,7 @@ var PROCS=[
    desc:"Anaesthetic, spinal block and enhanced recovery for bowel surgery and bowel cancer.",
    keys:["bowel resection","bowel surgery","bowel cancer","colorectal","colon surgery","colon cancer","colectomy","hemicolectomy","anterior resection","bowel op","colorectal surgery","large bowel","colon resection"]},
   {slug:"infusaport.html",icon:"<svg width='1em' height='1em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:-0.125em'><path d='m18 2 4 4'/><path d='m17 7 3-3'/><path d='M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5'/><path d='m9 11 4 4'/><path d='m5 19-3 3'/><path d='m14 4 6 6'/></svg>",name:"Infusaport insertion",
-   desc:"Anaesthetic and recovery for insertion of a port for long-term venous access.",
+   desc:"Anaesthetic and recovery for having a port put in, a small device under the skin for giving medicines into a vein.",
    keys:["infusaport","infusa port","port","portacath","port-a-cath","port insertion","chemo port","central line","venous access","port a cath","chemotherapy port"]},
   {slug:"endoscopy-sedation.html",icon:"",name:"Colonoscopy and gastroscopy",
    desc:"Sedation for camera tests of the bowel and stomach, bowel preparation and your medicines.",
@@ -141,20 +141,19 @@ function lev(a,b){
   return d[m][n];
 }
 function scoreProc(p,q){
-  q=q.toLowerCase().trim();if(!q)return 0;
-  var qtok=q.split(/\s+/);var best=0;
+  q=q.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!q)return 0;
+  var skip=/^(surgery|operation|op|repair|replacement|insertion|removal|the|my|for|and|of|on|broken|total|new)$/;
+  var qtok=q.split(' ').filter(function(t){return t.length>2&&!skip.test(t);}),best=0;
   p.keys.forEach(function(k){
-    k=k.toLowerCase();
+    k=k.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
     if(k===q) best=Math.max(best,100);
-    if(k.indexOf(q)>-1||q.indexOf(k)>-1) best=Math.max(best,80);
-    // token-level: each query token vs key tokens, allow small typo
-    qtok.forEach(function(t){
-      if(t.length<3)return;
-      k.split(/\s+/).forEach(function(kt){
-        if(kt.indexOf(t)>-1) best=Math.max(best,60);
-        else{var dd=lev(t,kt);if(dd<=1) best=Math.max(best,55);else if(dd===2&&t.length>4) best=Math.max(best,40);}
-      });
-    });
+    if((' '+q+' ').indexOf(' '+k+' ')>-1&&!skip.test(k)) best=Math.max(best,80);
+    if(q.length>2&&!skip.test(q)&&(' '+k).indexOf(' '+q)>-1) best=Math.max(best,80);
+    qtok.forEach(function(t){k.split(' ').forEach(function(kt){
+      if(skip.test(kt)) return;
+      if(kt.indexOf(t)===0) best=Math.max(best,60);
+      else if(t.length>=5&&kt.length>=5&&lev(t,kt)<=(t.length>=8?2:1)) best=Math.max(best,50);
+    });});
   });
   return best;
 }
@@ -163,7 +162,7 @@ var out=document.getElementById('presults');
 function renderAll(list,heading){
   out.innerHTML=(heading?'<p class="nohit">'+heading+'</p>':'')+list.map(function(p){
     return '<a class="presult" href="'+p.slug+'"><span class="ico">'+p.icon+'</span>'+
-      '<span><h4>'+p.name+'</h4><p>'+p.desc+'</p></span></a>';
+      '<span><h2>'+p.name+'</h2><p>'+p.desc+'</p></span></a>';
   }).join('');
 }
 function search(){
@@ -172,8 +171,8 @@ function search(){
   var ranked=PROCS.map(function(p){return {p:p,s:scoreProc(p,q)};})
     .filter(function(x){return x.s>=40;}).sort(function(a,b){return b.s-a.s;});
   if(!ranked.length){
-    out.innerHTML='<p class="nohit">No match found. Here are all procedures - or <a href="contact.html">contact the rooms</a> if your operation is not listed.</p>'+
-      PROCS.map(function(p){return '<a class="presult" href="'+p.slug+'"><span class="ico">'+p.icon+'</span><span><h4>'+p.name+'</h4><p>'+p.desc+'</p></span></a>';}).join('');
+    out.innerHTML='<p class="nohit">We do not have a page for that operation. The <a href="general-anaesthetic.html">general anaesthetic</a> page covers most operations. You can also <a href="contact.html">contact the rooms</a>. All our pages are listed below.</p>'+
+      PROCS.map(function(p){return '<a class="presult" href="'+p.slug+'"><span class="ico">'+p.icon+'</span><span><h2>'+p.name+'</h2><p>'+p.desc+'</p></span></a>';}).join('');
     return;
   }
   renderAll(ranked.map(function(x){return x.p;}),null);
