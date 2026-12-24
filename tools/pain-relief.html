@@ -336,7 +336,7 @@ function chooserBody(){
     b('HIP-50','Tapentadol SR 50 mg twice a day')+b('HIP-TGN-10','Targin 10/5 mg twice a day')+b('HIP-TGN-5','Targin 5/2.5 mg twice a day')+
     '</div><p class="hint" style="margin-top:14px">Not sure which is yours? Check your discharge paperwork or the text message from Dr Halvey, or ask your pharmacist - do not guess.</p></div>';
 }
-function pick(code){op.value=CODES[code];renderPlan();}
+function pick(code){openPlan(CODES[code]);}
 
 /* ----- teen ACL plan (weight-adjusted, roughly 45-70 kg): content per Ed's comments 21/07/2026 - do not change doses or safety wording without asking him. Plain paracetamol (NOT Panadol Osteo - modified-release is not for under-18s), ibuprofen lysine with water (never 'with food'), short-course pantoprazole, no laxative row. Tramadol badge S4, oxycodone S8. ----- */
 function paedsBody(p){
@@ -381,7 +381,7 @@ toPlan.addEventListener('click',function(){
   if(!(codein.value.trim()&&confirm.checked))return;
   var key=lookupCode(codein.value);
   if(!key){codeerr.style.display='block';return;}
-  op.value=key; renderPlan();
+  openPlan(key);
 });
 document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-back'));});});
 
@@ -461,7 +461,28 @@ var CODES={'GEN-ETO':'etoricoxib','GEN-CEL':'celecoxib','GEN-IBU':'ibuprofen','G
 /* &n=none: the same plan with the anti-inflammatory left out (for patients who must not take one). Not for the caesarean or teen plans. */
 function withoutNsaid(key){var p=PLANS[key];if(!p||!p.nsaid||!(p.kind==='simple'||p.kind==='tapsr'||p.kind==='full'))return key;
   var k=key+'_nn';if(!PLANS[k]){var q={};for(var a in p)q[a]=p[a];q.nsaid=null;q.ppi=false;q.label=p.label.replace(/ \((etoricoxib|celecoxib|ibuprofen)\)/,'')+' (no anti-inflammatory)';PLANS[k]=q;}return k;}
-(function(){var q=new URLSearchParams(location.search),c=(q.get('c')||'').toUpperCase();if(c&&CODES[c]){var k=CODES[c];if((q.get('n')||'').toLowerCase()==='none')k=withoutNsaid(k);op.value=k;renderPlan();}})();
+/* A link that leaves out the anti-inflammatory (n=none) is remembered for every plan opened in this tab, including after Back,
+   a retyped code, a code without its hyphens, a reload, or a pick from the JOINT list (24/12/2026). A plan that cannot be shown
+   without one (caesarean, teenagers) is not shown at all. */
+var NO_ANTI=false;
+function openPlan(key){
+  if(NO_ANTI&&PLANS[key]&&(PLANS[key].kind==='caesarean'||PLANS[key].kind==='paeds')){showHeld();return;}
+  op.value=NO_ANTI?withoutNsaid(key):key;renderPlan();
+}
+function showHeld(){
+  document.getElementById('planTitle').textContent='Please ring before you use this plan';
+  document.getElementById('planTag').textContent='No anti-inflammatory';
+  document.getElementById('planLede').textContent='Your link says you should not take an anti-inflammatory medicine, but the standard plan for this code includes one, so it is not shown here.';
+  ['dehydbox','dblnsaid'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});
+  document.getElementById('planBody').innerHTML=NO_NSAID+'<p>Follow the labels on the medicines you were given when you left hospital. For your own plan, ring the rooms on <a href="tel:0862676200">(08) 6267 6200</a>.</p>';
+  show('screen-plan');
+}
+(function(){
+  var q=new URLSearchParams(location.search),raw=q.get('c')||'',none=(q.get('n')||'').trim().toLowerCase()==='none',k=lookupCode(raw);
+  try{ if(none) sessionStorage.setItem('pp.noanti','1'); else if(k) sessionStorage.removeItem('pp.noanti'); NO_ANTI=none||sessionStorage.getItem('pp.noanti')==='1'; }catch(e){NO_ANTI=none;}
+  if(NO_ANTI){var n=document.createElement('div');n.id='noantinote';n.innerHTML=NO_NSAID;var sc=document.getElementById('screen-code');sc.insertBefore(n,sc.firstChild);}
+  if(k)openPlan(k);
+})();
 </script>
 <nav class="noprint" aria-label="Your journey" style="display:flex;justify-content:flex-start;max-width:1040px;margin:0 auto;padding:0 20px 40px"><a href="../day-of-surgery.html" style="display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 20px;max-width:340px"><small style="display:block;text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;font-weight:600;color:var(--muted)">&larr; Previous step</small><b style="font-size:16px;color:var(--teal)">Day of surgery</b></a></nav>
 
