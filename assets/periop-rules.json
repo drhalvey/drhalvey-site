@@ -1,6 +1,6 @@
 {
  "about": "General peri-operative medicine and fasting rules from drhalvey.com.au/medicine-timing.html. A general guide; the hospital's times come first. Built by scripts/build-rules.js; do not edit by hand.",
- "version": "673adef56d66",
+ "version": "f603ae07f2d7",
  "source": "medicine-timing.html",
  "rules": {
   "ASKROOMS": {
@@ -1351,6 +1351,13 @@
    "kind": "continue",
    "text": "You can take your usual dose up to and including the morning of surgery, with a sip of water, but never extra. If you take it every day, do not stop it suddenly. If you only take it for bad pain, skip it when you have none. If you take an MAOI antidepressant such as Nardil, Parnate or moclobemide (Aurorix), or stopped one in the last 2 weeks, ring the rooms before your next dose. Also ring before surgery if you take another antidepressant or a Parkinson's medicine, or have ever had a fit.",
    "html": "You can take your usual dose up to and including the morning of surgery, with a sip of water, but never extra. If you take it every day, do not stop it suddenly. If you only take it for bad pain, skip it when you have none. If you take an MAOI antidepressant such as Nardil, Parnate or moclobemide (Aurorix), or stopped one in the last 2 weeks, ring the rooms before your next dose. Also ring before surgery if you take another antidepressant or a Parkinson's medicine, or have ever had a fit.",
+   "lastDoseDaysBefore": null,
+   "dateLabel": null
+  },
+  "G15_CELECOXIB": {
+   "kind": "continue",
+   "text": "If your heart, kidneys and stomach are healthy, keep taking this as usual, including any usual dose on the morning of surgery with a small sip of water. Ring the rooms today, before your next dose, if you are pregnant, take lithium, or have kidney or heart disease, a stomach ulcer or a past stroke, or are having brain, spine, eye or heart surgery. If your heart, kidneys and stomach are healthy, you can take it with a blood thinner. Do not take it on bowel preparation days, or if you are vomiting, have diarrhoea or cannot drink normally. Tell your anaesthetist when you had your last dose.",
+   "html": "If your heart, kidneys and stomach are healthy, keep taking this as usual, including any usual dose on the morning of surgery with a small sip of water. Ring the rooms today, before your next dose, if you are pregnant, take lithium, or have kidney or heart disease, a stomach ulcer or a past stroke, or are having brain, spine, eye or heart surgery. If your heart, kidneys and stomach are healthy, you can take it with a blood thinner. Do not take it on bowel preparation days, or if you are vomiting, have diarrhoea or cannot drink normally. Tell your anaesthetist when you had your last dose.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },
@@ -4952,7 +4959,7 @@
     "Celetoid",
     "Anacoxib"
    ],
-   "rule": "G15_COX2"
+   "rule": "G15_CELECOXIB"
   },
   {
    "generic": "cemiplimab",
