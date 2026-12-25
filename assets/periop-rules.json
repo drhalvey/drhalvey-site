@@ -1,6 +1,6 @@
 {
  "about": "General peri-operative medicine and fasting rules from drhalvey.com.au/medicine-timing.html. A general guide; the hospital's times come first. Built by scripts/build-rules.js; do not edit by hand.",
- "version": "f603ae07f2d7",
+ "version": "8e403ad95ead",
  "source": "medicine-timing.html",
  "rules": {
   "ASKROOMS": {
@@ -1356,8 +1356,8 @@
   },
   "G15_CELECOXIB": {
    "kind": "continue",
-   "text": "If your heart, kidneys and stomach are healthy, keep taking this as usual, including any usual dose on the morning of surgery with a small sip of water. Ring the rooms today, before your next dose, if you are pregnant, take lithium, or have kidney or heart disease, a stomach ulcer or a past stroke, or are having brain, spine, eye or heart surgery. If your heart, kidneys and stomach are healthy, you can take it with a blood thinner. Do not take it on bowel preparation days, or if you are vomiting, have diarrhoea or cannot drink normally. Tell your anaesthetist when you had your last dose.",
-   "html": "If your heart, kidneys and stomach are healthy, keep taking this as usual, including any usual dose on the morning of surgery with a small sip of water. Ring the rooms today, before your next dose, if you are pregnant, take lithium, or have kidney or heart disease, a stomach ulcer or a past stroke, or are having brain, spine, eye or heart surgery. If your heart, kidneys and stomach are healthy, you can take it with a blood thinner. Do not take it on bowel preparation days, or if you are vomiting, have diarrhoea or cannot drink normally. Tell your anaesthetist when you had your last dose.",
+   "text": "If your heart, kidneys and stomach are healthy, keep taking this as usual, including any usual dose on the morning of surgery with a small sip of water. Ring the rooms today, before your next dose, if you are pregnant, take a blood thinner such as Eliquis, Xarelto, Pradaxa or clopidogrel, take lithium, or have kidney or heart disease, a stomach ulcer or a past stroke, or are having brain, spine, eye or heart surgery. If you take warfarin, do not take celecoxib until you have rung the rooms. Low-dose aspirin is fine with celecoxib if your heart, kidneys and stomach are healthy. Do not take celecoxib on bowel preparation days, or if you are vomiting, have diarrhoea or cannot drink normally. Tell your anaesthetist when you had your last dose.",
+   "html": "If your heart, kidneys and stomach are healthy, keep taking this as usual, including any usual dose on the morning of surgery with a small sip of water. Ring the rooms today, before your next dose, if you are pregnant, take a blood thinner such as Eliquis, Xarelto, Pradaxa or clopidogrel, take lithium, or have kidney or heart disease, a stomach ulcer or a past stroke, or are having brain, spine, eye or heart surgery. If you take warfarin, do not take celecoxib until you have rung the rooms. Low-dose aspirin is fine with celecoxib if your heart, kidneys and stomach are healthy. Do not take celecoxib on bowel preparation days, or if you are vomiting, have diarrhoea or cannot drink normally. Tell your anaesthetist when you had your last dose.",
    "lastDoseDaysBefore": null,
    "dateLabel": null
   },

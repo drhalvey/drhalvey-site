@@ -180,7 +180,7 @@
       <tr><td>GLP-1 agonists</td><td>Continue GLP-1 injections, with <a href="glp1-before-surgery.html">modified fasting</a>; consider gastric stasis. Oral semaglutide and orforglipron: omit on the day. Twice-daily exenatide (Byetta): omit on the clear-fluid day and on the day. Soliqua and Xultophy contain basal insulin: individual dose plan. With insulin or a sulfonylurea, plan for hypoglycaemia on the clear-fluid day</td></tr>
       <tr><td>Metformin / oral hypoglycaemics (not SGLT2 inhibitors)</td><td>Metformin and other oral hypoglycaemics: omit on the day of surgery and on any clear-fluid day. SGLT2 inhibitor combinations: last dose 3 days before</td></tr>
       <tr><td>Insulin</td><td>Type 1 diabetes: never stop basal insulin or an insulin pump. Daily long-acting insulin: 80% of each usual dose due the evening before and the morning of surgery. Weekly insulin icodec, U-500 insulin, and insulin combined with a GLP-1 agonist (Soliqua, Xultophy): do not use the 80% rule; individual plan before the next dose. Type 2 on a clear-fluid day: 50% of long-acting insulin. Intermediate-acting insulin: 80% in type 1, 50% in type 2. Mealtime insulin: only with food. Premixed insulin: 80% of the evening dose the evening before (type 2 on a clear-fluid day: 50% of each dose), then none while fasting in type 2; type 1 needs an individual plan and is never left without insulin. Type 1 on a clear-fluid day: individual plan. Treat glucose under 4 mmol/L at once, even while fasting</td></tr>
-      <tr><td>NSAIDs</td><td>Non-selective NSAIDs: last dose 3 days before surgery (bleeding/renal). Coxibs and meloxicam: usually continue; check first with an anticoagulant (meloxicam and etoricoxib only; celecoxib can be used with any), lithium or pregnancy, with renal, cardiac, stroke or ulcer history, or before brain, spine, eye or heart surgery, and omit on bowel preparation days</td></tr>
+      <tr><td>NSAIDs</td><td>Non-selective NSAIDs: last dose 3 days before surgery (bleeding/renal). Coxibs and meloxicam: usually continue; check first with an anticoagulant or a P2Y12 inhibitor (avoid with warfarin by default; low-dose aspirin is fine with celecoxib), lithium or pregnancy, with renal, cardiac, stroke or ulcer history, or before brain, spine, eye or heart surgery, and omit on bowel preparation days</td></tr>
       <tr><td>Statins, antidepressants (not MAOIs), antiepileptics, inhalers</td><td>Continue statins, antidepressants other than MAOIs, antiepileptics and inhalers, including the morning of surgery. Never stop antidepressants or antiepileptics suddenly</td></tr>
       <tr><td>MAOIs (phenelzine, tranylcypromine)</td><td>Phenelzine and tranylcypromine: stop 2 weeks before surgery only with a psychiatrist's plan; otherwise continue and tell the anaesthetist. Avoid tramadol, tapentadol and pethidine with phenelzine or tranylcypromine, and for 2 weeks after the last dose. Moclobemide: last dose at least 24 hours before surgery; also avoid tramadol, tapentadol and pethidine with moclobemide unless the anaesthetist or a pharmacist agrees</td></tr>
       <tr><td>Naltrexone (including Contrave)</td><td>Oral naltrexone and Contrave: last dose 4 days before surgery (3 clear days), planned with Dr Halvey and the prescriber. Opioid sensitivity may be raised after naltrexone is stopped, so start low. Naltrexone implant or long-acting injection: plan early, and never try to overcome the block with extra opioid</td></tr>
@@ -277,7 +277,9 @@ var PATHS={
     ci:["Heart failure","Ischaemic heart disease, cerebrovascular disease or peripheral arterial disease","Inflammatory bowel disease",
         "Hepatic impairment (albumin < 25 g/L)","Uncontrolled hypertension","eGFR < 60",
         "Current physiological stress (hypotension, dehydration, prolonged surgery, significant blood loss, sepsis)",
-        "Significant drug interaction (e.g. diuretics; anticoagulants with etoricoxib, not celecoxib)"],
+        "Warfarin (avoid by default; if celecoxib is used, check the INR early)",
+        "Full-dose anticoagulant in a patient who is frail, has had a GI bleed or also takes an antiplatelet",
+        "Other significant drug interaction (e.g. diuretics, or any anticoagulant with etoricoxib)"],
     bronchoIdx:-1,
     q1:"Age over 75 AND/OR taking drugs affecting the renin-angiotensin system (ACE inhibitor / ARB)?",
     q1actions:["eGFR must be ≥ 60","Limit course to a maximum of 3 days","Use low dose (etoricoxib 60 mg OD or celecoxib 100 mg)","Patient must be aware to stop the coxib if they become dehydrated"],
@@ -287,7 +289,9 @@ var PATHS={
     q2cap:7,
     defCap:7,
     rx:"Celecoxib 200 mg BD or etoricoxib 90-120 mg once daily, for the shortest effective course.",
-    notes:["Courses over 7 days carry renal injury risk in those aged > 65.","Courses over 10 days start to carry increased cardiac risk.",
+    notes:["Celecoxib with low-dose aspirin or preventive-dose enoxaparin, apixaban or rivaroxaban: fine as a short course if kidneys, heart and ulcer history are OK.",
+           "Celecoxib with full-dose apixaban or rivaroxaban: reasonable for a few days if decided for that patient. Add a PPI.",
+           "Courses over 7 days carry renal injury risk in those aged > 65.","Courses over 10 days start to carry increased cardiac risk.",
            "Coxibs do not induce bronchospasm in a well-controlled asthmatic who tolerates paracetamol."]
   }
 };
